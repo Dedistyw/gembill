@@ -7,7 +7,7 @@
             </button>
             <img src="/img/<%= typeof settings !== 'undefined' && settings.logo_filename ? settings.logo_filename : 'logo.png' %>?ts=<%= Date.now() %>" alt="Logo" style="height: 35px; border-radius: 4px;">
             <div class="d-flex flex-column ms-2">
-                <span class="navbar-brand mb-0">GEMBOK Admin</span>
+                <span class="navbar-brand mb-0"><%= settings.company_header %> Admin</span>
                 <small class="text-light opacity-75">
                     <%= typeof versionInfo !== 'undefined' ? versionInfo.version : 'v2.1.2' %>
                 </small>
@@ -33,7 +33,9 @@
         <img id="logoImage" src="/img/<%= typeof settings !== 'undefined' && settings.logo_filename ? settings.logo_filename : 'logo.png' %>?v=<%= new Date().getTime() %>" alt="Logo" style="max-width:120px;max-height:60px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
         <div class="company-info mt-2">
             <h6 class="company-name mb-1">
-                <%= typeof versionInfo !== 'undefined' ? versionInfo.companyHeader : 'GEMBOK' %>
+                <%= typeof versionInfo !== 'undefined' && versionInfo.companyHeader
+                    ? versionInfo.companyHeader
+                    : (typeof settings !== 'undefined' ? settings.company_header : '35K') %>
             </h6>
             <div class="version-badge-small">
                 <span class="badge <%= typeof versionBadge !== 'undefined' ? versionBadge.class : 'badge-secondary' %>">

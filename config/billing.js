@@ -2093,49 +2093,71 @@ class BillingManager {
         });
     }
 
-    // hapus invoice
+    // hapus invoice beserta histori pembayaran dan payment gateway
     async deleteInvoice(id) {
         return new Promise((resolve, reject) => {
     
-            this.db.get(
-                `SELECT COUNT(*) AS total
-                 FROM payments
-                 WHERE invoice_id = ?`,
-                [id],
-                (err, row) => {
+            this.getInvoiceById(id)
+                .then(invoice => {
     
-                    if (err) {
-                        return reject(err);
-                    }
+                    this.db.serialize(() => {
     
-                    if (row.total > 0) {
-                        return reject(
-                            new Error(
-                                'Invoice sudah memiliki pembayaran dan tidak dapat dihapus'
-                            )
-                        );
-                    }
+                        this.db.run("BEGIN TRANSACTION");
     
-                    this.getInvoiceById(id)
-                        .then(invoice => {
+                        this.db.run(
+                            "DELETE FROM payment_gateway_transactions WHERE invoice_id = ?",
+                            [id],
+                            (err) => {
     
-                            this.db.run(
-                                `DELETE FROM invoices WHERE id = ?`,
-                                [id],
-                                function(err) {
-    
-                                    if (err) {
-                                        reject(err);
-                                    } else {
-                                        resolve(invoice);
-                                    }
+                                if (err) {
+                                    this.db.run("ROLLBACK");
+                                    return reject(err);
                                 }
-                            );
     
-                        })
-                        .catch(reject);
-                }
-            );
+                                this.db.run(
+                                    "DELETE FROM payments WHERE invoice_id = ?",
+                                    [id],
+                                    (err) => {
+    
+                                        if (err) {
+                                            this.db.run("ROLLBACK");
+                                            return reject(err);
+                                        }
+    
+                                        this.db.run(
+                                            "DELETE FROM invoices WHERE id = ?",
+                                            [id],
+                                            (err) => {
+    
+                                                if (err) {
+                                                    this.db.run("ROLLBACK");
+                                                    return reject(err);
+                                                }
+    
+                                                this.db.run("COMMIT", (err) => {
+    
+                                                    if (err) {
+                                                        return reject(err);
+                                                    }
+    
+                                                    resolve(invoice);
+    
+                                                });
+    
+                                            }
+                                        );
+    
+                                    }
+                                );
+    
+                            }
+                        );
+    
+                    });
+    
+                })
+                .catch(reject);
+    
         });
     }
 
