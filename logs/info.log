@@ -172172,3 +172172,2861 @@
 [2026-07-29 18:00:00] [INFO] Starting voucher cleanup process...
 [2026-07-29 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
 [2026-07-29 18:00:00] [INFO] Voucher cleanup completed
+[2026-07-29 19:02:13] [INFO] Payment recorded: 715
+[2026-07-29 19:02:13] [INFO] 📵 Image notification disabled
+[2026-07-29 19:02:15] [INFO] ✅ WhatsApp text notification sent to 081400817579
+[2026-07-29 19:02:56] [INFO] Payment recorded: 716
+[2026-07-29 19:02:56] [INFO] 📵 Image notification disabled
+[2026-07-29 19:02:57] [INFO] ✅ WhatsApp text notification sent to 085693131746
+[2026-07-29 19:03:13] [INFO] Payment recorded: 717
+[2026-07-29 19:03:13] [INFO] 📵 Image notification disabled
+[2026-07-29 19:03:13] [INFO] ✅ WhatsApp text notification sent to 085693131746
+[2026-07-29 19:14:05] [INFO] Message received
+{
+  "sender": "54168815411208",
+  "messageLength": 2
+}
+[2026-07-29 19:14:05] [INFO] ✅ Got real number from remoteJidAlt: 6285693131746
+[2026-07-29 19:43:55] [INFO] Message received
+{
+  "sender": "251723855724559",
+  "messageLength": 65
+}
+[2026-07-29 19:43:55] [INFO] ✅ Got real number from remoteJidAlt: 6282113688077
+[2026-07-29 19:54:01] [INFO] Message received
+{
+  "sender": "251723855724559",
+  "messageLength": 6
+}
+[2026-07-29 19:54:01] [INFO] ✅ Got real number from remoteJidAlt: 6282113688077
+[2026-07-29 20:48:55] [INFO] Generating 1 vouchers with prefix V57 and profile 5hari-VCR
+[2026-07-29 20:48:55] [INFO] Voucher created: V57BYNQ (password: V57BYNQ)
+[2026-07-29 20:48:55] [INFO] Successfully generated 1 vouchers
+[2026-07-30 00:00:00] [INFO] Starting voucher cleanup...
+[2026-07-30 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-07-30 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-07-30 00:00:00] [INFO] Voucher cleanup completed
+[2026-07-30 05:41:34] [INFO] Package updated: 1HP with tax_rate: 11
+[2026-07-30 05:42:16] [INFO] Package updated: 1HP 1TV with tax_rate: 11
+[2026-07-30 05:42:42] [INFO] Package updated: 2HP with tax_rate: 11
+[2026-07-30 05:43:18] [INFO] Package updated: 2HP 1TV with tax_rate: 11
+[2026-07-30 05:43:44] [INFO] Package updated: 3HP with tax_rate: 11
+[2026-07-30 05:44:24] [INFO] Package updated: Bronze with tax_rate: 11
+[2026-07-30 05:44:34] [INFO] Package deleted: 12
+[2026-07-30 05:46:06] [INFO] Package updated: Kantor with tax_rate: 11
+[2026-07-30 05:47:07] [INFO] Package updated: Platinum with tax_rate: 11
+[2026-07-30 05:48:01] [INFO] Package updated: Gold with tax_rate: 11
+[2026-07-30 05:49:11] [INFO] Package updated: Silver with tax_rate: 11
+[2026-07-30 05:50:00] [INFO] Package updated: TV with tax_rate: 11
+[2026-07-30 06:00:00] [INFO] Starting voucher cleanup...
+[2026-07-30 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-07-30 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-07-30 06:00:00] [INFO] Voucher cleanup completed
+[2026-07-30 06:21:28] [INFO] Package updated: Gold with tax_rate: 11
+[2026-07-30 06:21:54] [INFO] Package updated: Platinum with tax_rate: 11
+[2026-07-30 06:22:03] [INFO] Package updated: Silver with tax_rate: 11
+[2026-07-30 06:22:39] [INFO] Package updated: Bronze with tax_rate: 11
+[2026-07-30 07:42:55] [INFO] Message received
+{
+  "sender": "137670898540687",
+  "messageLength": 10
+}
+[2026-07-30 07:42:55] [INFO] ✅ Got real number from remoteJidAlt: 6285894387669
+[2026-07-30 07:43:54] [INFO] Message received
+{
+  "sender": "137670898540687",
+  "messageLength": 25
+}
+[2026-07-30 07:43:54] [INFO] ✅ Got real number from remoteJidAlt: 6285894387669
+[2026-07-30 07:52:34] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-07-30 07:52:36] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-07-30 07:52:36] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-07-30 07:52:36] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-07-30 07:52:36] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-07-30 07:52:36] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-07-30 07:52:36] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-07-30 07:52:36] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-07-30 07:52:36] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-07-30 07:52:41] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-07-30 07:52:41] [INFO] Starting Telegram bot initialization...
+[2026-07-30 07:52:41] [INFO] Creating Telegraf instance...
+[2026-07-30 07:52:41] [INFO] Initializing Telegram commands...
+[2026-07-30 07:52:41] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-07-30 07:52:41] [INFO] Launching Telegram bot (Long Polling)...
+[2026-07-30 07:52:41] [INFO] Attempting to start server on configured port: 3003
+[2026-07-30 07:52:41] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-07-30 07:52:41] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-07-30 07:52:41] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-07-30 07:52:41] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-07-30 07:52:41] [INFO] Environment: development
+[2026-07-30 07:52:42] [INFO] WhatsApp socket set in pppoe-notifications module
+[2026-07-30 07:52:42] [INFO] WhatsApp socket set in pppoe-commands module
+[2026-07-30 07:52:42] [INFO] WhatsApp socket set in genieacs-commands module
+[2026-07-30 07:52:42] [INFO] PPPoE monitoring started with interval 60000ms
+[2026-07-30 07:52:43] [INFO] RX Power Warning monitoring is disabled
+[2026-07-30 07:52:43] [INFO] RX Power Recap monitoring is disabled
+[2026-07-30 07:52:43] [INFO] Offline Notification monitoring is disabled
+[2026-07-30 07:52:43] [INFO] IntervalManager initialized successfully
+[2026-07-30 07:52:43] [INFO] Interval Manager initialized with all monitoring systems
+[2026-07-30 07:52:43] [INFO] PPPoE monitoring auto-started on initialization
+[2026-07-30 07:52:43] [INFO] PPPoE monitoring initialized
+[2026-07-30 07:52:45] [INFO] Telegram bot initialization completed
+[2026-07-30 07:53:43] [INFO] Connected to Mikrotik at 10.5.5.1:3691
+[2026-07-30 09:00:00] [INFO] Starting daily due date reminders...
+[2026-07-30 09:00:00] [INFO] Found 1 invoices due in the next 0 days
+[2026-07-30 09:00:00] [INFO] 📵 Image notification disabled
+[2026-07-30 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-07-30 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1785332832833-298
+[2026-07-30 09:00:01] [INFO] Daily due date reminders completed
+[2026-07-30 09:20:52] [INFO] Payment recorded: 718
+[2026-07-30 09:20:52] [INFO] 📵 Image notification disabled
+[2026-07-30 09:20:54] [INFO] ✅ WhatsApp text notification sent to 081356899096
+[2026-07-30 09:22:09] [INFO] Payment recorded: 719
+[2026-07-30 09:22:09] [INFO] 📵 Image notification disabled
+[2026-07-30 09:22:10] [INFO] ✅ WhatsApp text notification sent to 085649911851
+[2026-07-30 10:00:00] [INFO] Starting daily service suspension check...
+[2026-07-30 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-07-30 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-07-30 10:00:00] [INFO] Daily service suspension check completed
+[2026-07-30 11:00:00] [INFO] Starting daily service restoration check...
+[2026-07-30 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-07-30 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-07-30 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-07-30 11:00:00] [INFO] Daily service restoration check completed
+[2026-07-30 12:00:00] [INFO] Starting voucher cleanup...
+[2026-07-30 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-07-30 12:00:00] [INFO] Voucher cleanup completed: Cleaned up 1 expired voucher invoices
+[2026-07-30 12:00:00] [INFO] Voucher cleanup completed
+[2026-07-30 15:48:14] [INFO] Payment recorded: 720
+[2026-07-30 15:48:14] [INFO] 📵 Image notification disabled
+[2026-07-30 15:48:15] [INFO] ✅ WhatsApp text notification sent to 081233570004
+[2026-07-30 15:50:10] [INFO] Payment recorded: 721
+[2026-07-30 15:50:10] [INFO] 📵 Image notification disabled
+[2026-07-30 15:50:11] [INFO] ✅ WhatsApp text notification sent to 0895606552344
+[2026-07-30 15:51:07] [INFO] Payment recorded: 722
+[2026-07-30 15:51:07] [INFO] 📵 Image notification disabled
+[2026-07-30 15:51:08] [INFO] ✅ WhatsApp text notification sent to 082112314878
+[2026-07-30 15:52:14] [INFO] Payment recorded: 723
+[2026-07-30 15:52:14] [INFO] 📵 Image notification disabled
+[2026-07-30 15:52:15] [INFO] ✅ WhatsApp text notification sent to 082113688077
+[2026-07-30 18:00:00] [INFO] Starting voucher cleanup...
+[2026-07-30 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-07-30 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-07-30 18:00:00] [INFO] Voucher cleanup completed
+[2026-07-30 18:34:14] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 65
+}
+[2026-07-30 19:20:06] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 213
+}
+[2026-07-31 00:00:00] [INFO] Starting voucher cleanup...
+[2026-07-31 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-07-31 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-07-31 00:00:00] [INFO] Voucher cleanup completed
+[2026-07-31 06:00:00] [INFO] Starting voucher cleanup...
+[2026-07-31 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-07-31 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-07-31 06:00:00] [INFO] Voucher cleanup completed
+[2026-07-31 09:28:27] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-07-31 09:28:31] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-07-31 09:28:31] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-07-31 09:28:31] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-07-31 09:28:31] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-07-31 09:28:31] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-07-31 09:28:31] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-07-31 09:28:31] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-07-31 09:28:31] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-07-31 09:29:40] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-07-31 09:29:43] [INFO] Starting Telegram bot initialization...
+[2026-07-31 09:29:44] [INFO] Creating Telegraf instance...
+[2026-07-31 09:29:44] [INFO] Initializing Telegram commands...
+[2026-07-31 09:29:44] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-07-31 09:29:44] [INFO] Launching Telegram bot (Long Polling)...
+[2026-07-31 09:29:44] [INFO] Attempting to start server on configured port: 3003
+[2026-07-31 09:29:44] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-07-31 09:29:44] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-07-31 09:29:44] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-07-31 09:29:44] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-07-31 09:29:44] [INFO] Environment: development
+[2026-07-31 09:29:50] [INFO] Telegram bot initialization completed
+[2026-07-31 09:30:57] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-07-31 09:31:00] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-07-31 09:31:00] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-07-31 09:31:00] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-07-31 09:31:00] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-07-31 09:31:00] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-07-31 09:31:00] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-07-31 09:31:00] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-07-31 09:31:00] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-07-31 09:31:10] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-07-31 09:31:10] [INFO] Starting Telegram bot initialization...
+[2026-07-31 09:31:10] [INFO] Creating Telegraf instance...
+[2026-07-31 09:31:10] [INFO] Initializing Telegram commands...
+[2026-07-31 09:31:10] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-07-31 09:31:10] [INFO] Launching Telegram bot (Long Polling)...
+[2026-07-31 09:31:10] [INFO] Attempting to start server on configured port: 3003
+[2026-07-31 09:31:10] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-07-31 09:31:10] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-07-31 09:31:11] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-07-31 09:31:11] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-07-31 09:31:11] [INFO] Environment: development
+[2026-07-31 09:31:12] [INFO] WhatsApp socket set in pppoe-notifications module
+[2026-07-31 09:31:12] [INFO] WhatsApp socket set in pppoe-commands module
+[2026-07-31 09:31:12] [INFO] WhatsApp socket set in genieacs-commands module
+[2026-07-31 09:31:12] [INFO] PPPoE monitoring started with interval 60000ms
+[2026-07-31 09:31:12] [INFO] RX Power Warning monitoring is disabled
+[2026-07-31 09:31:12] [INFO] RX Power Recap monitoring is disabled
+[2026-07-31 09:31:12] [INFO] Offline Notification monitoring is disabled
+[2026-07-31 09:31:12] [INFO] IntervalManager initialized successfully
+[2026-07-31 09:31:12] [INFO] Interval Manager initialized with all monitoring systems
+[2026-07-31 09:31:12] [INFO] PPPoE monitoring auto-started on initialization
+[2026-07-31 09:31:12] [INFO] PPPoE monitoring initialized
+[2026-07-31 09:31:15] [INFO] Telegram bot initialization completed
+[2026-07-31 09:32:13] [INFO] Connected to Mikrotik at 10.5.5.1:3691
+[2026-07-31 10:00:00] [INFO] Starting daily service suspension check...
+[2026-07-31 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-07-31 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-07-31 10:00:00] [INFO] Daily service suspension check completed
+[2026-07-31 11:00:00] [INFO] Starting daily service restoration check...
+[2026-07-31 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-07-31 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-07-31 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-07-31 11:00:00] [INFO] Daily service restoration check completed
+[2026-07-31 12:00:00] [INFO] Starting voucher cleanup...
+[2026-07-31 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-07-31 12:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-07-31 12:00:00] [INFO] Voucher cleanup completed
+[2026-07-31 18:00:00] [INFO] Starting voucher cleanup...
+[2026-07-31 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-07-31 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-07-31 18:00:00] [INFO] Voucher cleanup completed
+[2026-07-31 19:26:41] [INFO] Generating 1 vouchers with prefix V29 and profile 2hari-VCR
+[2026-07-31 19:26:41] [INFO] Voucher created: V29WG9F (password: V29WG9F)
+[2026-07-31 19:26:41] [INFO] Successfully generated 1 vouchers
+[2026-07-31 20:43:25] [INFO] Generating 1 vouchers with prefix V50 and profile 1hari-VCR
+[2026-07-31 20:43:25] [INFO] Voucher created: V50DQQQ (password: V50DQQQ)
+[2026-07-31 20:43:25] [INFO] Successfully generated 1 vouchers
+[2026-08-01 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-01 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-01 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-01 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-01 00:01:00] [INFO] Starting monthly reset process...
+[2026-08-01 00:01:00] [INFO] Starting monthly reset process...
+[2026-08-01 00:01:00] [INFO] 🔄 Starting monthly reset for 2026-8
+[2026-08-01 00:01:06] [INFO] ✅ Admin monthly summary saved for 2026-7
+[2026-08-01 00:01:07] [INFO] ✅ Collector Ahmad Suryadi monthly summary saved for 2026-7
+[2026-08-01 00:01:07] [INFO] ✅ Collector Budi Santoso monthly summary saved for 2026-7
+[2026-08-01 00:01:07] [INFO] ✅ Collector Citra Dewi monthly summary saved for 2026-7
+[2026-08-01 00:01:07] [INFO] 🎉 Monthly reset completed successfully for 2026-8
+[2026-08-01 00:01:07] [INFO] Monthly reset completed: Monthly reset completed for 2026-8
+[2026-08-01 00:01:07] [INFO] Summary saved for 2026-7
+[2026-08-01 00:01:07] [INFO] Reset for 2026-8
+[2026-08-01 00:01:07] [INFO] Processed 3 collectors
+[2026-08-01 00:01:07] [INFO] Monthly reset process completed
+[2026-08-01 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-01 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-01 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-01 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-01 08:00:00] [INFO] Starting automatic monthly invoice generation (08:00)...
+[2026-08-01 08:00:00] [INFO] Found 113 active customers for invoice generation
+[2026-08-01 08:00:00] [INFO] Created invoice INV-260801-1116 for customer sj48
+[2026-08-01 08:00:00] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:00] [INFO] WhatsApp notification sent for invoice INV-260801-1116 to customer sj48
+[2026-08-01 08:00:00] [INFO] Created invoice INV-260801-1117 for customer bg39
+[2026-08-01 08:00:00] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:00] [INFO] WhatsApp notification sent for invoice INV-260801-1117 to customer bg39
+[2026-08-01 08:00:00] [INFO] Created invoice INV-260801-1118 for customer r2f1
+[2026-08-01 08:00:00] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:00] [INFO] WhatsApp notification sent for invoice INV-260801-1118 to customer r2f1
+[2026-08-01 08:00:00] [INFO] Created invoice INV-260801-1119 for customer ka95
+[2026-08-01 08:00:00] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:00] [INFO] WhatsApp notification sent for invoice INV-260801-1119 to customer ka95
+[2026-08-01 08:00:00] [INFO] Created invoice INV-260801-1120 for customer tx21
+[2026-08-01 08:00:00] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:00] [INFO] WhatsApp notification sent for invoice INV-260801-1120 to customer tx21
+[2026-08-01 08:00:00] [INFO] Created invoice INV-260801-1121 for customer mg53
+[2026-08-01 08:00:00] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:00] [INFO] WhatsApp notification sent for invoice INV-260801-1121 to customer mg53
+[2026-08-01 08:00:00] [INFO] Created invoice INV-260801-1122 for customer rg83
+[2026-08-01 08:00:00] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:00] [INFO] WhatsApp notification sent for invoice INV-260801-1122 to customer rg83
+[2026-08-01 08:00:00] [INFO] Created invoice INV-260801-1123 for customer nh72
+[2026-08-01 08:00:00] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:00] [INFO] WhatsApp notification sent for invoice INV-260801-1123 to customer nh72
+[2026-08-01 08:00:00] [INFO] Created invoice INV-260801-1124 for customer kg94
+[2026-08-01 08:00:00] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:00] [INFO] WhatsApp notification sent for invoice INV-260801-1124 to customer kg94
+[2026-08-01 08:00:00] [INFO] Created invoice INV-260801-1125 for customer mf83
+[2026-08-01 08:00:00] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:00] [INFO] WhatsApp notification sent for invoice INV-260801-1125 to customer mf83
+[2026-08-01 08:00:00] [INFO] Created invoice INV-260801-1126 for customer yj37
+[2026-08-01 08:00:00] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:00] [INFO] WhatsApp notification sent for invoice INV-260801-1126 to customer yj37
+[2026-08-01 08:00:00] [INFO] Created invoice INV-260801-1127 for customer lm62
+[2026-08-01 08:00:00] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:00] [INFO] WhatsApp notification sent for invoice INV-260801-1127 to customer lm62
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1128 for customer barak_a
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1128 to customer barak_a
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1129 for customer barak_b_120726
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1129 to customer barak_b_120726
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1130 for customer zt89
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1130 to customer zt89
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1131 for customer pe96
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1131 to customer pe96
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1132 for customer fc35
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1132 to customer fc35
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1133 for customer ra41
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1133 to customer ra41
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1134 for customer by37
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1134 to customer by37
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1135 for customer cbst_190626
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1135 to customer cbst_190626
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1136 for customer kr62
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1136 to customer kr62
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1137 for customer dp85
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1137 to customer dp85
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1138 for customer br69
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1138 to customer br69
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1139 for customer del_190626
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1139 to customer del_190626
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1140 for customer sd84
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1140 to customer sd84
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1141 for customer ip81
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1141 to customer ip81
+[2026-08-01 08:00:01] [INFO] Created invoice INV-260801-1142 for customer tm27
+[2026-08-01 08:00:01] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:01] [INFO] WhatsApp notification sent for invoice INV-260801-1142 to customer tm27
+[2026-08-01 08:00:02] [INFO] Created invoice INV-260801-1143 for customer hd84
+[2026-08-01 08:00:02] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:02] [INFO] WhatsApp notification sent for invoice INV-260801-1143 to customer hd84
+[2026-08-01 08:00:10] [INFO] Created invoice INV-260801-1144 for customer bt73
+[2026-08-01 08:00:10] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:10] [INFO] WhatsApp notification sent for invoice INV-260801-1144 to customer bt73
+[2026-08-01 08:00:12] [INFO] Created invoice INV-260801-1145 for customer el62
+[2026-08-01 08:00:12] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:12] [INFO] WhatsApp notification sent for invoice INV-260801-1145 to customer el62
+[2026-08-01 08:00:13] [INFO] Created invoice INV-260801-1146 for customer wr64
+[2026-08-01 08:00:13] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:13] [INFO] WhatsApp notification sent for invoice INV-260801-1146 to customer wr64
+[2026-08-01 08:00:13] [INFO] Created invoice INV-260801-1147 for customer rj74
+[2026-08-01 08:00:13] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:13] [INFO] WhatsApp notification sent for invoice INV-260801-1147 to customer rj74
+[2026-08-01 08:00:14] [INFO] Created invoice INV-260801-1148 for customer rj85
+[2026-08-01 08:00:14] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:14] [INFO] WhatsApp notification sent for invoice INV-260801-1148 to customer rj85
+[2026-08-01 08:00:14] [INFO] Created invoice INV-260801-1149 for customer mn83
+[2026-08-01 08:00:14] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:14] [INFO] WhatsApp notification sent for invoice INV-260801-1149 to customer mn83
+[2026-08-01 08:00:14] [INFO] Created invoice INV-260801-1150 for customer dr72
+[2026-08-01 08:00:14] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:14] [INFO] WhatsApp notification sent for invoice INV-260801-1150 to customer dr72
+[2026-08-01 08:00:14] [INFO] Created invoice INV-260801-1151 for customer lx83
+[2026-08-01 08:00:14] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:14] [INFO] WhatsApp notification sent for invoice INV-260801-1151 to customer lx83
+[2026-08-01 08:00:14] [INFO] Created invoice INV-260801-1152 for customer ds09
+[2026-08-01 08:00:14] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:14] [INFO] WhatsApp notification sent for invoice INV-260801-1152 to customer ds09
+[2026-08-01 08:00:14] [INFO] Created invoice INV-260801-1153 for customer mt82
+[2026-08-01 08:00:14] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:14] [INFO] WhatsApp notification sent for invoice INV-260801-1153 to customer mt82
+[2026-08-01 08:00:14] [INFO] Created invoice INV-260801-1154 for customer ck61
+[2026-08-01 08:00:14] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:14] [INFO] WhatsApp notification sent for invoice INV-260801-1154 to customer ck61
+[2026-08-01 08:00:14] [INFO] Created invoice INV-260801-1155 for customer to38
+[2026-08-01 08:00:14] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:14] [INFO] WhatsApp notification sent for invoice INV-260801-1155 to customer to38
+[2026-08-01 08:00:14] [INFO] Created invoice INV-260801-1156 for customer hs82
+[2026-08-01 08:00:14] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:14] [INFO] WhatsApp notification sent for invoice INV-260801-1156 to customer hs82
+[2026-08-01 08:00:14] [INFO] Created invoice INV-260801-1157 for customer gb62
+[2026-08-01 08:00:14] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:14] [INFO] WhatsApp notification sent for invoice INV-260801-1157 to customer gb62
+[2026-08-01 08:00:14] [INFO] Created invoice INV-260801-1158 for customer sy82
+[2026-08-01 08:00:14] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:14] [INFO] WhatsApp notification sent for invoice INV-260801-1158 to customer sy82
+[2026-08-01 08:00:14] [INFO] Created invoice INV-260801-1159 for customer ma59
+[2026-08-01 08:00:14] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:14] [INFO] WhatsApp notification sent for invoice INV-260801-1159 to customer ma59
+[2026-08-01 08:00:15] [INFO] Created invoice INV-260801-1160 for customer rn62
+[2026-08-01 08:00:15] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:15] [INFO] WhatsApp notification sent for invoice INV-260801-1160 to customer rn62
+[2026-08-01 08:00:15] [INFO] Created invoice INV-260801-1161 for customer tw53
+[2026-08-01 08:00:15] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:15] [INFO] WhatsApp notification sent for invoice INV-260801-1161 to customer tw53
+[2026-08-01 08:00:15] [INFO] Created invoice INV-260801-1162 for customer nd82
+[2026-08-01 08:00:15] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:15] [INFO] WhatsApp notification sent for invoice INV-260801-1162 to customer nd82
+[2026-08-01 08:00:15] [INFO] Created invoice INV-260801-1163 for customer dn92
+[2026-08-01 08:00:15] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:15] [INFO] WhatsApp notification sent for invoice INV-260801-1163 to customer dn92
+[2026-08-01 08:00:15] [INFO] Created invoice INV-260801-1164 for customer bw63
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1164 to customer bw63
+[2026-08-01 08:00:16] [INFO] Created invoice INV-260801-1165 for customer kantor_tk_130226
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1165 to customer kantor_tk_130226
+[2026-08-01 08:00:16] [INFO] Created invoice INV-260801-1166 for customer kantor_pen
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1166 to customer kantor_pen
+[2026-08-01 08:00:16] [INFO] Created invoice INV-260801-1167 for customer bj75
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1167 to customer bj75
+[2026-08-01 08:00:16] [INFO] Created invoice INV-260801-1168 for customer sn53
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1168 to customer sn53
+[2026-08-01 08:00:16] [INFO] Created invoice INV-260801-1169 for customer ru82
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1169 to customer ru82
+[2026-08-01 08:00:16] [INFO] Created invoice INV-260801-1170 for customer sj72
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1170 to customer sj72
+[2026-08-01 08:00:16] [INFO] Created invoice INV-260801-1171 for customer rl64
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1171 to customer rl64
+[2026-08-01 08:00:16] [INFO] Created invoice INV-260801-1172 for customer tn74
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1172 to customer tn74
+[2026-08-01 08:00:16] [INFO] Created invoice INV-260801-1173 for customer masjid_240626
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1173 to customer masjid_240626
+[2026-08-01 08:00:16] [INFO] Created invoice INV-260801-1174 for customer gw48
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1174 to customer gw48
+[2026-08-01 08:00:16] [INFO] Created invoice INV-260801-1175 for customer rb81
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1175 to customer rb81
+[2026-08-01 08:00:16] [INFO] Created invoice INV-260801-1176 for customer wl74
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1176 to customer wl74
+[2026-08-01 08:00:16] [INFO] Created invoice INV-260801-1177 for customer dh43
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1177 to customer dh43
+[2026-08-01 08:00:16] [INFO] Created invoice INV-260801-1178 for customer tm71
+[2026-08-01 08:00:16] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:16] [INFO] WhatsApp notification sent for invoice INV-260801-1178 to customer tm71
+[2026-08-01 08:00:17] [INFO] Created invoice INV-260801-1179 for customer ce89
+[2026-08-01 08:00:17] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:17] [INFO] WhatsApp notification sent for invoice INV-260801-1179 to customer ce89
+[2026-08-01 08:00:17] [INFO] Created invoice INV-260801-1180 for customer mr27
+[2026-08-01 08:00:17] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:17] [INFO] WhatsApp notification sent for invoice INV-260801-1180 to customer mr27
+[2026-08-01 08:00:17] [INFO] Created invoice INV-260801-1181 for customer pu48
+[2026-08-01 08:00:17] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:17] [INFO] WhatsApp notification sent for invoice INV-260801-1181 to customer pu48
+[2026-08-01 08:00:17] [INFO] Created invoice INV-260801-1182 for customer mb78
+[2026-08-01 08:00:17] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:17] [INFO] WhatsApp notification sent for invoice INV-260801-1182 to customer mb78
+[2026-08-01 08:00:17] [INFO] Created invoice INV-260801-1183 for customer dn51
+[2026-08-01 08:00:17] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:17] [INFO] WhatsApp notification sent for invoice INV-260801-1183 to customer dn51
+[2026-08-01 08:00:17] [INFO] Created invoice INV-260801-1184 for customer oj85
+[2026-08-01 08:00:17] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:17] [INFO] WhatsApp notification sent for invoice INV-260801-1184 to customer oj85
+[2026-08-01 08:00:17] [INFO] Created invoice INV-260801-1185 for customer ombisapu_120326
+[2026-08-01 08:00:17] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:17] [INFO] WhatsApp notification sent for invoice INV-260801-1185 to customer ombisapu_120326
+[2026-08-01 08:00:17] [INFO] Created invoice INV-260801-1186 for customer dp71
+[2026-08-01 08:00:17] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:17] [INFO] WhatsApp notification sent for invoice INV-260801-1186 to customer dp71
+[2026-08-01 08:00:17] [INFO] Created invoice INV-260801-1187 for customer yt89
+[2026-08-01 08:00:17] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:17] [INFO] WhatsApp notification sent for invoice INV-260801-1187 to customer yt89
+[2026-08-01 08:00:17] [INFO] Created invoice INV-260801-1188 for customer fn73
+[2026-08-01 08:00:17] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:17] [INFO] WhatsApp notification sent for invoice INV-260801-1188 to customer fn73
+[2026-08-01 08:00:17] [INFO] Created invoice INV-260801-1189 for customer th77
+[2026-08-01 08:00:17] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:17] [INFO] WhatsApp notification sent for invoice INV-260801-1189 to customer th77
+[2026-08-01 08:00:17] [INFO] Created invoice INV-260801-1190 for customer mn72
+[2026-08-01 08:00:17] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:17] [INFO] WhatsApp notification sent for invoice INV-260801-1190 to customer mn72
+[2026-08-01 08:00:17] [INFO] Created invoice INV-260801-1191 for customer raima
+[2026-08-01 08:00:17] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:17] [INFO] WhatsApp notification sent for invoice INV-260801-1191 to customer raima
+[2026-08-01 08:00:18] [INFO] Created invoice INV-260801-1192 for customer gn71
+[2026-08-01 08:00:18] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:18] [INFO] WhatsApp notification sent for invoice INV-260801-1192 to customer gn71
+[2026-08-01 08:00:18] [INFO] Created invoice INV-260801-1193 for customer nj74
+[2026-08-01 08:00:18] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:18] [INFO] WhatsApp notification sent for invoice INV-260801-1193 to customer nj74
+[2026-08-01 08:00:18] [INFO] Created invoice INV-260801-1194 for customer ne45
+[2026-08-01 08:00:18] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:18] [INFO] WhatsApp notification sent for invoice INV-260801-1194 to customer ne45
+[2026-08-01 08:00:18] [INFO] Created invoice INV-260801-1195 for customer ys64
+[2026-08-01 08:00:18] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:18] [INFO] WhatsApp notification sent for invoice INV-260801-1195 to customer ys64
+[2026-08-01 08:00:18] [INFO] Created invoice INV-260801-1196 for customer nr38
+[2026-08-01 08:00:18] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:18] [INFO] WhatsApp notification sent for invoice INV-260801-1196 to customer nr38
+[2026-08-01 08:00:18] [INFO] Created invoice INV-260801-1197 for customer st29
+[2026-08-01 08:00:18] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:18] [INFO] WhatsApp notification sent for invoice INV-260801-1197 to customer st29
+[2026-08-01 08:00:18] [INFO] Created invoice INV-260801-1198 for customer hd62
+[2026-08-01 08:00:18] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:18] [INFO] WhatsApp notification sent for invoice INV-260801-1198 to customer hd62
+[2026-08-01 08:00:18] [INFO] Created invoice INV-260801-1199 for customer rl82
+[2026-08-01 08:00:18] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:18] [INFO] WhatsApp notification sent for invoice INV-260801-1199 to customer rl82
+[2026-08-01 08:00:18] [INFO] Created invoice INV-260801-1200 for customer ws62
+[2026-08-01 08:00:18] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:18] [INFO] WhatsApp notification sent for invoice INV-260801-1200 to customer ws62
+[2026-08-01 08:00:18] [INFO] Created invoice INV-260801-1201 for customer ms51
+[2026-08-01 08:00:18] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:18] [INFO] WhatsApp notification sent for invoice INV-260801-1201 to customer ms51
+[2026-08-01 08:00:18] [INFO] Created invoice INV-260801-1202 for customer fw61
+[2026-08-01 08:00:18] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:18] [INFO] WhatsApp notification sent for invoice INV-260801-1202 to customer fw61
+[2026-08-01 08:00:18] [INFO] Created invoice INV-260801-1203 for customer yr62
+[2026-08-01 08:00:18] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:18] [INFO] WhatsApp notification sent for invoice INV-260801-1203 to customer yr62
+[2026-08-01 08:00:18] [INFO] Created invoice INV-260801-1204 for customer rumah_tingkat
+[2026-08-01 08:00:18] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:18] [INFO] WhatsApp notification sent for invoice INV-260801-1204 to customer rumah_tingkat
+[2026-08-01 08:00:19] [INFO] Created invoice INV-260801-1205 for customer wa61
+[2026-08-01 08:00:19] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:19] [INFO] WhatsApp notification sent for invoice INV-260801-1205 to customer wa61
+[2026-08-01 08:00:19] [INFO] Created invoice INV-260801-1206 for customer jy84
+[2026-08-01 08:00:19] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:19] [INFO] WhatsApp notification sent for invoice INV-260801-1206 to customer jy84
+[2026-08-01 08:00:19] [INFO] Created invoice INV-260801-1207 for customer seta_220226
+[2026-08-01 08:00:19] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:19] [INFO] WhatsApp notification sent for invoice INV-260801-1207 to customer seta_220226
+[2026-08-01 08:00:19] [INFO] Created invoice INV-260801-1208 for customer nh63
+[2026-08-01 08:00:19] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:19] [INFO] WhatsApp notification sent for invoice INV-260801-1208 to customer nh63
+[2026-08-01 08:00:19] [INFO] Created invoice INV-260801-1209 for customer gt79
+[2026-08-01 08:00:19] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:19] [INFO] WhatsApp notification sent for invoice INV-260801-1209 to customer gt79
+[2026-08-01 08:00:19] [INFO] Created invoice INV-260801-1210 for customer gs64
+[2026-08-01 08:00:19] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:19] [INFO] WhatsApp notification sent for invoice INV-260801-1210 to customer gs64
+[2026-08-01 08:00:19] [INFO] Created invoice INV-260801-1211 for customer tj62
+[2026-08-01 08:00:19] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:19] [INFO] WhatsApp notification sent for invoice INV-260801-1211 to customer tj62
+[2026-08-01 08:00:19] [INFO] Created invoice INV-260801-1212 for customer hs59
+[2026-08-01 08:00:19] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:19] [INFO] WhatsApp notification sent for invoice INV-260801-1212 to customer hs59
+[2026-08-01 08:00:19] [INFO] Created invoice INV-260801-1213 for customer mb95
+[2026-08-01 08:00:19] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:19] [INFO] WhatsApp notification sent for invoice INV-260801-1213 to customer mb95
+[2026-08-01 08:00:19] [INFO] Created invoice INV-260801-1214 for customer md47
+[2026-08-01 08:00:19] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:19] [INFO] WhatsApp notification sent for invoice INV-260801-1214 to customer md47
+[2026-08-01 08:00:19] [INFO] Created invoice INV-260801-1215 for customer bk84
+[2026-08-01 08:00:19] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:19] [INFO] WhatsApp notification sent for invoice INV-260801-1215 to customer bk84
+[2026-08-01 08:00:19] [INFO] Created invoice INV-260801-1216 for customer ut97
+[2026-08-01 08:00:19] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:19] [INFO] WhatsApp notification sent for invoice INV-260801-1216 to customer ut97
+[2026-08-01 08:00:19] [INFO] Created invoice INV-260801-1217 for customer timhar
+[2026-08-01 08:00:19] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:19] [INFO] WhatsApp notification sent for invoice INV-260801-1217 to customer timhar
+[2026-08-01 08:00:19] [INFO] Created invoice INV-260801-1218 for customer pm74
+[2026-08-01 08:00:19] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:19] [INFO] WhatsApp notification sent for invoice INV-260801-1218 to customer pm74
+[2026-08-01 08:00:20] [INFO] Created invoice INV-260801-1219 for customer tr68
+[2026-08-01 08:00:20] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:20] [INFO] WhatsApp notification sent for invoice INV-260801-1219 to customer tr68
+[2026-08-01 08:00:20] [INFO] Created invoice INV-260801-1220 for customer ja82
+[2026-08-01 08:00:20] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:20] [INFO] WhatsApp notification sent for invoice INV-260801-1220 to customer ja82
+[2026-08-01 08:00:20] [INFO] Created invoice INV-260801-1221 for customer tw73
+[2026-08-01 08:00:20] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:20] [INFO] WhatsApp notification sent for invoice INV-260801-1221 to customer tw73
+[2026-08-01 08:00:20] [INFO] Created invoice INV-260801-1222 for customer voucher_public
+[2026-08-01 08:00:20] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:20] [INFO] WhatsApp notification sent for invoice INV-260801-1222 to customer voucher_public
+[2026-08-01 08:00:20] [INFO] Created invoice INV-260801-1223 for customer ry69
+[2026-08-01 08:00:20] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:20] [INFO] WhatsApp notification sent for invoice INV-260801-1223 to customer ry69
+[2026-08-01 08:00:20] [INFO] Created invoice INV-260801-1224 for customer hy91
+[2026-08-01 08:00:20] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:20] [INFO] WhatsApp notification sent for invoice INV-260801-1224 to customer hy91
+[2026-08-01 08:00:20] [INFO] Created invoice INV-260801-1225 for customer ot72
+[2026-08-01 08:00:20] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:20] [INFO] WhatsApp notification sent for invoice INV-260801-1225 to customer ot72
+[2026-08-01 08:00:20] [INFO] Created invoice INV-260801-1226 for customer kb48
+[2026-08-01 08:00:20] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:20] [INFO] WhatsApp notification sent for invoice INV-260801-1226 to customer kb48
+[2026-08-01 08:00:20] [INFO] Created invoice INV-260801-1227 for customer dw82
+[2026-08-01 08:00:20] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:20] [INFO] WhatsApp notification sent for invoice INV-260801-1227 to customer dw82
+[2026-08-01 08:00:20] [INFO] Created invoice INV-260801-1228 for customer kz70
+[2026-08-01 08:00:20] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-01 08:00:20] [INFO] WhatsApp notification sent for invoice INV-260801-1228 to customer kz70
+[2026-08-01 08:00:20] [INFO] Automatic monthly invoice generation completed
+[2026-08-01 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-01 09:00:00] [INFO] Found 1 invoices due in the next 0 days
+[2026-08-01 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-01 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-01 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1785479390951-300
+[2026-08-01 09:00:01] [INFO] Daily due date reminders completed
+[2026-08-01 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-01 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-01 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-01 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-01 10:07:58] [INFO] Payment recorded: 724
+[2026-08-01 10:07:58] [INFO] 📵 Image notification disabled
+[2026-08-01 10:07:59] [INFO] ✅ WhatsApp text notification sent to 082299338331
+[2026-08-01 10:08:19] [INFO] Payment recorded: 725
+[2026-08-01 10:08:19] [INFO] 📵 Image notification disabled
+[2026-08-01 10:08:19] [INFO] ✅ WhatsApp text notification sent to 085775388768
+[2026-08-01 10:09:47] [INFO] Payment recorded: 726
+[2026-08-01 10:09:47] [INFO] 📵 Image notification disabled
+[2026-08-01 10:09:48] [INFO] ✅ WhatsApp text notification sent to 081373462018
+[2026-08-01 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-01 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-01 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-01 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-01 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-01 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-01 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-01 12:00:00] [INFO] Voucher cleanup completed: Cleaned up 1 expired voucher invoices
+[2026-08-01 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-01 14:18:33] [INFO] Payment recorded: 727
+[2026-08-01 14:18:33] [INFO] 📵 Image notification disabled
+[2026-08-01 14:18:34] [INFO] ✅ WhatsApp text notification sent to 085796113512
+[2026-08-01 14:19:25] [INFO] Payment recorded: 728
+[2026-08-01 14:19:25] [INFO] 📵 Image notification disabled
+[2026-08-01 14:19:26] [INFO] ✅ WhatsApp text notification sent to 085772277847
+[2026-08-01 14:32:06] [INFO] Message received
+{
+  "sender": "174371444404305",
+  "messageLength": 27
+}
+[2026-08-01 14:32:06] [INFO] ✅ Got real number from remoteJidAlt: 628118480514
+[2026-08-01 15:24:57] [INFO] Payment recorded: 729
+[2026-08-01 15:24:57] [INFO] 📵 Image notification disabled
+[2026-08-01 15:24:58] [INFO] ✅ WhatsApp text notification sent to 08118480514
+[2026-08-01 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-01 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-01 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-01 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-01 19:06:03] [INFO] Generating 1 vouchers with prefix V58 and profile 8hari-VCR
+[2026-08-01 19:06:03] [INFO] Voucher created: V58LDDQ (password: V58LDDQ)
+[2026-08-01 19:06:03] [INFO] Successfully generated 1 vouchers
+[2026-08-01 20:02:39] [INFO] Payment recorded: 730
+[2026-08-01 20:02:39] [INFO] 📵 Image notification disabled
+[2026-08-01 20:02:41] [INFO] ✅ WhatsApp text notification sent to 087774466477
+[2026-08-01 21:02:30] [INFO] Generating 1 vouchers with prefix V98 and profile 5hari-VCR
+[2026-08-01 21:02:30] [INFO] Voucher created: V98KBJ5 (password: V98KBJ5)
+[2026-08-01 21:02:30] [INFO] Successfully generated 1 vouchers
+[2026-08-01 23:59:00] [INFO] Starting monthly summary generation...
+[2026-08-01 23:59:00] [INFO] Starting monthly summary generation...
+[2026-08-01 23:59:00] [INFO] Monthly summary saved for 2026-8: {"total_customers":116,"active_customers":113,"monthly_invoices":843,"voucher_invoices":110,"paid_monthly_invoices":684,"paid_voucher_invoices":109,"unpaid_monthly_invoices":159,"unpaid_voucher_invoices":1,"monthly_revenue":106462660,"voucher_revenue":1698000,"monthly_unpaid":24228930,"voucher_unpaid":10000,"total_invoices":953,"paid_invoices":793,"unpaid_invoices":160,"total_revenue":108160660,"total_unpaid":24238930}
+[2026-08-01 23:59:00] [INFO] Monthly summary generated: Monthly summary saved for 2026-8
+[2026-08-01 23:59:00] [INFO] Monthly summary generation completed
+[2026-08-02 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-02 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-02 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-02 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-02 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-02 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-02 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-02 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-02 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-02 09:00:00] [INFO] Found 3 invoices due in the next 0 days
+[2026-08-02 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-02 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-02 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1785592630388-305
+[2026-08-02 09:00:01] [INFO] 📵 Image notification disabled
+[2026-08-02 09:00:04] [INFO] ✅ WhatsApp text notification sent to 085210993900
+[2026-08-02 09:00:04] [INFO] Due date reminder sent for invoice INV-260801-1176
+[2026-08-02 09:00:04] [INFO] 📵 Image notification disabled
+[2026-08-02 09:00:05] [INFO] ✅ WhatsApp text notification sent to 081316180434
+[2026-08-02 09:00:05] [INFO] Due date reminder sent for invoice INV-260801-1123
+[2026-08-02 09:00:05] [INFO] Daily due date reminders completed
+[2026-08-02 09:54:00] [INFO] Payment recorded: 731
+[2026-08-02 09:54:00] [INFO] 📵 Image notification disabled
+[2026-08-02 09:54:01] [INFO] ✅ WhatsApp text notification sent to 085731111788
+[2026-08-02 09:54:19] [INFO] Payment recorded: 732
+[2026-08-02 09:54:19] [INFO] 📵 Image notification disabled
+[2026-08-02 09:54:20] [INFO] ✅ WhatsApp text notification sent to 085742781335
+[2026-08-02 09:56:54] [INFO] Payment recorded: 733
+[2026-08-02 09:56:54] [INFO] 📵 Image notification disabled
+[2026-08-02 09:56:55] [INFO] ✅ WhatsApp text notification sent to 082217080706
+[2026-08-02 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-02 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-02 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-02 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-02 10:41:28] [INFO] Message received
+{
+  "sender": "141854263746802",
+  "messageLength": 17
+}
+[2026-08-02 10:41:28] [INFO] ✅ Got real number from remoteJidAlt: 6281316180434
+[2026-08-02 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-02 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-02 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-02 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-02 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-02 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-02 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-02 12:00:00] [INFO] Voucher cleanup completed: Cleaned up 1 expired voucher invoices
+[2026-08-02 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-02 13:30:08] [INFO] Payment recorded: 734
+[2026-08-02 13:30:08] [INFO] 📵 Image notification disabled
+[2026-08-02 13:30:10] [INFO] ✅ WhatsApp text notification sent to 088212810331
+[2026-08-02 15:17:33] [INFO] Message received
+{
+  "sender": "122407239069699",
+  "messageLength": 15
+}
+[2026-08-02 15:17:33] [INFO] ✅ Got real number from remoteJidAlt: 6285813687861
+[2026-08-02 16:14:22] [INFO] Message received
+{
+  "sender": "137670898540687",
+  "messageLength": 13
+}
+[2026-08-02 16:14:22] [INFO] ✅ Got real number from remoteJidAlt: 6285894387669
+[2026-08-02 16:15:30] [INFO] Message received
+{
+  "sender": "122407239069699",
+  "messageLength": 18
+}
+[2026-08-02 16:15:30] [INFO] ✅ Got real number from remoteJidAlt: 6285813687861
+[2026-08-02 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-02 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-02 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-02 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-02 19:17:10] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 117
+}
+[2026-08-02 19:28:37] [INFO] Message received
+{
+  "sender": "66752952168696",
+  "messageLength": 45
+}
+[2026-08-02 19:28:37] [INFO] ✅ Got real number from remoteJidAlt: 6283189629848
+[2026-08-02 19:29:33] [INFO] Message received
+{
+  "sender": "66752952168696",
+  "messageLength": 11
+}
+[2026-08-02 19:29:33] [INFO] ✅ Got real number from remoteJidAlt: 6283189629848
+[2026-08-02 20:25:46] [INFO] Invoice deleted: INV-260801-1179
+[2026-08-02 20:26:18] [INFO] Invoice created: INV-260802-1232
+[2026-08-02 20:26:18] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-02 20:27:17] [INFO] Payment recorded: 735
+[2026-08-02 20:27:17] [INFO] 📵 Image notification disabled
+[2026-08-02 20:27:19] [INFO] ✅ WhatsApp text notification sent to 089699107384
+[2026-08-03 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-03 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-03 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-03 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-03 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-03 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-03 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-03 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-03 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-03 09:00:00] [INFO] Found 0 invoices due in the next 0 days
+[2026-08-03 09:00:00] [INFO] Daily due date reminders completed
+[2026-08-03 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-03 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-03 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-03 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-03 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-03 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-03 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-03 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-03 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-03 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-03 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-03 12:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-03 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-03 14:10:25] [INFO] Message received
+{
+  "sender": "137670898540687",
+  "messageLength": 26
+}
+[2026-08-03 14:10:25] [INFO] ✅ Got real number from remoteJidAlt: 6285894387669
+[2026-08-03 14:11:56] [INFO] Message received
+{
+  "sender": "137670898540687",
+  "messageLength": 26
+}
+[2026-08-03 14:11:56] [INFO] ✅ Got real number from remoteJidAlt: 6285894387669
+[2026-08-03 15:07:44] [INFO] Payment recorded: 736
+[2026-08-03 15:07:44] [INFO] 📵 Image notification disabled
+[2026-08-03 15:07:45] [INFO] ✅ WhatsApp text notification sent to 085707151531
+[2026-08-03 17:43:44] [INFO] Payment recorded: 737
+[2026-08-03 17:43:44] [INFO] 📵 Image notification disabled
+[2026-08-03 17:43:46] [INFO] ✅ WhatsApp text notification sent to 081317583476
+[2026-08-03 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-03 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-03 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-03 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-03 19:49:03] [INFO] Message received
+{
+  "sender": "122407239069699",
+  "messageLength": 22
+}
+[2026-08-03 19:49:03] [INFO] ✅ Got real number from remoteJidAlt: 6285813687861
+[2026-08-03 20:18:31] [INFO] Generating 1 vouchers with prefix V96 and profile 5hari-VCR
+[2026-08-03 20:18:31] [INFO] Voucher created: V9683KE (password: V9683KE)
+[2026-08-03 20:18:31] [INFO] Successfully generated 1 vouchers
+[2026-08-03 20:53:45] [INFO] Message received
+{
+  "sender": "122407239069699",
+  "messageLength": 59
+}
+[2026-08-03 20:53:45] [INFO] ✅ Got real number from remoteJidAlt: 6285813687861
+[2026-08-03 22:06:14] [INFO] Payment recorded: 738
+[2026-08-03 22:06:14] [INFO] 📵 Image notification disabled
+[2026-08-03 22:06:15] [INFO] ✅ WhatsApp text notification sent to 08997379899
+[2026-08-03 22:06:45] [INFO] Payment recorded: 739
+[2026-08-03 22:06:45] [INFO] 📵 Image notification disabled
+[2026-08-03 22:06:46] [INFO] ✅ WhatsApp text notification sent to 082126141812
+[2026-08-03 22:14:47] [INFO] Invoice deleted: INV-260801-1222
+[2026-08-04 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-04 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-04 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-04 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-04 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-04 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-04 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-04 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-04 08:01:31] [INFO] Payment recorded: 740
+[2026-08-04 08:01:31] [INFO] 📵 Image notification disabled
+[2026-08-04 08:01:32] [INFO] ✅ WhatsApp text notification sent to 087859142914
+[2026-08-04 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-04 09:00:00] [INFO] Found 4 invoices due in the next 0 days
+[2026-08-04 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-04 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-04 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1785762856246-307
+[2026-08-04 09:00:01] [INFO] 📵 Image notification disabled
+[2026-08-04 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-04 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1785762743325-306
+[2026-08-04 09:00:01] [INFO] 📵 Image notification disabled
+[2026-08-04 09:00:02] [INFO] ✅ WhatsApp text notification sent to 082288882116
+[2026-08-04 09:00:02] [INFO] Due date reminder sent for invoice INV-260801-1208
+[2026-08-04 09:00:02] [INFO] 📵 Image notification disabled
+[2026-08-04 09:00:02] [INFO] ✅ WhatsApp text notification sent to 0856949945500
+[2026-08-04 09:00:02] [INFO] Due date reminder sent for invoice INV-260705-996
+[2026-08-04 09:00:02] [INFO] Daily due date reminders completed
+[2026-08-04 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-04 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-04 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-04 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-04 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-04 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-04 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-04 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-04 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-04 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-04 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-04 12:00:00] [INFO] Voucher cleanup completed: Cleaned up 2 expired voucher invoices
+[2026-08-04 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-04 12:27:47] [INFO] Customer nh63 created payment for invoice 1208 using tripay - QRIS
+[2026-08-04 12:28:31] [INFO] Customer nh63 created payment for invoice 776 using tripay - QRIS2
+[2026-08-04 12:29:15] [INFO] Customer nh63 created payment for invoice 1208 using tripay - BNIVA
+[2026-08-04 12:30:03] [INFO] [WEBHOOK] Processing tripay webhook:
+{
+  "body": {
+    "reference": "T3959935747915U6B7M",
+    "merchant_ref": "INV-202606-0944",
+    "payment_method": "QRIS",
+    "payment_method_code": "QRIS2",
+    "total_amount": 205171,
+    "fee_merchant": 0,
+    "fee_customer": 2171,
+    "total_fee": 2171,
+    "amount_received": 203000,
+    "is_closed_payment": 1,
+    "status": "PAID",
+    "paid_at": 1785821402,
+    "note": null
+  },
+  "headers": {
+    "host": "35k.dsthh.web.id",
+    "user-agent": "TriPay Payment/1.0 (+https://tripay.co.id/developer?tab=callback)",
+    "content-length": "294",
+    "accept": "*/*",
+    "accept-encoding": "gzip, br",
+    "cdn-loop": "cloudflare; loops=1",
+    "cf-connecting-ip": "95.111.200.230",
+    "cf-ipcountry": "SG",
+    "cf-ray": "a25b2af9692ffe14-SIN",
+    "cf-visitor": "{\"scheme\":\"https\"}",
+    "cf-warp-tag-id": "dcc3ea5f-a7fc-4b5c-bb50-49eb759c1e95",
+    "connection": "keep-alive",
+    "content-type": "application/json",
+    "x-callback-event": "payment_status",
+    "x-callback-signature": "e81750d2f09f45e6c8555ad6d22e4cc8bd7ce6211f05ff1fd82fb859cb597f3f",
+    "x-forwarded-for": "95.111.200.230",
+    "x-forwarded-proto": "https"
+  }
+}
+[2026-08-04 12:30:03] [INFO] [WEBHOOK] Gateway result:
+{
+  "order_id": "INV-202606-0944",
+  "status": "success",
+  "payment_type": "QRIS",
+  "fraud_status": "accept",
+  "reference": "T3959935747915U6B7M"
+}
+[2026-08-04 12:30:04] [INFO] [WEBHOOK] Processing successful payment for invoice: 776
+[2026-08-04 12:30:04] [INFO] [NOTIFICATION] Sending payment success notification to 082288882116 for invoice INV-202606-0944
+[2026-08-04 12:30:04] [INFO] [NOTIFICATION] WhatsApp message sent successfully to 082288882116
+[2026-08-04 13:03:17] [INFO] Message received
+{
+  "sender": "172395692343487",
+  "messageLength": 11
+}
+[2026-08-04 13:03:17] [INFO] ✅ Got real number from remoteJidAlt: 6282288882116
+[2026-08-04 13:26:13] [INFO] [WEBHOOK] Processing tripay webhook:
+{
+  "body": {
+    "reference": "T3959935747898VK0XP",
+    "merchant_ref": "INV-260801-1208",
+    "payment_method": "QRIS by ShopeePay",
+    "payment_method_code": "QRIS",
+    "total_amount": 205302,
+    "fee_merchant": 0,
+    "fee_customer": 2172,
+    "total_fee": 2172,
+    "amount_received": 203130,
+    "is_closed_payment": 1,
+    "status": "EXPIRED",
+    "paid_at": null,
+    "note": "Transaction expired"
+  },
+  "headers": {
+    "host": "35k.dsthh.web.id",
+    "user-agent": "TriPay Payment/1.0 (+https://tripay.co.id/developer?tab=callback)",
+    "content-length": "320",
+    "accept": "*/*",
+    "accept-encoding": "gzip, br",
+    "cdn-loop": "cloudflare; loops=1",
+    "cf-connecting-ip": "95.111.200.230",
+    "cf-ipcountry": "SG",
+    "cf-ray": "a25b7d43cc522fbd-SIN",
+    "cf-visitor": "{\"scheme\":\"https\"}",
+    "cf-warp-tag-id": "dcc3ea5f-a7fc-4b5c-bb50-49eb759c1e95",
+    "connection": "keep-alive",
+    "content-type": "application/json",
+    "x-callback-event": "payment_status",
+    "x-callback-signature": "da115fdb9c816388474f09b72e2114f51d308844fb66c95c6dcdeb8200b1f802",
+    "x-forwarded-for": "95.111.200.230",
+    "x-forwarded-proto": "https"
+  }
+}
+[2026-08-04 13:26:13] [INFO] [WEBHOOK] Gateway result:
+{
+  "order_id": "INV-260801-1208",
+  "status": "failed",
+  "payment_type": "QRIS by ShopeePay",
+  "fraud_status": "accept",
+  "reference": "T3959935747898VK0XP"
+}
+[2026-08-04 13:26:13] [INFO] [WEBHOOK] Payment status updated: failed
+[2026-08-04 17:49:02] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 26
+}
+[2026-08-04 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-04 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-04 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-04 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-04 19:55:46] [INFO] Payment recorded: 742
+[2026-08-04 19:55:46] [INFO] 📵 Image notification disabled
+[2026-08-04 19:55:47] [INFO] ✅ WhatsApp text notification sent to 082114941699
+[2026-08-04 19:56:23] [INFO] Payment recorded: 743
+[2026-08-04 19:56:23] [INFO] 📵 Image notification disabled
+[2026-08-04 19:56:24] [INFO] ✅ WhatsApp text notification sent to 081210351375
+[2026-08-04 20:02:51] [INFO] Payment recorded: 744
+[2026-08-04 20:02:51] [INFO] 📵 Image notification disabled
+[2026-08-04 20:02:52] [INFO] ✅ WhatsApp text notification sent to 081387971544
+[2026-08-04 20:03:35] [INFO] Payment recorded: 745
+[2026-08-04 20:03:35] [INFO] 📵 Image notification disabled
+[2026-08-04 20:03:36] [INFO] ✅ WhatsApp text notification sent to 08563326323
+[2026-08-04 20:23:55] [INFO] Package updated: Bronze with tax_rate: 11
+[2026-08-04 20:24:16] [INFO] Package updated: Silver with tax_rate: 11
+[2026-08-04 20:25:02] [INFO] Package updated: Gold with tax_rate: 11
+[2026-08-04 20:25:24] [INFO] Package updated: Platinum with tax_rate: 11
+[2026-08-04 20:53:05] [INFO] Package updated: Kantor with tax_rate: 11
+[2026-08-05 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-05 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-05 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-05 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-05 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-05 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-05 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-05 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-05 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-05 09:00:00] [INFO] Found 0 invoices due in the next 0 days
+[2026-08-05 09:00:00] [INFO] Daily due date reminders completed
+[2026-08-05 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-05 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-05 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-05 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-05 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-05 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-05 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-05 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-05 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-05 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-05 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-05 12:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-05 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-05 12:28:12] [INFO] [WEBHOOK] Processing tripay webhook:
+{
+  "body": {
+    "reference": "T3959935747941GUM8E",
+    "merchant_ref": "INV-260801-1208",
+    "payment_method": "BNI Virtual Account",
+    "payment_method_code": "BNIVA",
+    "total_amount": 206105,
+    "fee_merchant": 1275,
+    "fee_customer": 2975,
+    "total_fee": 4250,
+    "amount_received": 201855,
+    "is_closed_payment": 1,
+    "status": "EXPIRED",
+    "paid_at": null,
+    "note": "Transaction expired"
+  },
+  "headers": {
+    "host": "35k.dsthh.web.id",
+    "user-agent": "TriPay Payment/1.0 (+https://tripay.co.id/developer?tab=callback)",
+    "content-length": "326",
+    "accept": "*/*",
+    "accept-encoding": "gzip, br",
+    "cdn-loop": "cloudflare; loops=1",
+    "cf-connecting-ip": "95.111.200.230",
+    "cf-ipcountry": "SG",
+    "cf-ray": "a26365a3bf6a5f7b-SIN",
+    "cf-visitor": "{\"scheme\":\"https\"}",
+    "cf-warp-tag-id": "dcc3ea5f-a7fc-4b5c-bb50-49eb759c1e95",
+    "connection": "keep-alive",
+    "content-type": "application/json",
+    "x-callback-event": "payment_status",
+    "x-callback-signature": "47010de44506720908a90600f4cd9a25d88f970cc080ac65e043358b1b6284c8",
+    "x-forwarded-for": "95.111.200.230",
+    "x-forwarded-proto": "https"
+  }
+}
+[2026-08-05 12:28:12] [INFO] [WEBHOOK] Gateway result:
+{
+  "order_id": "INV-260801-1208",
+  "status": "failed",
+  "payment_type": "BNI Virtual Account",
+  "fraud_status": "accept",
+  "reference": "T3959935747941GUM8E"
+}
+[2026-08-05 12:28:12] [INFO] [WEBHOOK] Payment status updated: failed
+[2026-08-05 14:15:47] [INFO] Payment recorded: 746
+[2026-08-05 14:15:47] [INFO] 📵 Image notification disabled
+[2026-08-05 14:15:48] [INFO] ✅ WhatsApp text notification sent to 087871251960
+[2026-08-05 14:16:05] [INFO] Payment recorded: 747
+[2026-08-05 14:16:05] [INFO] 📵 Image notification disabled
+[2026-08-05 14:16:06] [INFO] ✅ WhatsApp text notification sent to 085213239567
+[2026-08-05 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-05 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-05 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-05 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-05 19:24:01] [INFO] Payment recorded: 748
+[2026-08-05 19:24:01] [INFO] 📵 Image notification disabled
+[2026-08-05 19:24:01] [INFO] ✅ WhatsApp text notification sent to 085891891638
+[2026-08-06 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-06 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-06 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-06 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-06 03:53:23] [INFO] Customer deleted: 085617869133
+[2026-08-06 03:58:04] [INFO] API: Loading customer data for editing phone: 085748662748
+[2026-08-06 03:59:50] [INFO] [WEB-EDIT] username=wr64 status_lama=active status_baru=active connection_type=static
+[2026-08-06 04:19:49] [INFO] [HOTSPOT DEBUG]
+{
+  "username": "dg82",
+  "connection_type": "static",
+  "create_pppoe_user": 1,
+  "pppoe_username": ""
+}
+[2026-08-06 04:20:26] [INFO] [HOTSPOT DEBUG]
+{
+  "username": "dg82",
+  "connection_type": "static",
+  "create_pppoe_user": 1,
+  "pppoe_username": ""
+}
+[2026-08-06 04:20:54] [INFO] [HOTSPOT DEBUG]
+{
+  "username": "dg82",
+  "connection_type": "static",
+  "create_pppoe_user": 0,
+  "pppoe_username": ""
+}
+[2026-08-06 04:24:29] [INFO] [HOTSPOT DEBUG]
+{
+  "username": "dg82",
+  "connection_type": "static",
+  "create_pppoe_user": 1,
+  "pppoe_username": ""
+}
+[2026-08-06 04:24:58] [INFO] Loading customer detail for phone: 082136671949
+[2026-08-06 04:24:58] [INFO] Customer found:
+{
+  "id": 1133,
+  "username": "kantor_pen",
+  "name": "Kantor pen",
+  "phone": "082136671949",
+  "pppoe_username": "pppoe_7428_6m",
+  "email": "kantor_pen@gembok.com",
+  "address": "Asrama rajawali",
+  "latitude": -6.25191577,
+  "longitude": 106.64878032,
+  "package_id": 11,
+  "pppoe_profile": "default",
+  "status": "active",
+  "join_date": "2026-01-01 01:39:57",
+  "cable_type": "fiber",
+  "cable_length": null,
+  "port_number": null,
+  "cable_status": "connected",
+  "cable_notes": "",
+  "billing_day": 9,
+  "auto_suspension": 0,
+  "odp_id": 32,
+  "static_ip": null,
+  "mac_address": null,
+  "assigned_ip": null,
+  "whatsapp_lid": null,
+  "password": null,
+  "connection_type": "pppoe",
+  "hotspot_username": null,
+  "hotspot_profile": null,
+  "package_name": "Kantor",
+  "package_price": 318000,
+  "package_speed": "Upto 50Mbps",
+  "package_image": null,
+  "payment_status": "overdue"
+}
+[2026-08-06 04:24:58] [INFO] Rendering customer detail page for: 082136671949
+[2026-08-06 04:25:09] [INFO] API: Loading customer data for editing phone: 082136671949
+[2026-08-06 04:25:45] [INFO] [WEB-EDIT] username=kantor_pen status_lama=active status_baru=active connection_type=pppoe
+[2026-08-06 04:25:45] [INFO] [BILLING] Syncing Mikrotik PPPoE data for kantor_pen...
+[2026-08-06 04:25:45] [INFO] [GET-PPPOE-BY-USERNAME]
+{
+  "username": "pppoe_7428_6m",
+  "found": false
+}
+[2026-08-06 04:25:45] [INFO] [PPPOE-LOOKUP]
+{
+  "oldUsername": "pppoe_7428_6m",
+  "newUsername": "pppoe_7428_6m",
+  "mkUser": null
+}
+[2026-08-06 04:25:45] [INFO] [PPPOE-CREATE-BARU]
+{
+  "newUsername": "pppoe_7428_6m",
+  "targetProfile": "Admin"
+}
+[2026-08-06 04:25:45] [INFO] [PPPOE-CREATE-RESULT]
+{
+  "success": false,
+  "message": "Gagal menambah secret PPPoE: input does not match any value of profile"
+}
+[2026-08-06 04:25:52] [INFO] [HOTSPOT DEBUG]
+{
+  "username": "dg82",
+  "connection_type": "static",
+  "create_pppoe_user": 1,
+  "pppoe_username": ""
+}
+[2026-08-06 04:25:53] [INFO] ✅ WhatsApp text notification sent to 082136671949
+[2026-08-06 04:25:53] [INFO] Welcome message sent to Letda Arh Bustanul (082136671949)
+[2026-08-06 04:25:53] [INFO] Welcome message sent to Letda Arh Bustanul (082136671949)
+[2026-08-06 04:25:53] [INFO] [CREATE-USER-DEBUG]
+{
+  "create_pppoe_user": 1,
+  "connection_type": "static",
+  "username": "dg82",
+  "pppoe_username": ""
+}
+[2026-08-06 04:25:53] [INFO] [DEBUG]
+{
+  "connection_type": "static",
+  "username": "dg82",
+  "pppoe_username": "",
+  "profileToUse": "Gold",
+  "shouldCreate": true
+}
+[2026-08-06 04:31:37] [INFO] ✅ WhatsApp text notification sent to 085694994550
+[2026-08-06 05:13:50] [INFO] Payment recorded: 749
+[2026-08-06 05:13:50] [INFO] 📵 Image notification disabled
+[2026-08-06 05:13:51] [INFO] ✅ WhatsApp text notification sent to 085298116962
+[2026-08-06 05:15:15] [INFO] Payment recorded: 750
+[2026-08-06 05:15:15] [INFO] 📵 Image notification disabled
+[2026-08-06 05:15:16] [INFO] ✅ WhatsApp text notification sent to 085772623500
+[2026-08-06 05:15:37] [INFO] Invoice deleted: INV-260801-1126
+[2026-08-06 05:16:03] [INFO] Invoice created: INV-260806-1238
+[2026-08-06 05:16:03] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-06 05:16:15] [INFO] Payment recorded: 751
+[2026-08-06 05:16:15] [INFO] 📵 Image notification disabled
+[2026-08-06 05:16:16] [INFO] ✅ WhatsApp text notification sent to 082217118489
+[2026-08-06 05:24:08] [INFO] API: Loading customer data for editing phone: 082217118489
+[2026-08-06 05:24:19] [INFO] [WEB-EDIT] username=yj37 status_lama=active status_baru=active connection_type=hotspot
+[2026-08-06 05:25:08] [INFO] Payment recorded: 752
+[2026-08-06 05:25:08] [INFO] 📵 Image notification disabled
+[2026-08-06 05:25:09] [INFO] ✅ WhatsApp text notification sent to 085232436424
+[2026-08-06 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-06 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-06 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-06 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-06 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-06 09:00:00] [INFO] Found 2 invoices due in the next 0 days
+[2026-08-06 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-06 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-06 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1785923625158-310
+[2026-08-06 09:00:01] [INFO] 📵 Image notification disabled
+[2026-08-06 09:00:02] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-06 09:00:02] [INFO] Due date reminder sent for invoice INV-VCR-1785912048395-309
+[2026-08-06 09:00:02] [INFO] Daily due date reminders completed
+[2026-08-06 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-06 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-06 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-06 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-06 10:08:17] [INFO] Payment recorded: 753
+[2026-08-06 10:08:17] [INFO] 📵 Image notification disabled
+[2026-08-06 10:08:18] [INFO] ✅ WhatsApp text notification sent to 085220217272
+[2026-08-06 10:12:19] [INFO] Payment recorded: 754
+[2026-08-06 10:12:19] [INFO] 📵 Image notification disabled
+[2026-08-06 10:12:19] [INFO] ✅ WhatsApp text notification sent to 085220217272
+[2026-08-06 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-06 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-06 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-06 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-06 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-06 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-06 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-06 12:00:00] [INFO] Voucher cleanup completed: Cleaned up 2 expired voucher invoices
+[2026-08-06 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-06 12:44:57] [INFO] Message received
+{
+  "sender": "124485516660834",
+  "messageLength": 98
+}
+[2026-08-06 12:44:57] [INFO] ✅ Got real number from remoteJidAlt: 6289674273370
+[2026-08-06 13:07:52] [INFO] Message received
+{
+  "sender": "124485516660834",
+  "messageLength": 11
+}
+[2026-08-06 13:07:52] [INFO] ✅ Got real number from remoteJidAlt: 6289674273370
+[2026-08-06 13:08:12] [INFO] Message received
+{
+  "sender": "124485516660834",
+  "messageLength": 31
+}
+[2026-08-06 13:08:12] [INFO] ✅ Got real number from remoteJidAlt: 6289674273370
+[2026-08-06 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-06 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-06 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-06 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-06 18:00:55] [INFO] Payment recorded: 755
+[2026-08-06 18:00:55] [INFO] 📵 Image notification disabled
+[2026-08-06 18:00:57] [INFO] ✅ WhatsApp text notification sent to 085775115479
+[2026-08-06 18:30:36] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 52
+}
+[2026-08-06 21:14:20] [INFO] Generating 1 vouchers with prefix V21 and profile 1bulan-VCR
+[2026-08-06 21:14:20] [INFO] Voucher created: V21R8CP (password: V21R8CP)
+[2026-08-06 21:14:20] [INFO] Successfully generated 1 vouchers
+[2026-08-06 21:17:34] [INFO] Message received
+{
+  "sender": "125052402020396",
+  "messageLength": 31
+}
+[2026-08-06 21:17:34] [INFO] ✅ Got real number from remoteJidAlt: 6282110961806
+[2026-08-06 21:43:22] [INFO] Message received
+{
+  "sender": "125052402020396",
+  "messageLength": 64
+}
+[2026-08-06 21:43:22] [INFO] ✅ Got real number from remoteJidAlt: 6282110961806
+[2026-08-06 21:45:58] [INFO] Message received
+{
+  "sender": "125052402020396",
+  "messageLength": 36
+}
+[2026-08-06 21:45:58] [INFO] ✅ Got real number from remoteJidAlt: 6282110961806
+[2026-08-06 21:46:26] [INFO] Message received
+{
+  "sender": "125052402020396",
+  "messageLength": 9
+}
+[2026-08-06 21:46:26] [INFO] ✅ Got real number from remoteJidAlt: 6282110961806
+[2026-08-06 21:46:49] [INFO] Message received
+{
+  "sender": "125052402020396",
+  "messageLength": 25
+}
+[2026-08-06 21:46:49] [INFO] ✅ Got real number from remoteJidAlt: 6282110961806
+[2026-08-06 21:51:16] [INFO] Message received
+{
+  "sender": "125052402020396",
+  "messageLength": 40
+}
+[2026-08-06 21:51:16] [INFO] ✅ Got real number from remoteJidAlt: 6282110961806
+[2026-08-06 21:51:48] [INFO] Message received
+{
+  "sender": "125052402020396",
+  "messageLength": 37
+}
+[2026-08-06 21:51:48] [INFO] ✅ Got real number from remoteJidAlt: 6282110961806
+[2026-08-07 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-07 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-07 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-07 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-07 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-07 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-07 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-07 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-07 06:45:26] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 163
+}
+[2026-08-07 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-07 09:00:00] [INFO] Found 1 invoices due in the next 0 days
+[2026-08-07 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-07 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-07 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1786025433373-311
+[2026-08-07 09:00:01] [INFO] Daily due date reminders completed
+[2026-08-07 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-07 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-07 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-07 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-07 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-07 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-07 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-07 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-07 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-07 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-07 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-07 12:00:00] [INFO] Voucher cleanup completed: Cleaned up 1 expired voucher invoices
+[2026-08-07 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-07 13:05:44] [INFO] Payment recorded: 756
+[2026-08-07 13:05:44] [INFO] 📵 Image notification disabled
+[2026-08-07 13:05:46] [INFO] ✅ WhatsApp text notification sent to 081214301669
+[2026-08-07 17:01:28] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 86
+}
+[2026-08-07 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-07 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-07 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-07 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-07 19:26:49] [INFO] Generating 1 vouchers with prefix V51 and profile 2hari-VCR
+[2026-08-07 19:26:49] [INFO] Voucher created: V51U042 (password: V51U042)
+[2026-08-07 19:26:49] [INFO] Successfully generated 1 vouchers
+[2026-08-07 20:50:42] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-08-07 20:50:44] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-08-07 20:50:44] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-08-07 20:50:44] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-08-07 20:50:44] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-07 20:50:44] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-08-07 20:50:44] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-08-07 20:50:44] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-08-07 20:50:44] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-07 20:50:56] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-08-07 20:51:02] [INFO] Starting Telegram bot initialization...
+[2026-08-07 20:51:02] [INFO] Creating Telegraf instance...
+[2026-08-07 20:51:02] [INFO] Initializing Telegram commands...
+[2026-08-07 20:51:02] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-08-07 20:51:02] [INFO] Launching Telegram bot (Long Polling)...
+[2026-08-07 20:51:02] [INFO] Attempting to start server on configured port: 3003
+[2026-08-07 20:51:02] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-08-07 20:51:02] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-08-07 20:51:02] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-08-07 20:51:02] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-08-07 20:51:02] [INFO] Environment: development
+[2026-08-07 20:51:06] [INFO] Telegram bot initialization completed
+[2026-08-07 20:51:09] [INFO] WhatsApp socket set in pppoe-notifications module
+[2026-08-07 20:51:09] [INFO] WhatsApp socket set in pppoe-commands module
+[2026-08-07 20:51:09] [INFO] WhatsApp socket set in genieacs-commands module
+[2026-08-07 20:51:09] [INFO] PPPoE monitoring started with interval 60000ms
+[2026-08-07 20:51:09] [INFO] RX Power Warning monitoring is disabled
+[2026-08-07 20:51:09] [INFO] RX Power Recap monitoring is disabled
+[2026-08-07 20:51:09] [INFO] Offline Notification monitoring is disabled
+[2026-08-07 20:51:09] [INFO] IntervalManager initialized successfully
+[2026-08-07 20:51:09] [INFO] Interval Manager initialized with all monitoring systems
+[2026-08-07 20:51:09] [INFO] PPPoE monitoring auto-started on initialization
+[2026-08-07 20:51:09] [INFO] PPPoE monitoring initialized
+[2026-08-07 20:52:09] [INFO] Connected to Mikrotik at 10.5.5.1:3691
+[2026-08-07 21:21:56] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-08-07 21:21:58] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-08-07 21:21:58] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-08-07 21:21:59] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-08-07 21:21:59] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-07 21:21:59] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-08-07 21:21:59] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-08-07 21:21:59] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-08-07 21:21:59] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-07 21:22:09] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-08-07 21:22:11] [INFO] Starting Telegram bot initialization...
+[2026-08-07 21:22:11] [INFO] Creating Telegraf instance...
+[2026-08-07 21:22:11] [INFO] Initializing Telegram commands...
+[2026-08-07 21:22:11] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-08-07 21:22:11] [INFO] Launching Telegram bot (Long Polling)...
+[2026-08-07 21:22:11] [INFO] Attempting to start server on configured port: 3003
+[2026-08-07 21:22:11] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-08-07 21:22:11] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-08-07 21:22:11] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-08-07 21:22:11] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-08-07 21:22:11] [INFO] Environment: development
+[2026-08-07 21:22:15] [INFO] Telegram bot initialization completed
+[2026-08-07 21:22:23] [INFO] WhatsApp socket set in pppoe-notifications module
+[2026-08-07 21:22:23] [INFO] WhatsApp socket set in pppoe-commands module
+[2026-08-07 21:22:23] [INFO] WhatsApp socket set in genieacs-commands module
+[2026-08-07 21:22:23] [INFO] PPPoE monitoring started with interval 60000ms
+[2026-08-07 21:22:23] [INFO] RX Power Warning monitoring is disabled
+[2026-08-07 21:22:23] [INFO] RX Power Recap monitoring is disabled
+[2026-08-07 21:22:23] [INFO] Offline Notification monitoring is disabled
+[2026-08-07 21:22:23] [INFO] IntervalManager initialized successfully
+[2026-08-07 21:22:23] [INFO] Interval Manager initialized with all monitoring systems
+[2026-08-07 21:22:23] [INFO] PPPoE monitoring auto-started on initialization
+[2026-08-07 21:22:23] [INFO] PPPoE monitoring initialized
+[2026-08-07 21:23:24] [INFO] Connected to Mikrotik at 10.5.5.1:3691
+[2026-08-07 21:35:52] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-08-07 21:35:55] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-08-07 21:35:55] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-08-07 21:35:55] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-08-07 21:35:55] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-07 21:35:55] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-08-07 21:35:55] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-08-07 21:35:55] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-08-07 21:35:55] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-07 21:36:04] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-08-07 21:36:05] [INFO] Starting Telegram bot initialization...
+[2026-08-07 21:36:05] [INFO] Creating Telegraf instance...
+[2026-08-07 21:36:05] [INFO] Initializing Telegram commands...
+[2026-08-07 21:36:06] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-08-07 21:36:06] [INFO] Launching Telegram bot (Long Polling)...
+[2026-08-07 21:36:06] [INFO] Attempting to start server on configured port: 3003
+[2026-08-07 21:36:06] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-08-07 21:36:06] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-08-07 21:36:06] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-08-07 21:36:06] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-08-07 21:36:06] [INFO] Environment: development
+[2026-08-07 21:36:10] [INFO] Telegram bot initialization completed
+[2026-08-07 21:36:14] [INFO] WhatsApp socket set in pppoe-notifications module
+[2026-08-07 21:36:14] [INFO] WhatsApp socket set in pppoe-commands module
+[2026-08-07 21:36:14] [INFO] WhatsApp socket set in genieacs-commands module
+[2026-08-07 21:36:14] [INFO] PPPoE monitoring started with interval 60000ms
+[2026-08-07 21:36:14] [INFO] RX Power Warning monitoring is disabled
+[2026-08-07 21:36:14] [INFO] RX Power Recap monitoring is disabled
+[2026-08-07 21:36:14] [INFO] Offline Notification monitoring is disabled
+[2026-08-07 21:36:14] [INFO] IntervalManager initialized successfully
+[2026-08-07 21:36:14] [INFO] Interval Manager initialized with all monitoring systems
+[2026-08-07 21:36:14] [INFO] PPPoE monitoring auto-started on initialization
+[2026-08-07 21:36:14] [INFO] PPPoE monitoring initialized
+[2026-08-08 14:22:21] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-08-08 14:22:54] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-08-08 14:22:54] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-08-08 14:22:54] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-08-08 14:22:54] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-08 14:22:56] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-08-08 14:22:56] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-08-08 14:22:56] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-08-08 14:22:56] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-08 14:24:50] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-08-08 14:25:00] [INFO] Starting Telegram bot initialization...
+[2026-08-08 14:25:00] [INFO] Creating Telegraf instance...
+[2026-08-08 14:25:00] [INFO] Initializing Telegram commands...
+[2026-08-08 14:25:00] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-08-08 14:25:00] [INFO] Launching Telegram bot (Long Polling)...
+[2026-08-08 14:25:00] [INFO] Attempting to start server on configured port: 3003
+[2026-08-08 14:25:00] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-08-08 14:25:00] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-08-08 14:25:00] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-08-08 14:25:00] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-08-08 14:25:00] [INFO] Environment: development
+[2026-08-08 14:25:05] [INFO] WhatsApp socket set in pppoe-notifications module
+[2026-08-08 14:25:06] [INFO] WhatsApp socket set in pppoe-commands module
+[2026-08-08 14:25:06] [INFO] WhatsApp socket set in genieacs-commands module
+[2026-08-08 14:25:06] [INFO] PPPoE monitoring started with interval 60000ms
+[2026-08-08 14:25:08] [INFO] RX Power Warning monitoring is disabled
+[2026-08-08 14:25:08] [INFO] RX Power Recap monitoring is disabled
+[2026-08-08 14:25:08] [INFO] Offline Notification monitoring is disabled
+[2026-08-08 14:25:08] [INFO] IntervalManager initialized successfully
+[2026-08-08 14:25:08] [INFO] Interval Manager initialized with all monitoring systems
+[2026-08-08 14:25:08] [INFO] PPPoE monitoring auto-started on initialization
+[2026-08-08 14:25:08] [INFO] PPPoE monitoring initialized
+[2026-08-08 14:25:08] [INFO] Telegram bot initialization completed
+[2026-08-08 14:26:13] [INFO] Connected to Mikrotik at 10.5.5.1:3691
+[2026-08-08 15:00:46] [INFO] Payment recorded: 757
+[2026-08-08 15:00:46] [INFO] 📵 Image notification disabled
+[2026-08-08 15:00:49] [INFO] ✅ WhatsApp text notification sent to 081261979400
+[2026-08-08 15:01:59] [INFO] Payment recorded: 758
+[2026-08-08 15:01:59] [INFO] 📵 Image notification disabled
+[2026-08-08 15:02:00] [INFO] ✅ WhatsApp text notification sent to 082113688077
+[2026-08-08 16:30:28] [INFO] Message received
+{
+  "sender": "137670898540687",
+  "messageLength": 32
+}
+[2026-08-08 16:30:28] [INFO] ✅ Got real number from remoteJidAlt: 6285894387669
+[2026-08-08 16:59:21] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 58
+}
+[2026-08-08 17:00:46] [INFO] Message received
+{
+  "sender": "125052402020396",
+  "messageLength": 33
+}
+[2026-08-08 17:00:46] [INFO] ✅ Got real number from remoteJidAlt: 6282110961806
+[2026-08-08 17:18:25] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-08-08 17:18:27] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-08-08 17:18:27] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-08-08 17:18:27] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-08-08 17:18:27] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-08 17:18:27] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-08-08 17:18:27] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-08-08 17:18:27] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-08-08 17:18:27] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-08 17:18:40] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-08-08 17:18:41] [INFO] Starting Telegram bot initialization...
+[2026-08-08 17:18:41] [INFO] Creating Telegraf instance...
+[2026-08-08 17:18:41] [INFO] Initializing Telegram commands...
+[2026-08-08 17:18:41] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-08-08 17:18:41] [INFO] Launching Telegram bot (Long Polling)...
+[2026-08-08 17:18:41] [INFO] Attempting to start server on configured port: 3003
+[2026-08-08 17:18:41] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-08-08 17:18:41] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-08-08 17:18:41] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-08-08 17:18:41] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-08-08 17:18:41] [INFO] Environment: development
+[2026-08-08 17:18:56] [INFO] Telegram bot initialization completed
+[2026-08-08 17:18:57] [INFO] WhatsApp socket set in pppoe-notifications module
+[2026-08-08 17:18:57] [INFO] WhatsApp socket set in pppoe-commands module
+[2026-08-08 17:18:57] [INFO] WhatsApp socket set in genieacs-commands module
+[2026-08-08 17:18:57] [INFO] PPPoE monitoring started with interval 60000ms
+[2026-08-08 17:18:57] [INFO] RX Power Warning monitoring is disabled
+[2026-08-08 17:18:57] [INFO] RX Power Recap monitoring is disabled
+[2026-08-08 17:18:57] [INFO] Offline Notification monitoring is disabled
+[2026-08-08 17:18:57] [INFO] IntervalManager initialized successfully
+[2026-08-08 17:18:57] [INFO] Interval Manager initialized with all monitoring systems
+[2026-08-08 17:18:57] [INFO] PPPoE monitoring auto-started on initialization
+[2026-08-08 17:18:57] [INFO] PPPoE monitoring initialized
+[2026-08-09 07:14:50] [INFO] Connected to Mikrotik at 10.5.5.1:3691
+[2026-08-09 09:01:47] [INFO] Generating 1 vouchers with prefix V65 and profile 1hari-VCR
+[2026-08-09 09:01:47] [INFO] Voucher created: V65CN3Z (password: V65CN3Z)
+[2026-08-09 09:01:47] [INFO] Successfully generated 1 vouchers
+[2026-08-09 09:44:57] [INFO] Payment recorded: 759
+[2026-08-09 09:44:57] [INFO] 📵 Image notification disabled
+[2026-08-09 09:44:58] [INFO] ✅ WhatsApp text notification sent to 082299705905
+[2026-08-09 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-09 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-09 12:00:00] [INFO] Voucher cleanup completed: Cleaned up 1 expired voucher invoices
+[2026-08-09 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-09 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-09 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-09 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-09 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-09 19:33:08] [INFO] Generating 1 vouchers with prefix V80 and profile 8hari-VCR
+[2026-08-09 19:33:09] [INFO] Voucher created: V8039NQ (password: V8039NQ)
+[2026-08-09 19:33:09] [INFO] Successfully generated 1 vouchers
+[2026-08-09 20:21:56] [INFO] Generating 1 vouchers with prefix V27 and profile 5hari-VCR
+[2026-08-09 20:21:56] [INFO] Voucher created: V27C39D (password: V27C39D)
+[2026-08-09 20:21:56] [INFO] Successfully generated 1 vouchers
+[2026-08-10 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-10 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-10 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-10 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-10 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-10 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-10 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-10 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-10 08:31:20] [INFO] Customer ws62 created payment for invoice 1200 using tripay - QRIS2
+[2026-08-10 08:38:14] [INFO] [WEBHOOK] Processing tripay webhook:
+{
+  "body": {
+    "reference": "T3959935985428VF5MP",
+    "merchant_ref": "INV-260801-1200",
+    "payment_method": "QRIS",
+    "payment_method_code": "QRIS2",
+    "total_amount": 143825,
+    "fee_merchant": 0,
+    "fee_customer": 1745,
+    "total_fee": 1745,
+    "amount_received": 142080,
+    "is_closed_payment": 1,
+    "status": "PAID",
+    "paid_at": 1786325894,
+    "note": null
+  },
+  "headers": {
+    "host": "35k.dsthh.web.id",
+    "user-agent": "TriPay Payment/1.0 (+https://tripay.co.id/developer?tab=callback)",
+    "content-length": "294",
+    "accept": "*/*",
+    "accept-encoding": "gzip, br",
+    "cdn-loop": "cloudflare; loops=1",
+    "cf-connecting-ip": "95.111.200.230",
+    "cf-ipcountry": "SG",
+    "cf-ray": "a28b47aa5a43fd81-SIN",
+    "cf-visitor": "{\"scheme\":\"https\"}",
+    "cf-warp-tag-id": "57693cbf-4a71-46df-b099-64d47dc6762b",
+    "connection": "keep-alive",
+    "content-type": "application/json",
+    "x-callback-event": "payment_status",
+    "x-callback-signature": "6ae8c34648ee557061348209e70a3e55e7d1678f953caae39d2968e5ee9354a6",
+    "x-forwarded-for": "95.111.200.230",
+    "x-forwarded-proto": "https"
+  }
+}
+[2026-08-10 08:38:14] [INFO] [WEBHOOK] Gateway result:
+{
+  "order_id": "INV-260801-1200",
+  "status": "success",
+  "payment_type": "QRIS",
+  "fraud_status": "accept",
+  "reference": "T3959935985428VF5MP"
+}
+[2026-08-10 08:38:14] [INFO] [WEBHOOK] Processing successful payment for invoice: 1200
+[2026-08-10 08:38:14] [INFO] [NOTIFICATION] Sending payment success notification to 081285773128 for invoice INV-260801-1200
+[2026-08-10 08:38:15] [INFO] [NOTIFICATION] WhatsApp message sent successfully to 081285773128
+[2026-08-10 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-10 09:00:00] [INFO] Found 7 invoices due in the next 0 days
+[2026-08-10 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-10 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-10 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1786240674053-315
+[2026-08-10 09:00:01] [INFO] 📵 Image notification disabled
+[2026-08-10 09:00:01] [INFO] ✅ WhatsApp text notification sent to 085217397058
+[2026-08-10 09:00:01] [INFO] Due date reminder sent for invoice INV-260801-1211
+[2026-08-10 09:00:01] [INFO] 📵 Image notification disabled
+[2026-08-10 09:00:02] [INFO] ✅ WhatsApp text notification sent to 0895356088990
+[2026-08-10 09:00:02] [INFO] Due date reminder sent for invoice INV-260801-1195
+[2026-08-10 09:00:02] [INFO] 📵 Image notification disabled
+[2026-08-10 09:00:03] [INFO] ✅ WhatsApp text notification sent to 081282169932
+[2026-08-10 09:00:03] [INFO] Due date reminder sent for invoice INV-260801-1184
+[2026-08-10 09:00:03] [INFO] 📵 Image notification disabled
+[2026-08-10 09:00:04] [INFO] ✅ WhatsApp text notification sent to 089602817591
+[2026-08-10 09:00:04] [INFO] Due date reminder sent for invoice INV-260801-1165
+[2026-08-10 09:00:04] [INFO] 📵 Image notification disabled
+[2026-08-10 09:00:04] [INFO] ✅ WhatsApp text notification sent to 085748662748
+[2026-08-10 09:00:04] [INFO] Due date reminder sent for invoice INV-260801-1146
+[2026-08-10 09:00:04] [INFO] 📵 Image notification disabled
+[2026-08-10 09:00:05] [INFO] ✅ WhatsApp text notification sent to 085715379213
+[2026-08-10 09:00:05] [INFO] Due date reminder sent for invoice INV-260801-1132
+[2026-08-10 09:00:05] [INFO] Daily due date reminders completed
+[2026-08-10 09:01:10] [INFO] Message received
+{
+  "sender": "42370355749033",
+  "messageLength": 25
+}
+[2026-08-10 09:01:10] [INFO] ✅ Got real number from remoteJidAlt: 62895356088990
+[2026-08-10 09:09:36] [INFO] Message received
+{
+  "sender": "42370355749033",
+  "messageLength": 37
+}
+[2026-08-10 09:09:36] [INFO] ✅ Got real number from remoteJidAlt: 62895356088990
+[2026-08-10 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-10 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-10 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-10 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-10 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-10 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-10 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-10 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-10 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-10 11:56:20] [INFO] Generating 1 vouchers with prefix V68 and profile 5hari-VCR
+[2026-08-10 11:56:20] [INFO] Voucher created: V68YRSZ (password: V68YRSZ)
+[2026-08-10 11:56:20] [INFO] Successfully generated 1 vouchers
+[2026-08-10 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-10 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-10 12:00:00] [INFO] Voucher cleanup completed: Cleaned up 1 expired voucher invoices
+[2026-08-10 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-10 14:26:49] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 11
+}
+[2026-08-10 17:29:39] [INFO] Invoice deleted: INV-202606-7383
+[2026-08-10 17:29:59] [INFO] Payment recorded: 761
+[2026-08-10 17:29:59] [INFO] 📵 Image notification disabled
+[2026-08-10 17:30:00] [INFO] ✅ WhatsApp text notification sent to 082125464186
+[2026-08-10 17:30:10] [INFO] Payment recorded: 762
+[2026-08-10 17:30:11] [INFO] 📵 Image notification disabled
+[2026-08-10 17:30:11] [INFO] ✅ WhatsApp text notification sent to 082125464186
+[2026-08-10 17:30:36] [INFO] Payment recorded: 763
+[2026-08-10 17:30:36] [INFO] 📵 Image notification disabled
+[2026-08-10 17:30:37] [INFO] ✅ WhatsApp text notification sent to 087785476686
+[2026-08-10 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-10 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-10 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-10 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-11 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-11 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-11 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-11 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-11 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-11 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-11 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-11 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-11 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-11 09:00:00] [INFO] Found 6 invoices due in the next 0 days
+[2026-08-11 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-11 09:00:03] [INFO] ✅ WhatsApp text notification sent to 089619704566
+[2026-08-11 09:00:03] [INFO] Due date reminder sent for invoice INV-260801-1220
+[2026-08-11 09:00:03] [INFO] 📵 Image notification disabled
+[2026-08-11 09:00:04] [INFO] ✅ WhatsApp text notification sent to 081385467616
+[2026-08-11 09:00:04] [INFO] Due date reminder sent for invoice INV-260801-1221
+[2026-08-11 09:00:04] [INFO] 📵 Image notification disabled
+[2026-08-11 09:00:05] [INFO] ✅ WhatsApp text notification sent to 082123362235
+[2026-08-11 09:00:05] [INFO] Due date reminder sent for invoice INV-260801-1225
+[2026-08-11 09:00:05] [INFO] 📵 Image notification disabled
+[2026-08-11 09:00:06] [INFO] ✅ WhatsApp text notification sent to 085945563480
+[2026-08-11 09:00:06] [INFO] Due date reminder sent for invoice INV-260801-1207
+[2026-08-11 09:00:06] [INFO] 📵 Image notification disabled
+[2026-08-11 09:00:08] [INFO] ✅ WhatsApp text notification sent to 082112470188
+[2026-08-11 09:00:08] [INFO] Due date reminder sent for invoice INV-260801-1209
+[2026-08-11 09:00:08] [INFO] 📵 Image notification disabled
+[2026-08-11 09:00:10] [INFO] ✅ WhatsApp text notification sent to 081233884958
+[2026-08-11 09:00:10] [INFO] Due date reminder sent for invoice INV-260801-1193
+[2026-08-11 09:00:10] [INFO] Daily due date reminders completed
+[2026-08-11 09:23:53] [INFO] Message received
+{
+  "sender": "150195174125766",
+  "messageLength": 34
+}
+[2026-08-11 09:23:53] [INFO] ✅ Got real number from remoteJidAlt: 6289619704566
+[2026-08-11 09:28:23] [INFO] Payment recorded: 764
+[2026-08-11 09:28:23] [INFO] 📵 Image notification disabled
+[2026-08-11 09:28:24] [INFO] ✅ WhatsApp text notification sent to 085716882534
+[2026-08-11 09:28:38] [INFO] Payment recorded: 765
+[2026-08-11 09:28:38] [INFO] 📵 Image notification disabled
+[2026-08-11 09:28:39] [INFO] ✅ WhatsApp text notification sent to 085892429672
+[2026-08-11 09:29:27] [INFO] Payment recorded: 766
+[2026-08-11 09:29:27] [INFO] 📵 Image notification disabled
+[2026-08-11 09:29:28] [INFO] ✅ WhatsApp text notification sent to 089619704566
+[2026-08-11 09:29:56] [INFO] Payment recorded: 767
+[2026-08-11 09:29:56] [INFO] 📵 Image notification disabled
+[2026-08-11 09:29:57] [INFO] ✅ WhatsApp text notification sent to 082123362235
+[2026-08-11 09:35:14] [INFO] Payment recorded: 768
+[2026-08-11 09:35:14] [INFO] 📵 Image notification disabled
+[2026-08-11 09:35:15] [INFO] ✅ WhatsApp text notification sent to 081285394544
+[2026-08-11 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-11 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-11 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-11 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-11 10:20:14] [INFO] Customer seta_220226 created payment for invoice 1207 using tripay - MANDIRIVA
+[2026-08-11 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-11 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-11 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-11 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-11 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-11 11:15:33] [INFO] Payment recorded: 769
+[2026-08-11 11:15:33] [INFO] 📵 Image notification disabled
+[2026-08-11 11:15:34] [INFO] ✅ WhatsApp text notification sent to 085945563480
+[2026-08-11 11:16:48] [INFO] Payment recorded: 770
+[2026-08-11 11:16:49] [INFO] 📵 Image notification disabled
+[2026-08-11 11:16:49] [INFO] ✅ WhatsApp text notification sent to 082276689426
+[2026-08-11 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-11 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-11 12:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-11 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-11 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-11 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-11 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-11 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-11 18:34:06] [INFO] Generating 1 vouchers with prefix V95 and profile 5hari-VCR
+[2026-08-11 18:34:06] [INFO] Voucher created: V959W9B (password: V959W9B)
+[2026-08-11 18:34:06] [INFO] Successfully generated 1 vouchers
+[2026-08-11 19:09:09] [INFO] Message received
+{
+  "sender": "137670898540687",
+  "messageLength": 10
+}
+[2026-08-11 19:09:09] [INFO] ✅ Got real number from remoteJidAlt: 6285894387669
+[2026-08-12 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-12 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-12 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-12 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-12 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-12 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-12 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-12 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-12 08:30:52] [INFO] Payment recorded: 771
+[2026-08-12 08:30:52] [INFO] 📵 Image notification disabled
+[2026-08-12 08:30:53] [INFO] ✅ WhatsApp text notification sent to 081233884958
+[2026-08-12 08:31:19] [INFO] Payment recorded: 772
+[2026-08-12 08:31:19] [INFO] 📵 Image notification disabled
+[2026-08-12 08:31:20] [INFO] ✅ WhatsApp text notification sent to 085238833250
+[2026-08-12 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-12 09:00:00] [INFO] Found 3 invoices due in the next 0 days
+[2026-08-12 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-12 09:00:00] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-12 09:00:00] [INFO] Due date reminder sent for invoice INV-VCR-1786447971085-321
+[2026-08-12 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-12 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-12 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1786447964946-320
+[2026-08-12 09:00:01] [INFO] 📵 Image notification disabled
+[2026-08-12 09:00:01] [INFO] ✅ WhatsApp text notification sent to 081400817579
+[2026-08-12 09:00:01] [INFO] Due date reminder sent for invoice INV-260801-1153
+[2026-08-12 09:00:01] [INFO] Daily due date reminders completed
+[2026-08-12 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-12 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-12 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-12 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-12 10:15:30] [INFO] Payment recorded: 773
+[2026-08-12 10:15:30] [INFO] 📵 Image notification disabled
+[2026-08-12 10:15:30] [INFO] ✅ WhatsApp text notification sent to 081387933982
+[2026-08-12 10:22:05] [INFO] [WEBHOOK] Processing tripay webhook:
+{
+  "body": {
+    "reference": "T3959936039910SRPUK",
+    "merchant_ref": "INV-260801-1207",
+    "payment_method": "Mandiri Virtual Account",
+    "payment_method_code": "MANDIRIVA",
+    "total_amount": 206105,
+    "fee_merchant": 1275,
+    "fee_customer": 2975,
+    "total_fee": 4250,
+    "amount_received": 201855,
+    "is_closed_payment": 1,
+    "status": "EXPIRED",
+    "paid_at": null,
+    "note": "Transaction expired"
+  },
+  "headers": {
+    "host": "35k.dsthh.web.id",
+    "user-agent": "TriPay Payment/1.0 (+https://tripay.co.id/developer?tab=callback)",
+    "content-length": "334",
+    "accept": "*/*",
+    "accept-encoding": "gzip, br",
+    "cdn-loop": "cloudflare; loops=1",
+    "cf-connecting-ip": "95.111.200.230",
+    "cf-ipcountry": "SG",
+    "cf-ray": "a29c5a89ee39fcfc-SIN",
+    "cf-visitor": "{\"scheme\":\"https\"}",
+    "cf-warp-tag-id": "57693cbf-4a71-46df-b099-64d47dc6762b",
+    "connection": "keep-alive",
+    "content-type": "application/json",
+    "x-callback-event": "payment_status",
+    "x-callback-signature": "293c764f1e067ba2c6cf810db24e666480235754fd6ff0ab91bdb588f004abe1",
+    "x-forwarded-for": "95.111.200.230",
+    "x-forwarded-proto": "https"
+  }
+}
+[2026-08-12 10:22:05] [INFO] [WEBHOOK] Gateway result:
+{
+  "order_id": "INV-260801-1207",
+  "status": "failed",
+  "payment_type": "Mandiri Virtual Account",
+  "fraud_status": "accept",
+  "reference": "T3959936039910SRPUK"
+}
+[2026-08-12 10:22:05] [INFO] [WEBHOOK] Payment status updated: failed
+[2026-08-12 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-12 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-12 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-12 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-12 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-12 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-12 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-12 12:00:00] [INFO] Voucher cleanup completed: Cleaned up 2 expired voucher invoices
+[2026-08-12 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-12 16:28:54] [INFO] Payment recorded: 774
+[2026-08-12 16:28:54] [INFO] 📵 Image notification disabled
+[2026-08-12 16:28:55] [INFO] ✅ WhatsApp text notification sent to 082238000808
+[2026-08-12 16:29:09] [INFO] Payment recorded: 775
+[2026-08-12 16:29:09] [INFO] 📵 Image notification disabled
+[2026-08-12 16:29:09] [INFO] ✅ WhatsApp text notification sent to 082238000808
+[2026-08-12 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-12 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-12 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-12 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-13 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-13 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-13 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-13 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-13 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-13 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-13 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-13 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-13 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-13 09:00:00] [INFO] Found 0 invoices due in the next 0 days
+[2026-08-13 09:00:00] [INFO] Daily due date reminders completed
+[2026-08-13 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-13 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-13 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-13 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-13 10:33:00] [INFO] Payment recorded: 776
+[2026-08-13 10:33:00] [INFO] 📵 Image notification disabled
+[2026-08-13 10:33:01] [INFO] ✅ WhatsApp text notification sent to 082112314878
+[2026-08-13 10:33:14] [INFO] Payment recorded: 777
+[2026-08-13 10:33:14] [INFO] 📵 Image notification disabled
+[2026-08-13 10:33:15] [INFO] ✅ WhatsApp text notification sent to 089674273370
+[2026-08-13 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-13 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-13 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-13 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-13 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-13 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-13 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-13 12:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-13 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-13 13:46:45] [INFO] Payment recorded: 778
+[2026-08-13 13:46:45] [INFO] 📵 Image notification disabled
+[2026-08-13 13:46:46] [INFO] ✅ WhatsApp text notification sent to 081310966787
+[2026-08-13 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-13 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-13 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-13 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-13 20:59:36] [INFO] Payment recorded: 779
+[2026-08-13 20:59:36] [INFO] 📵 Image notification disabled
+[2026-08-13 20:59:37] [INFO] ✅ WhatsApp text notification sent to 085715379213
+[2026-08-13 21:05:02] [INFO] Payment recorded: 780
+[2026-08-13 21:05:02] [INFO] 📵 Image notification disabled
+[2026-08-13 21:05:03] [INFO] ✅ WhatsApp text notification sent to 089687855876
+[2026-08-13 23:33:14] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 48
+}
+[2026-08-14 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-14 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-14 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-14 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-14 05:39:47] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-08-14 05:39:48] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-08-14 05:39:48] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-08-14 05:39:48] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-08-14 05:39:48] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-14 05:39:48] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-08-14 05:39:48] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-08-14 05:39:48] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-08-14 05:39:48] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-14 05:39:52] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-08-14 05:39:53] [INFO] Starting Telegram bot initialization...
+[2026-08-14 05:39:53] [INFO] Creating Telegraf instance...
+[2026-08-14 05:39:53] [INFO] Initializing Telegram commands...
+[2026-08-14 05:39:53] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-08-14 05:39:53] [INFO] Launching Telegram bot (Long Polling)...
+[2026-08-14 05:39:53] [INFO] Attempting to start server on configured port: 3003
+[2026-08-14 05:39:53] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-08-14 05:39:53] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-08-14 05:39:53] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-08-14 05:39:53] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-08-14 05:39:53] [INFO] Environment: development
+[2026-08-14 05:39:59] [INFO] WhatsApp socket set in pppoe-notifications module
+[2026-08-14 05:39:59] [INFO] WhatsApp socket set in pppoe-commands module
+[2026-08-14 05:39:59] [INFO] WhatsApp socket set in genieacs-commands module
+[2026-08-14 05:39:59] [INFO] PPPoE monitoring started with interval 60000ms
+[2026-08-14 05:39:59] [INFO] RX Power Warning monitoring is disabled
+[2026-08-14 05:39:59] [INFO] RX Power Recap monitoring is disabled
+[2026-08-14 05:39:59] [INFO] Offline Notification monitoring is disabled
+[2026-08-14 05:39:59] [INFO] IntervalManager initialized successfully
+[2026-08-14 05:39:59] [INFO] Interval Manager initialized with all monitoring systems
+[2026-08-14 05:39:59] [INFO] PPPoE monitoring auto-started on initialization
+[2026-08-14 05:39:59] [INFO] PPPoE monitoring initialized
+[2026-08-14 05:40:02] [INFO] Telegram bot initialization completed
+[2026-08-14 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-14 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-14 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-14 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-14 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-14 09:00:00] [INFO] Found 2 invoices due in the next 0 days
+[2026-08-14 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-14 09:00:00] [INFO] Due date reminder sent for invoice INV-260801-1182
+[2026-08-14 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-14 09:00:00] [INFO] Due date reminder sent for invoice INV-260801-1177
+[2026-08-14 09:00:00] [INFO] Daily due date reminders completed
+[2026-08-14 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-14 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-14 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-14 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-14 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-14 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-14 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-14 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-14 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-14 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-14 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-14 12:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-14 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-14 13:08:00] [INFO] Connected to Mikrotik at 10.5.5.1:3691
+[2026-08-14 13:11:47] [INFO] Payment recorded: 781
+[2026-08-14 13:11:47] [INFO] 📵 Image notification disabled
+[2026-08-14 13:11:49] [INFO] ✅ WhatsApp text notification sent to 081283488317
+[2026-08-14 13:50:50] [INFO] Generating 1 vouchers with prefix V91 and profile 1bulan-VCR
+[2026-08-14 13:50:50] [INFO] Voucher created: V91DJ9F (password: V91DJ9F)
+[2026-08-14 13:50:50] [INFO] Successfully generated 1 vouchers
+[2026-08-14 16:41:58] [INFO] Message received
+{
+  "sender": "125052402020396",
+  "messageLength": 29
+}
+[2026-08-14 16:41:58] [INFO] ✅ Got real number from remoteJidAlt: 6282110961806
+[2026-08-14 16:59:52] [INFO] Message received
+{
+  "sender": "66752952168696",
+  "messageLength": 64
+}
+[2026-08-14 16:59:52] [INFO] ✅ Got real number from remoteJidAlt: 6283189629848
+[2026-08-14 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-14 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-14 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-14 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-14 19:13:24] [INFO] Generating 1 vouchers with prefix V09 and profile 1bulan-VCR
+[2026-08-14 19:13:24] [INFO] Voucher created: V09BWHX (password: V09BWHX)
+[2026-08-14 19:13:24] [INFO] Successfully generated 1 vouchers
+[2026-08-14 21:32:08] [INFO] Generating 1 vouchers with prefix V19 and profile 1hari-VCR
+[2026-08-14 21:32:08] [INFO] Voucher created: V19KNV0 (password: V19KNV0)
+[2026-08-14 21:32:08] [INFO] Successfully generated 1 vouchers
+[2026-08-14 23:11:09] [INFO] Generating 1 vouchers with prefix V95 and profile 2hari-VCR
+[2026-08-14 23:11:09] [INFO] Voucher created: V95CYFH (password: V95CYFH)
+[2026-08-14 23:11:09] [INFO] Successfully generated 1 vouchers
+[2026-08-15 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-15 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-15 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-15 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-15 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-15 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-15 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-15 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-15 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-15 09:00:00] [INFO] Found 2 invoices due in the next 0 days
+[2026-08-15 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-15 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-15 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1786717889487-327
+[2026-08-15 09:00:01] [INFO] 📵 Image notification disabled
+[2026-08-15 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-15 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1786717888664-326
+[2026-08-15 09:00:01] [INFO] Daily due date reminders completed
+[2026-08-15 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-15 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-15 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-15 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-15 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-15 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-15 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-15 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-15 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-15 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-15 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-15 12:00:00] [INFO] Voucher cleanup completed: Cleaned up 2 expired voucher invoices
+[2026-08-15 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-15 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-15 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-15 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-15 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-15 19:09:48] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 21
+}
+[2026-08-15 19:25:50] [INFO] Generating 1 vouchers with prefix V18 and profile 1bulan-VCR
+[2026-08-15 19:25:50] [INFO] Voucher created: V18ZG4I (password: V18ZG4I)
+[2026-08-15 19:25:50] [INFO] Successfully generated 1 vouchers
+[2026-08-16 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-16 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-16 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-16 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-16 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-16 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-16 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-16 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-16 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-16 09:00:00] [INFO] Found 2 invoices due in the next 0 days
+[2026-08-16 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-16 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-16 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1786791375565-330
+[2026-08-16 09:00:01] [INFO] 📵 Image notification disabled
+[2026-08-16 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-16 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1786791374376-329
+[2026-08-16 09:00:01] [INFO] Daily due date reminders completed
+[2026-08-16 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-16 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-16 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-16 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-16 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-16 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-16 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-16 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-16 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-16 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-16 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-16 12:00:00] [INFO] Voucher cleanup completed: Cleaned up 2 expired voucher invoices
+[2026-08-16 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-16 12:52:53] [INFO] Payment recorded: 782
+[2026-08-16 12:52:53] [INFO] 📵 Image notification disabled
+[2026-08-16 12:52:54] [INFO] ✅ WhatsApp text notification sent to 081359673739
+[2026-08-16 15:17:10] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-08-16 15:17:11] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-08-16 15:17:11] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-08-16 15:17:11] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-08-16 15:17:11] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-16 15:17:11] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-08-16 15:17:11] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-08-16 15:17:11] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-08-16 15:17:11] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-16 15:17:15] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-08-16 15:17:16] [INFO] Starting Telegram bot initialization...
+[2026-08-16 15:17:16] [INFO] Creating Telegraf instance...
+[2026-08-16 15:17:16] [INFO] Initializing Telegram commands...
+[2026-08-16 15:17:16] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-08-16 15:17:16] [INFO] Launching Telegram bot (Long Polling)...
+[2026-08-16 15:17:16] [INFO] Attempting to start server on configured port: 3003
+[2026-08-16 15:17:16] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-08-16 15:17:16] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-08-16 15:17:16] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-08-16 15:17:16] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-08-16 15:17:16] [INFO] Environment: development
+[2026-08-16 15:17:17] [INFO] WhatsApp socket set in pppoe-notifications module
+[2026-08-16 15:17:17] [INFO] WhatsApp socket set in pppoe-commands module
+[2026-08-16 15:17:17] [INFO] WhatsApp socket set in genieacs-commands module
+[2026-08-16 15:17:17] [INFO] PPPoE monitoring started with interval 60000ms
+[2026-08-16 15:17:17] [INFO] RX Power Warning monitoring is disabled
+[2026-08-16 15:17:17] [INFO] RX Power Recap monitoring is disabled
+[2026-08-16 15:17:17] [INFO] Offline Notification monitoring is disabled
+[2026-08-16 15:17:17] [INFO] IntervalManager initialized successfully
+[2026-08-16 15:17:17] [INFO] Interval Manager initialized with all monitoring systems
+[2026-08-16 15:17:17] [INFO] PPPoE monitoring auto-started on initialization
+[2026-08-16 15:17:17] [INFO] PPPoE monitoring initialized
+[2026-08-16 15:17:20] [INFO] Telegram bot initialization completed
+[2026-08-16 15:18:25] [INFO] Connected to Mikrotik at 10.5.5.1:3691
+[2026-08-16 17:13:06] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 123
+}
+[2026-08-16 17:18:22] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-08-16 17:18:23] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-08-16 17:18:23] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-08-16 17:18:23] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-08-16 17:18:23] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-16 17:18:23] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-08-16 17:18:23] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-08-16 17:18:23] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-08-16 17:18:23] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-16 17:18:25] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-08-16 17:18:25] [INFO] Starting Telegram bot initialization...
+[2026-08-16 17:18:25] [INFO] Creating Telegraf instance...
+[2026-08-16 17:18:25] [INFO] Initializing Telegram commands...
+[2026-08-16 17:18:25] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-08-16 17:18:25] [INFO] Launching Telegram bot (Long Polling)...
+[2026-08-16 17:18:25] [INFO] Attempting to start server on configured port: 3003
+[2026-08-16 17:18:25] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-08-16 17:18:25] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-08-16 17:18:25] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-08-16 17:18:25] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-08-16 17:18:25] [INFO] Environment: development
+[2026-08-16 17:18:26] [INFO] WhatsApp socket set in pppoe-notifications module
+[2026-08-16 17:18:26] [INFO] WhatsApp socket set in pppoe-commands module
+[2026-08-16 17:18:26] [INFO] WhatsApp socket set in genieacs-commands module
+[2026-08-16 17:18:26] [INFO] PPPoE monitoring started with interval 60000ms
+[2026-08-16 17:18:26] [INFO] RX Power Warning monitoring is disabled
+[2026-08-16 17:18:26] [INFO] RX Power Recap monitoring is disabled
+[2026-08-16 17:18:26] [INFO] Offline Notification monitoring is disabled
+[2026-08-16 17:18:26] [INFO] IntervalManager initialized successfully
+[2026-08-16 17:18:26] [INFO] Interval Manager initialized with all monitoring systems
+[2026-08-16 17:18:26] [INFO] PPPoE monitoring auto-started on initialization
+[2026-08-16 17:18:26] [INFO] PPPoE monitoring initialized
+[2026-08-16 17:18:30] [INFO] Telegram bot initialization completed
+[2026-08-16 17:19:26] [INFO] Connected to Mikrotik at 10.5.5.1:3691
+[2026-08-16 17:20:52] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 209
+}
+[2026-08-16 17:35:31] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-08-16 17:35:31] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-08-16 17:35:31] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-08-16 17:35:31] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-08-16 17:35:31] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-16 17:35:31] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-08-16 17:35:31] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-08-16 17:35:31] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-08-16 17:35:31] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-16 17:35:34] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-08-16 17:35:34] [INFO] Starting Telegram bot initialization...
+[2026-08-16 17:35:34] [INFO] Creating Telegraf instance...
+[2026-08-16 17:35:34] [INFO] Initializing Telegram commands...
+[2026-08-16 17:35:34] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-08-16 17:35:34] [INFO] Launching Telegram bot (Long Polling)...
+[2026-08-16 17:35:34] [INFO] Attempting to start server on configured port: 3003
+[2026-08-16 17:35:34] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-08-16 17:35:34] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-08-16 17:35:34] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-08-16 17:35:34] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-08-16 17:35:34] [INFO] Environment: development
+[2026-08-16 17:35:35] [INFO] WhatsApp socket set in pppoe-notifications module
+[2026-08-16 17:35:35] [INFO] WhatsApp socket set in pppoe-commands module
+[2026-08-16 17:35:35] [INFO] WhatsApp socket set in genieacs-commands module
+[2026-08-16 17:35:35] [INFO] PPPoE monitoring started with interval 60000ms
+[2026-08-16 17:35:35] [INFO] RX Power Warning monitoring is disabled
+[2026-08-16 17:35:35] [INFO] RX Power Recap monitoring is disabled
+[2026-08-16 17:35:35] [INFO] Offline Notification monitoring is disabled
+[2026-08-16 17:35:35] [INFO] IntervalManager initialized successfully
+[2026-08-16 17:35:35] [INFO] Interval Manager initialized with all monitoring systems
+[2026-08-16 17:35:35] [INFO] PPPoE monitoring auto-started on initialization
+[2026-08-16 17:35:35] [INFO] PPPoE monitoring initialized
+[2026-08-16 17:35:38] [INFO] Telegram bot initialization completed
+[2026-08-16 17:36:35] [INFO] Connected to Mikrotik at 10.5.5.1:3691
+[2026-08-16 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-16 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-16 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-16 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-16 18:42:42] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-08-16 18:42:42] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-08-16 18:42:42] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-08-16 18:42:43] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-08-16 18:42:43] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-16 18:42:43] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-08-16 18:42:43] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-08-16 18:42:43] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-08-16 18:42:43] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-16 18:42:47] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-08-16 18:42:47] [INFO] Starting Telegram bot initialization...
+[2026-08-16 18:42:47] [INFO] Creating Telegraf instance...
+[2026-08-16 18:42:47] [INFO] Initializing Telegram commands...
+[2026-08-16 18:42:47] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-08-16 18:42:47] [INFO] Launching Telegram bot (Long Polling)...
+[2026-08-16 18:42:47] [INFO] Attempting to start server on configured port: 3003
+[2026-08-16 18:42:47] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-08-16 18:42:47] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-08-16 18:42:47] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-08-16 18:42:47] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-08-16 18:42:47] [INFO] Environment: development
+[2026-08-16 18:42:48] [INFO] WhatsApp socket set in pppoe-notifications module
+[2026-08-16 18:42:48] [INFO] WhatsApp socket set in pppoe-commands module
+[2026-08-16 18:42:48] [INFO] WhatsApp socket set in genieacs-commands module
+[2026-08-16 18:42:49] [INFO] PPPoE monitoring started with interval 60000ms
+[2026-08-16 18:42:49] [INFO] RX Power Warning monitoring is disabled
+[2026-08-16 18:42:49] [INFO] RX Power Recap monitoring is disabled
+[2026-08-16 18:42:49] [INFO] Offline Notification monitoring is disabled
+[2026-08-16 18:42:49] [INFO] IntervalManager initialized successfully
+[2026-08-16 18:42:49] [INFO] Interval Manager initialized with all monitoring systems
+[2026-08-16 18:42:49] [INFO] PPPoE monitoring auto-started on initialization
+[2026-08-16 18:42:49] [INFO] PPPoE monitoring initialized
+[2026-08-16 18:42:51] [INFO] Telegram bot initialization completed
+[2026-08-16 18:43:49] [INFO] Connected to Mikrotik at 10.5.5.1:3691
+[2026-08-16 20:28:26] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-08-16 20:28:26] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-08-16 20:28:26] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-08-16 20:28:26] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-08-16 20:28:26] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-16 20:28:26] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-08-16 20:28:26] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-08-16 20:28:26] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-08-16 20:28:26] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-16 20:28:31] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-08-16 20:28:31] [INFO] Starting Telegram bot initialization...
+[2026-08-16 20:28:31] [INFO] Creating Telegraf instance...
+[2026-08-16 20:28:31] [INFO] Initializing Telegram commands...
+[2026-08-16 20:28:31] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-08-16 20:28:31] [INFO] Launching Telegram bot (Long Polling)...
+[2026-08-16 20:28:31] [INFO] Attempting to start server on configured port: 3003
+[2026-08-16 20:28:31] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-08-16 20:28:31] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-08-16 20:28:31] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-08-16 20:28:31] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-08-16 20:28:31] [INFO] Environment: development
+[2026-08-16 20:28:36] [INFO] WhatsApp socket set in pppoe-notifications module
+[2026-08-16 20:28:36] [INFO] WhatsApp socket set in pppoe-commands module
+[2026-08-16 20:28:36] [INFO] WhatsApp socket set in genieacs-commands module
+[2026-08-16 20:28:36] [INFO] PPPoE monitoring started with interval 60000ms
+[2026-08-16 20:28:36] [INFO] RX Power Warning monitoring is disabled
+[2026-08-16 20:28:36] [INFO] RX Power Recap monitoring is disabled
+[2026-08-16 20:28:36] [INFO] Offline Notification monitoring is disabled
+[2026-08-16 20:28:36] [INFO] IntervalManager initialized successfully
+[2026-08-16 20:28:36] [INFO] Interval Manager initialized with all monitoring systems
+[2026-08-16 20:28:36] [INFO] PPPoE monitoring auto-started on initialization
+[2026-08-16 20:28:36] [INFO] PPPoE monitoring initialized
+[2026-08-16 20:28:39] [INFO] Telegram bot initialization completed
+[2026-08-16 21:19:10] [INFO] Payment recorded: 783
+[2026-08-16 21:19:10] [INFO] 📵 Image notification disabled
+[2026-08-17 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-17 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-17 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-17 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-17 03:42:37] [INFO] Connected to Mikrotik at 10.5.5.1:3691
+[2026-08-17 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-17 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-17 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-17 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-17 07:50:17] [INFO] Generating 1 vouchers with prefix V38 and profile 15hari-VCR
+[2026-08-17 07:50:17] [INFO] Voucher created: V38HW3Y (password: V38HW3Y)
+[2026-08-17 07:50:17] [INFO] Successfully generated 1 vouchers
+[2026-08-17 08:55:39] [INFO] Payment recorded: 784
+[2026-08-17 08:55:39] [INFO] 📵 Image notification disabled
+[2026-08-17 08:55:40] [INFO] ✅ WhatsApp text notification sent to 085748612618
+[2026-08-17 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-17 09:00:00] [INFO] Found 60 invoices due in the next 0 days
+[2026-08-17 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:00] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:00] [INFO] Due date reminder sent for invoice INV-VCR-1786899326635-391
+[2026-08-17 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1786899296432-390
+[2026-08-17 09:00:01] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1786899280484-389
+[2026-08-17 09:00:01] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:02] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:02] [INFO] Due date reminder sent for invoice INV-VCR-1786899275135-388
+[2026-08-17 09:00:02] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:02] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:02] [INFO] Due date reminder sent for invoice INV-VCR-1786899272697-387
+[2026-08-17 09:00:02] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:02] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:02] [INFO] Due date reminder sent for invoice INV-VCR-1786899270075-386
+[2026-08-17 09:00:02] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:02] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:02] [INFO] Due date reminder sent for invoice INV-VCR-1786895834313-385
+[2026-08-17 09:00:02] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:04] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:04] [INFO] Due date reminder sent for invoice INV-VCR-1786895825563-384
+[2026-08-17 09:00:04] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:04] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:04] [INFO] Due date reminder sent for invoice INV-VCR-1786895732250-383
+[2026-08-17 09:00:04] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:04] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:04] [INFO] Due date reminder sent for invoice INV-VCR-1786895731025-380
+[2026-08-17 09:00:04] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:04] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:04] [INFO] Due date reminder sent for invoice INV-VCR-1786895731210-381
+[2026-08-17 09:00:04] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:05] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:05] [INFO] Due date reminder sent for invoice INV-VCR-1786895731307-382
+[2026-08-17 09:00:05] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:05] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:05] [INFO] Due date reminder sent for invoice INV-VCR-1786895730348-377
+[2026-08-17 09:00:05] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:05] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:05] [INFO] Due date reminder sent for invoice INV-VCR-1786895730528-378
+[2026-08-17 09:00:05] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:05] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:05] [INFO] Due date reminder sent for invoice INV-VCR-1786895730722-379
+[2026-08-17 09:00:05] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:06] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:06] [INFO] Due date reminder sent for invoice INV-VCR-1786895729453-374
+[2026-08-17 09:00:06] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:06] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:06] [INFO] Due date reminder sent for invoice INV-VCR-1786895729654-375
+[2026-08-17 09:00:06] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:06] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:06] [INFO] Due date reminder sent for invoice INV-VCR-1786895729958-376
+[2026-08-17 09:00:06] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:06] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:06] [INFO] Due date reminder sent for invoice INV-VCR-1786895728575-372
+[2026-08-17 09:00:06] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:07] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:07] [INFO] Due date reminder sent for invoice INV-VCR-1786895728693-373
+[2026-08-17 09:00:07] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:07] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:07] [INFO] Due date reminder sent for invoice INV-VCR-1786895725709-371
+[2026-08-17 09:00:07] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:07] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:07] [INFO] Due date reminder sent for invoice INV-VCR-1786895723297-367
+[2026-08-17 09:00:07] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:08] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:08] [INFO] Due date reminder sent for invoice INV-VCR-1786895723418-368
+[2026-08-17 09:00:08] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:08] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:08] [INFO] Due date reminder sent for invoice INV-VCR-1786895723534-369
+[2026-08-17 09:00:08] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:09] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:09] [INFO] Due date reminder sent for invoice INV-VCR-1786895723803-370
+[2026-08-17 09:00:09] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:09] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:09] [INFO] Due date reminder sent for invoice INV-VCR-1786895722675-365
+[2026-08-17 09:00:09] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:09] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:09] [INFO] Due date reminder sent for invoice INV-VCR-1786895722985-366
+[2026-08-17 09:00:09] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:09] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:09] [INFO] Due date reminder sent for invoice INV-VCR-1786895721769-364
+[2026-08-17 09:00:09] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:10] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:10] [INFO] Due date reminder sent for invoice INV-VCR-1786895714963-363
+[2026-08-17 09:00:10] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:10] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:10] [INFO] Due date reminder sent for invoice INV-VCR-1786895591806-362
+[2026-08-17 09:00:10] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:10] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:10] [INFO] Due date reminder sent for invoice INV-VCR-1786893543992-361
+[2026-08-17 09:00:10] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:10] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:10] [INFO] Due date reminder sent for invoice INV-VCR-1786893542123-360
+[2026-08-17 09:00:10] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:11] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:11] [INFO] Due date reminder sent for invoice INV-VCR-1786890212415-359
+[2026-08-17 09:00:11] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:11] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:11] [INFO] Due date reminder sent for invoice INV-VCR-1786890210796-358
+[2026-08-17 09:00:11] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:11] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:11] [INFO] Due date reminder sent for invoice INV-VCR-1786890205761-357
+[2026-08-17 09:00:11] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:12] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:12] [INFO] Due date reminder sent for invoice INV-VCR-1786890202557-356
+[2026-08-17 09:00:12] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:12] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:12] [INFO] Due date reminder sent for invoice INV-VCR-1786890181775-355
+[2026-08-17 09:00:12] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:12] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:12] [INFO] Due date reminder sent for invoice INV-VCR-1786890176063-354
+[2026-08-17 09:00:12] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:12] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:12] [INFO] Due date reminder sent for invoice INV-VCR-1786890174382-353
+[2026-08-17 09:00:12] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:13] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:13] [INFO] Due date reminder sent for invoice INV-VCR-1786890166628-352
+[2026-08-17 09:00:13] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:13] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:13] [INFO] Due date reminder sent for invoice INV-VCR-1786890159521-351
+[2026-08-17 09:00:13] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:13] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:13] [INFO] Due date reminder sent for invoice INV-VCR-1786890151492-350
+[2026-08-17 09:00:13] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:14] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:14] [INFO] Due date reminder sent for invoice INV-VCR-1786889904360-349
+[2026-08-17 09:00:14] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:14] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:14] [INFO] Due date reminder sent for invoice INV-VCR-1786889617795-348
+[2026-08-17 09:00:14] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:14] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:14] [INFO] Due date reminder sent for invoice INV-VCR-1786889605505-347
+[2026-08-17 09:00:14] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:15] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:15] [INFO] Due date reminder sent for invoice INV-VCR-1786889590985-346
+[2026-08-17 09:00:15] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:15] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:15] [INFO] Due date reminder sent for invoice INV-VCR-1786889582808-345
+[2026-08-17 09:00:15] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:15] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:15] [INFO] Due date reminder sent for invoice INV-VCR-1786889579624-344
+[2026-08-17 09:00:15] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:16] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:16] [INFO] Due date reminder sent for invoice INV-VCR-1786889570036-343
+[2026-08-17 09:00:16] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:16] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:16] [INFO] Due date reminder sent for invoice INV-VCR-1786889368194-342
+[2026-08-17 09:00:16] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:16] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:16] [INFO] Due date reminder sent for invoice INV-VCR-1786889360040-341
+[2026-08-17 09:00:16] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:16] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:16] [INFO] Due date reminder sent for invoice INV-VCR-1786889347085-340
+[2026-08-17 09:00:16] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:17] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:17] [INFO] Due date reminder sent for invoice INV-VCR-1786889335045-339
+[2026-08-17 09:00:17] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:17] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:17] [INFO] Due date reminder sent for invoice INV-VCR-1786889332995-338
+[2026-08-17 09:00:17] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:17] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:17] [INFO] Due date reminder sent for invoice INV-VCR-1786889330423-337
+[2026-08-17 09:00:17] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:18] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:18] [INFO] Due date reminder sent for invoice INV-VCR-1786889327824-336
+[2026-08-17 09:00:18] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:18] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:18] [INFO] Due date reminder sent for invoice INV-VCR-1786888574298-335
+[2026-08-17 09:00:18] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:18] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:18] [INFO] Due date reminder sent for invoice INV-VCR-1786888563101-334
+[2026-08-17 09:00:18] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:18] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:18] [INFO] Due date reminder sent for invoice INV-VCR-1786888554533-333
+[2026-08-17 09:00:18] [INFO] 📵 Image notification disabled
+[2026-08-17 09:00:19] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-17 09:00:19] [INFO] Due date reminder sent for invoice INV-VCR-1786888544696-332
+[2026-08-17 09:00:19] [INFO] Daily due date reminders completed
+[2026-08-17 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-17 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-17 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-17 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-17 10:07:45] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 2
+}
+[2026-08-17 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-17 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-17 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-17 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-17 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-17 11:17:36] [INFO] Generating 1 vouchers with prefix V86 and profile 5hari-VCR
+[2026-08-17 11:17:36] [INFO] Voucher created: V86ZGGX (password: V86ZGGX)
+[2026-08-17 11:17:36] [INFO] Successfully generated 1 vouchers
+[2026-08-17 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-17 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-17 12:00:00] [INFO] Voucher cleanup completed: Cleaned up 60 expired voucher invoices
+[2026-08-17 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-17 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-17 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-17 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-17 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-18 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-18 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-18 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-18 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-18 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-18 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-18 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-18 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-18 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-18 09:00:00] [INFO] Found 0 invoices due in the next 0 days
+[2026-08-18 09:00:00] [INFO] Daily due date reminders completed
+[2026-08-18 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-18 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-18 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-18 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-18 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-18 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-18 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-18 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-18 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-18 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-18 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-18 12:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-18 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-18 12:03:17] [INFO] Generating 1 vouchers with prefix V42 and profile 8hari-VCR
+[2026-08-18 12:03:17] [INFO] Voucher created: V42RTEJ (password: V42RTEJ)
+[2026-08-18 12:03:17] [INFO] Successfully generated 1 vouchers
+[2026-08-18 17:19:39] [INFO] Generating 1 vouchers with prefix V62 and profile 2hari-VCR
+[2026-08-18 17:19:39] [INFO] Voucher created: V626O5N (password: V626O5N)
+[2026-08-18 17:19:39] [INFO] Successfully generated 1 vouchers
+[2026-08-18 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-18 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-18 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-18 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-19 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-19 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-19 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-19 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-19 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-19 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-19 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-19 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-19 08:41:10] [INFO] Message received
+{
+  "sender": "137670898540687",
+  "messageLength": 31
+}
+[2026-08-19 08:41:10] [INFO] ✅ Got real number from remoteJidAlt: 6285894387669
+[2026-08-19 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-19 09:00:00] [INFO] Found 7 invoices due in the next 0 days
+[2026-08-19 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-19 09:00:02] [INFO] ✅ WhatsApp text notification sent to 087880911994
+[2026-08-19 09:00:02] [INFO] Due date reminder sent for invoice INV-260801-1223
+[2026-08-19 09:00:02] [INFO] 📵 Image notification disabled
+[2026-08-19 09:00:03] [INFO] ✅ WhatsApp text notification sent to 085224253915
+[2026-08-19 09:00:03] [INFO] Due date reminder sent for invoice INV-260801-1214
+[2026-08-19 09:00:03] [INFO] 📵 Image notification disabled
+[2026-08-19 09:00:04] [INFO] ✅ WhatsApp text notification sent to 081284668309
+[2026-08-19 09:00:04] [INFO] Due date reminder sent for invoice INV-260801-1215
+[2026-08-19 09:00:04] [INFO] 📵 Image notification disabled
+[2026-08-19 09:00:05] [INFO] ✅ WhatsApp text notification sent to 08567686015
+[2026-08-19 09:00:05] [INFO] Due date reminder sent for invoice INV-260801-1173
+[2026-08-19 09:00:05] [INFO] 📵 Image notification disabled
+[2026-08-19 09:00:07] [INFO] ✅ WhatsApp text notification sent to 081317713274
+[2026-08-19 09:00:07] [INFO] Due date reminder sent for invoice INV-260801-1151
+[2026-08-19 09:00:07] [INFO] 📵 Image notification disabled
+[2026-08-19 09:00:08] [INFO] ✅ WhatsApp text notification sent to 087788743163
+[2026-08-19 09:00:08] [INFO] Due date reminder sent for invoice INV-260801-1147
+[2026-08-19 09:00:08] [INFO] 📵 Image notification disabled
+[2026-08-19 09:00:10] [INFO] ✅ WhatsApp text notification sent to 081375219066
+[2026-08-19 09:00:10] [INFO] Due date reminder sent for invoice INV-260801-1128
+[2026-08-19 09:00:10] [INFO] Daily due date reminders completed
+[2026-08-19 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-19 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-19 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-19 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-19 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-19 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-19 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-19 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-19 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-19 11:15:05] [INFO] Payment recorded: 785
+[2026-08-19 11:15:05] [INFO] 📵 Image notification disabled
+[2026-08-19 11:15:07] [INFO] ✅ WhatsApp text notification sent to 087788743163
+[2026-08-19 11:15:44] [INFO] Payment recorded: 786
+[2026-08-19 11:15:44] [INFO] 📵 Image notification disabled
+[2026-08-19 11:15:46] [INFO] ✅ WhatsApp text notification sent to 085710164903
+[2026-08-19 11:16:10] [INFO] Payment recorded: 787
+[2026-08-19 11:16:10] [INFO] 📵 Image notification disabled
+[2026-08-19 11:16:11] [INFO] ✅ WhatsApp text notification sent to 085710164903
+[2026-08-19 11:16:20] [INFO] Invoice deleted: INV-260801-1121
+[2026-08-19 11:16:52] [INFO] Invoice created: INV-260819-1324
+[2026-08-19 11:16:52] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-19 11:17:07] [INFO] Payment recorded: 788
+[2026-08-19 11:17:07] [INFO] 📵 Image notification disabled
+[2026-08-19 11:17:07] [INFO] ✅ WhatsApp text notification sent to 085710164903
+[2026-08-19 11:17:41] [INFO] Payment recorded: 789
+[2026-08-19 11:17:41] [INFO] 📵 Image notification disabled
+[2026-08-19 11:17:43] [INFO] ✅ WhatsApp text notification sent to 08871452214
+[2026-08-19 11:24:18] [INFO] Message received
+{
+  "sender": "27857409540343",
+  "messageLength": 2
+}
+[2026-08-19 11:24:18] [INFO] ✅ Got real number from remoteJidAlt: 6285710164903
+[2026-08-19 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-19 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-19 12:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-19 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-19 12:09:48] [INFO] Payment recorded: 790
+[2026-08-19 12:09:48] [INFO] 📵 Image notification disabled
+[2026-08-19 12:09:50] [INFO] ✅ WhatsApp text notification sent to 081375219066
+[2026-08-19 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-19 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-19 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-19 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-19 22:01:22] [INFO] Payment recorded: 791
+[2026-08-19 22:01:22] [INFO] 📵 Image notification disabled
+[2026-08-19 22:01:23] [INFO] ✅ WhatsApp text notification sent to 081317713274
+[2026-08-20 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-20 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-20 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-20 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-20 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-20 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-20 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-20 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-20 06:30:53] [INFO] Payment recorded: 792
+[2026-08-20 06:30:53] [INFO] 📵 Image notification disabled
+[2026-08-20 06:30:54] [INFO] ✅ WhatsApp text notification sent to 085693131746
+[2026-08-20 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-20 09:00:00] [INFO] Found 6 invoices due in the next 0 days
+[2026-08-20 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-20 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0895405199993
+[2026-08-20 09:00:01] [INFO] Due date reminder sent for invoice INV-260801-1203
+[2026-08-20 09:00:01] [INFO] 📵 Image notification disabled
+[2026-08-20 09:00:02] [INFO] ✅ WhatsApp text notification sent to 081290999577
+[2026-08-20 09:00:02] [INFO] Due date reminder sent for invoice INV-260801-1188
+[2026-08-20 09:00:02] [INFO] 📵 Image notification disabled
+[2026-08-20 09:00:03] [INFO] ✅ WhatsApp text notification sent to 081317245140
+[2026-08-20 09:00:03] [INFO] Due date reminder sent for invoice INV-260801-1155
+[2026-08-20 09:00:03] [INFO] 📵 Image notification disabled
+[2026-08-20 09:00:04] [INFO] ✅ WhatsApp text notification sent to 081211050690
+[2026-08-20 09:00:04] [INFO] Due date reminder sent for invoice INV-260801-1157
+[2026-08-20 09:00:04] [INFO] 📵 Image notification disabled
+[2026-08-20 09:00:04] [INFO] ✅ WhatsApp text notification sent to 0895606552344
+[2026-08-20 09:00:04] [INFO] Due date reminder sent for invoice INV-260801-1145
+[2026-08-20 09:00:04] [INFO] 📵 Image notification disabled
+[2026-08-20 09:00:05] [INFO] ✅ WhatsApp text notification sent to 081219558635
+[2026-08-20 09:00:05] [INFO] Due date reminder sent for invoice INV-260801-1118
+[2026-08-20 09:00:05] [INFO] Daily due date reminders completed
+[2026-08-20 09:43:38] [INFO] Payment recorded: 793
+[2026-08-20 09:43:38] [INFO] 📵 Image notification disabled
+[2026-08-20 09:43:39] [INFO] ✅ WhatsApp text notification sent to 081290999577
+[2026-08-20 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-20 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-20 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-20 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-20 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-20 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-20 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-20 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-20 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-20 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-20 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-20 12:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-20 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-20 12:40:23] [INFO] Message received
+{
+  "sender": "187101677092971",
+  "messageLength": 46
+}
+[2026-08-20 12:40:23] [INFO] ✅ Got real number from remoteJidAlt: 6281211050690
+[2026-08-20 15:37:55] [INFO] Invoice deleted: INV-260801-1157
+[2026-08-20 15:39:02] [INFO] Invoice created: INV-260820-1325
+[2026-08-20 15:39:02] [INFO] Invoice created notification is disabled, skipping...
+[2026-08-20 15:55:31] [INFO] Payment recorded: 794
+[2026-08-20 15:55:31] [INFO] 📵 Image notification disabled
+[2026-08-20 15:55:32] [INFO] ✅ WhatsApp text notification sent to 081211050690
+[2026-08-20 16:26:08] [INFO] API: Loading customer data for editing phone: 081211050690
+[2026-08-20 16:26:19] [INFO] [WEB-EDIT] username=gb62 status_lama=active status_baru=active connection_type=hotspot
+[2026-08-20 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-20 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-20 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-20 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-20 18:45:42] [INFO] Message received
+{
+  "sender": "122407239069699",
+  "messageLength": 17
+}
+[2026-08-20 18:45:42] [INFO] ✅ Got real number from remoteJidAlt: 6285813687861
+[2026-08-20 19:08:08] [INFO] Generating 1 vouchers with prefix V46 and profile 5hari-VCR
+[2026-08-20 19:08:09] [INFO] Voucher created: V462LFJ (password: V462LFJ)
+[2026-08-20 19:08:09] [INFO] Successfully generated 1 vouchers
+[2026-08-20 20:07:54] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 128
+}
+[2026-08-20 21:54:21] [INFO] Payment recorded: 795
+[2026-08-20 21:54:21] [INFO] 📵 Image notification disabled
+[2026-08-20 21:54:23] [INFO] ✅ WhatsApp text notification sent to 081219558635
+[2026-08-21 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-21 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-21 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-21 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-21 03:48:41] [INFO] 🚀 CacheManager initialized with default TTL: 5 minutes
+[2026-08-21 03:48:42] [INFO] Invoice scheduler initialized - will run on 1st of every month at 08:00
+[2026-08-21 03:48:42] [INFO] Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)
+[2026-08-21 03:48:42] [INFO] Due date reminder scheduler initialized - will run daily at 09:00
+[2026-08-21 03:48:43] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-21 03:48:43] [INFO] Monthly summary scheduler initialized - will run on 1st of every month at 23:59
+[2026-08-21 03:48:43] [INFO] Monthly reset scheduler initialized - will run on 1st of every month at 00:01
+[2026-08-21 03:48:43] [INFO] Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00
+[2026-08-21 03:48:43] [INFO] Voucher cleanup scheduler initialized - will run every 6 hours
+[2026-08-21 03:48:47] [INFO] PPPoE monitoring is DISABLED by ENV
+[2026-08-21 03:48:47] [INFO] Starting Telegram bot initialization...
+[2026-08-21 03:48:47] [INFO] Creating Telegraf instance...
+[2026-08-21 03:48:47] [INFO] Initializing Telegram commands...
+[2026-08-21 03:48:47] [INFO] Automatic session cleanup enabled (every 1 hour)
+[2026-08-21 03:48:47] [INFO] Launching Telegram bot (Long Polling)...
+[2026-08-21 03:48:47] [INFO] Attempting to start server on configured port: 3003
+[2026-08-21 03:48:47] [INFO] Memulai server pada port yang dikonfigurasi: 3003
+[2026-08-21 03:48:47] [INFO] Port diambil dari settings.json - tidak ada fallback ke port alternatif
+[2026-08-21 03:48:47] [INFO] ✅ Server berhasil berjalan pada port 3003
+[2026-08-21 03:48:47] [INFO] 🌐 Web Portal tersedia di: http://localhost:3003
+[2026-08-21 03:48:47] [INFO] Environment: development
+[2026-08-21 03:48:54] [INFO] Telegram bot initialization completed
+[2026-08-21 03:48:54] [INFO] WhatsApp socket set in pppoe-notifications module
+[2026-08-21 03:48:54] [INFO] WhatsApp socket set in pppoe-commands module
+[2026-08-21 03:48:54] [INFO] WhatsApp socket set in genieacs-commands module
+[2026-08-21 03:48:54] [INFO] PPPoE monitoring started with interval 60000ms
+[2026-08-21 03:48:54] [INFO] RX Power Warning monitoring is disabled
+[2026-08-21 03:48:54] [INFO] RX Power Recap monitoring is disabled
+[2026-08-21 03:48:54] [INFO] Offline Notification monitoring is disabled
+[2026-08-21 03:48:54] [INFO] IntervalManager initialized successfully
+[2026-08-21 03:48:54] [INFO] Interval Manager initialized with all monitoring systems
+[2026-08-21 03:48:54] [INFO] PPPoE monitoring auto-started on initialization
+[2026-08-21 03:48:54] [INFO] PPPoE monitoring initialized
+[2026-08-21 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-21 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-21 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-21 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-21 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-21 09:00:00] [INFO] Found 3 invoices due in the next 0 days
+[2026-08-21 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-21 09:00:00] [INFO] Due date reminder sent for invoice INV-VCR-1787227580598-396
+[2026-08-21 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-21 09:00:00] [INFO] Due date reminder sent for invoice INV-260801-1168
+[2026-08-21 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-21 09:00:00] [INFO] Due date reminder sent for invoice INV-260801-1152
+[2026-08-21 09:00:00] [INFO] Daily due date reminders completed
+[2026-08-21 09:40:54] [INFO] Connected to Mikrotik at 10.5.5.1:3691
+[2026-08-21 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-21 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-21 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-21 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-21 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-21 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-21 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-21 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-21 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-21 11:53:08] [INFO] Generating 1 vouchers with prefix V91 and profile 2hari-VCR
+[2026-08-21 11:53:08] [INFO] Voucher created: V91EZOR (password: V91EZOR)
+[2026-08-21 11:53:08] [INFO] Successfully generated 1 vouchers
+[2026-08-21 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-21 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-21 12:00:00] [INFO] Voucher cleanup completed: Cleaned up 1 expired voucher invoices
+[2026-08-21 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-21 14:58:28] [INFO] Message received
+{
+  "sender": "status",
+  "messageLength": 44
+}
+[2026-08-21 15:36:32] [INFO] Payment recorded: 796
+[2026-08-21 15:36:32] [INFO] 📵 Image notification disabled
+[2026-08-21 15:36:33] [INFO] ✅ WhatsApp text notification sent to 0895405199993
+[2026-08-21 15:58:07] [INFO] Message received
+{
+  "sender": "145595683623067",
+  "messageLength": 22
+}
+[2026-08-21 15:58:07] [INFO] ✅ Got real number from remoteJidAlt: 6287880911994
+[2026-08-21 16:02:20] [INFO] Message received
+{
+  "sender": "145595683623067",
+  "messageLength": 34
+}
+[2026-08-21 16:02:20] [INFO] ✅ Got real number from remoteJidAlt: 6287880911994
+[2026-08-21 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-21 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-21 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-21 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-21 21:49:15] [INFO] Payment recorded: 797
+[2026-08-21 21:49:15] [INFO] 📵 Image notification disabled
+[2026-08-21 21:49:17] [INFO] ✅ WhatsApp text notification sent to 087880911994
+[2026-08-22 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-22 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-22 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-22 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-22 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-22 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-22 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-22 06:00:00] [INFO] Voucher cleanup completed
+[2026-08-22 07:02:53] [INFO] Generating 1 vouchers with prefix V15 and profile 1bulan-VCR
+[2026-08-22 07:02:53] [INFO] Voucher created: V15GIJ4 (password: V15GIJ4)
+[2026-08-22 07:02:53] [INFO] Successfully generated 1 vouchers
+[2026-08-22 09:00:00] [INFO] Starting daily due date reminders...
+[2026-08-22 09:00:00] [INFO] Found 2 invoices due in the next 0 days
+[2026-08-22 09:00:00] [INFO] 📵 Image notification disabled
+[2026-08-22 09:00:01] [INFO] ✅ WhatsApp text notification sent to 0000000000
+[2026-08-22 09:00:01] [INFO] Due date reminder sent for invoice INV-VCR-1787286817118-399
+[2026-08-22 09:00:01] [INFO] 📵 Image notification disabled
+[2026-08-22 09:00:03] [INFO] ✅ WhatsApp text notification sent to 085710720320
+[2026-08-22 09:00:03] [INFO] Due date reminder sent for invoice INV-260801-1175
+[2026-08-22 09:00:03] [INFO] Daily due date reminders completed
+[2026-08-22 10:00:00] [INFO] Starting daily service suspension check...
+[2026-08-22 10:00:00] [INFO] Starting automatic service suspension check...
+[2026-08-22 10:00:00] [INFO] Auto suspension is disabled in settings
+[2026-08-22 10:00:00] [INFO] Daily service suspension check completed
+[2026-08-22 11:00:00] [INFO] Starting daily service restoration check...
+[2026-08-22 11:00:00] [INFO] Starting automatic service restoration check...
+[2026-08-22 11:00:00] [INFO] Customer gy61 still has 1 unpaid invoices - keeping suspended
+[2026-08-22 11:00:00] [INFO] Service restoration check completed. Checked: 1, Restored: 0, Errors: 0
+[2026-08-22 11:00:00] [INFO] Daily service restoration check completed
+[2026-08-22 12:00:00] [INFO] Starting voucher cleanup...
+[2026-08-22 12:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-22 12:00:00] [INFO] Voucher cleanup completed: Cleaned up 1 expired voucher invoices
+[2026-08-22 12:00:00] [INFO] Voucher cleanup completed
+[2026-08-22 18:00:00] [INFO] Starting voucher cleanup...
+[2026-08-22 18:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-22 18:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-22 18:00:00] [INFO] Voucher cleanup completed
+[2026-08-23 00:00:00] [INFO] Starting voucher cleanup...
+[2026-08-23 00:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-23 00:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-23 00:00:00] [INFO] Voucher cleanup completed
+[2026-08-23 06:00:00] [INFO] Starting voucher cleanup...
+[2026-08-23 06:00:00] [INFO] Starting voucher cleanup process...
+[2026-08-23 06:00:00] [INFO] Voucher cleanup completed: No expired invoices found
+[2026-08-23 06:00:00] [INFO] Voucher cleanup completed
