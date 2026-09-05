@@ -9,6 +9,7 @@ const cacheManager = require('./cacheManager');
 
 let sock = null;
 let mikrotikConnection = null;
+let mikrotikConnectingPromise = null;
 let monitorInterval = null;
 
 // Fungsi untuk set instance sock
@@ -18,61 +19,129 @@ function setSock(sockInstance) {
 
 // Fungsi untuk koneksi ke Mikrotik
 async function connectToMikrotik() {
-    try {
-        // Dapatkan konfigurasi Mikrotik
-        const host = getSetting('mikrotik_host', '192.168.8.1');
-        const port = parseInt(getSetting('mikrotik_port', '8728'));
-        const user = getSetting('mikrotik_user', 'admin');
-        const password = getSetting('mikrotik_password', 'admin');
-        console.log('[MIKROTIK CONFIG]', {
-            host,
-            port,
-            user,
-            password: password ? '***' : '(kosong)'
-        });
-
-        if (!host || !user || !password) {
-            logger.error('Mikrotik configuration is incomplete');
-            return null;
-        }
-
-        // Buat koneksi ke Mikrotik
-        const conn = new RouterOSAPI({
-            host,
-            port,
-            user,
-            password,
-            keepalive: true,
-            timeout: 5000 // 5 second timeout
-        });
-
-        // Connect ke Mikrotik
-        await conn.connect();
-        logger.info(`Connected to Mikrotik at ${host}:${port}`);
-
-        // Set global connection
-        mikrotikConnection = conn;
-
-        return conn;
-    } catch (error) {
-        console.error("=== RAW ERROR ===");
-        console.dir(error, { depth: null });
-
-        logger.error(`name=${error?.name}`);
-        logger.error(`message=${error?.message}`);
-        logger.error(`code=${error?.code}`);
-        logger.error(`stack=${error?.stack}`);
-
-        return null;
+    // Jika sedang ada proses koneksi, gunakan promise yang sama
+    if (mikrotikConnectingPromise) {
+        return mikrotikConnectingPromise;
     }
+
+    mikrotikConnectingPromise = (async () => {
+        try {
+            // Jika koneksi lama masih benar-benar aktif, gunakan kembali
+            if (
+                mikrotikConnection &&
+                mikrotikConnection.connected &&
+                !mikrotikConnection.closing
+            ) {
+                return mikrotikConnection;
+            }
+
+            // Bersihkan koneksi lama jika ada
+            if (mikrotikConnection) {
+                try {
+                    mikrotikConnection.close();
+                } catch (e) {
+                    // Abaikan error saat menutup koneksi lama
+                }
+
+                mikrotikConnection = null;
+            }
+
+            const host = getSetting('mikrotik_host', '192.168.8.1');
+            const port = parseInt(
+                getSetting('mikrotik_port', '8728'),
+                10
+            );
+            const user = getSetting('mikrotik_user', 'admin');
+            const password = getSetting(
+                'mikrotik_password',
+                'admin'
+            );
+
+            console.log('[MIKROTIK CONFIG]', {
+                host,
+                port,
+                user,
+                password: password ? '***' : '(kosong)'
+            });
+
+            if (!host || !user || !password) {
+                logger.error(
+                    'Mikrotik configuration is incomplete'
+                );
+                return null;
+            }
+
+            const conn = new RouterOSAPI({
+                host,
+                port,
+                user,
+                password,
+                keepalive: true,
+                timeout: 10000
+            });
+
+            // Event ketika koneksi ditutup
+            conn.on('close', () => {
+                logger.warn(
+                    'Mikrotik API connection closed'
+                );
+
+                if (mikrotikConnection === conn) {
+                    mikrotikConnection = null;
+                }
+            });
+
+            // Event error
+            conn.on('error', (error) => {
+                logger.error(
+                    `Mikrotik API connection error: ${error.message}`
+                );
+
+                if (mikrotikConnection === conn) {
+                    mikrotikConnection = null;
+                }
+            });
+
+            await conn.connect();
+
+            logger.info(
+                `Connected to Mikrotik at ${host}:${port}`
+            );
+
+            mikrotikConnection = conn;
+
+            return conn;
+
+        } catch (error) {
+            console.error('=== RAW MIKROTIK ERROR ===');
+            console.dir(error, { depth: null });
+
+            logger.error(
+                `Error connecting to Mikrotik: ${error.message}`
+            );
+
+            mikrotikConnection = null;
+
+            return null;
+
+        } finally {
+            mikrotikConnectingPromise = null;
+        }
+    })();
+
+    return mikrotikConnectingPromise;
 }
 
-// Fungsi untuk mendapatkan koneksi Mikrotik
 async function getMikrotikConnection() {
-    if (!mikrotikConnection) {
-        return await connectToMikrotik();
+    if (
+        mikrotikConnection &&
+        mikrotikConnection.connected &&
+        !mikrotikConnection.closing
+    ) {
+        return mikrotikConnection;
     }
-    return mikrotikConnection;
+
+    return await connectToMikrotik();
 }
 
 // Fungsi untuk koneksi ke database RADIUS (MySQL)
@@ -555,7 +624,7 @@ async function getHotspotUserDetail(username) {
 
     try {
 
-        const conn = await connectToMikrotik();
+        const conn = await getMikrotikConnection();
 
         if (!conn) {
 
@@ -2005,18 +2074,112 @@ function mikrotikConfigChanged(newConfig, oldConfig) {
 // Inisialisasi config awal
 lastMikrotikConfig = getCurrentMikrotikConfig();
 
-fs.watchFile(settingsPath, { interval: 2000 }, (curr, prev) => {
+fs.watchFile(settingsPath, { interval: 2000 }, () => {
     try {
         const newConfig = getCurrentMikrotikConfig();
-        if (mikrotikConfigChanged(newConfig, lastMikrotikConfig)) {
-            logger.info('Konfigurasi Mikrotik di settings.json berubah, reset koneksi Mikrotik...');
-            mikrotikConnection = null;
+
+        if (
+            mikrotikConfigChanged(
+                newConfig,
+                lastMikrotikConfig
+            )
+        ) {
+            logger.info(
+                'Konfigurasi Mikrotik berubah, menutup koneksi lama...'
+            );
+
+            if (mikrotikConnection) {
+                try {
+                    mikrotikConnection.close();
+                } catch (e) {
+                    logger.warn(
+                        `Gagal menutup koneksi lama: ${e.message}`
+                    );
+                }
+
+                mikrotikConnection = null;
+            }
+
             lastMikrotikConfig = newConfig;
         }
     } catch (e) {
-        logger.error('Gagal cek perubahan konfigurasi Mikrotik:', e.message);
+        logger.error(
+            `Gagal cek perubahan konfigurasi Mikrotik: ${e.message}`
+        );
     }
 });
+
+// Fungsi untuk kick user PPPoE
+async function kickPPPoEUser(username) {
+    try {
+        if (!username) {
+            return {
+                success: false,
+                message: 'Username PPPoE wajib diisi'
+            };
+        }
+
+        const conn = await getMikrotikConnection();
+
+        if (!conn) {
+            return {
+                success: false,
+                message: 'Koneksi ke Mikrotik gagal'
+            };
+        }
+
+        // Cari sesi PPPoE aktif berdasarkan username
+        const activeSessions = await conn.write(
+            '/ppp/active/print',
+            [
+                '?name=' + username
+            ]
+        );
+
+        if (
+            !Array.isArray(activeSessions) ||
+            activeSessions.length === 0
+        ) {
+            return {
+                success: false,
+                message: 'User tidak sedang online'
+            };
+        }
+
+        // Hapus semua sesi aktif user
+        for (const session of activeSessions) {
+            if (session['.id']) {
+                await conn.write(
+                    '/ppp/active/remove',
+                    [
+                        '=.id=' + session['.id']
+                    ]
+                );
+            }
+        }
+
+        logger.info(
+            `PPPoE user ${username} berhasil di-kick`
+        );
+
+        return {
+            success: true,
+            message:
+                `User ${username} berhasil di-kick dari PPPoE`
+        };
+
+    } catch (error) {
+        logger.error(
+            `Error kick PPPoE user ${username}: ${error.message}`
+        );
+
+        return {
+            success: false,
+            message:
+                `Gagal kick user: ${error.message}`
+        };
+    }
+}
 
 // Fungsi bot detail hotspot lengkap
 async function getHotspotVoucherDetail(voucherCode) {
@@ -2431,5 +2594,6 @@ module.exports = {
     getPPPoEUserByUsername,
     getSystemResources,
     getSystemInfo,
-    disconnectHotspotUser
+    disconnectHotspotUser,
+    kickPPPoEUser
 };

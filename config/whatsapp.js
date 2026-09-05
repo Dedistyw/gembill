@@ -4321,51 +4321,122 @@ function getWhatsAppStatus() {
     }
 }
 
-// Fungsi untuk menghapus sesi WhatsApp
+// Fungsi untuk menghapus sesi WhatsApp dan memulai koneksi baru
 async function deleteWhatsAppSession() {
     try {
-        const sessionDir = getSetting('whatsapp_session_path', './whatsapp-session');
-        const fs = require('fs');
-        const path = require('path');
+        const sessionDir = getSetting(
+            'whatsapp_session_path',
+            './whatsapp-session'
+        );
 
-        // Hapus semua file di direktori sesi
-        if (fs.existsSync(sessionDir)) {
-            const files = fs.readdirSync(sessionDir);
-            for (const file of files) {
-                fs.unlinkSync(path.join(sessionDir, file));
-            }
-            console.log(`Menghapus ${files.length} file sesi WhatsApp`);
+        // Batalkan reconnect yang mungkin masih tertunda
+        if (reconnectTimeout) {
+            clearTimeout(reconnectTimeout);
+            reconnectTimeout = null;
         }
 
-        console.log('Sesi WhatsApp berhasil dihapus');
+        // Izinkan koneksi baru dibuat
+        isConnecting = false;
 
-        // Reset status
+        // Tandai status sebagai session reset
         global.whatsappStatus = {
+            ...(global.whatsappStatus || {}),
             connected: false,
             qrCode: null,
             phoneNumber: null,
             connectedSince: null,
-            status: 'session_deleted'
+            status: 'session_reset'
         };
 
-        // Restart koneksi WhatsApp
+        // Putuskan socket lama TANPA logout ke server WhatsApp.
+        // logout() tidak diperlukan karena kita memang ingin
+        // menghapus credential lokal dan membuat QR baru.
         if (sock) {
             try {
-                sock.logout();
+                sock.end(undefined);
             } catch (error) {
-                console.log('Error saat logout:', error);
+                console.warn(
+                    '⚠️ Gagal menutup socket WhatsApp lama:',
+                    error.message
+                );
             }
+
+            sock = null;
         }
 
-        // Mulai ulang koneksi setelah 2 detik
-        setTimeout(() => {
+        // Pastikan flag koneksi benar-benar reset
+        isConnecting = false;
+
+        // Hapus session lokal
+        if (fs.existsSync(sessionDir)) {
+            const files = fs.readdirSync(sessionDir);
+
+            let deletedCount = 0;
+
+            for (const file of files) {
+                const filePath = path.join(sessionDir, file);
+
+                try {
+                    if (fs.statSync(filePath).isFile()) {
+                        fs.unlinkSync(filePath);
+                        deletedCount++;
+                    }
+                } catch (fileError) {
+                    console.warn(
+                        `⚠️ Gagal menghapus file session ${file}:`,
+                        fileError.message
+                    );
+                }
+            }
+
+            console.log(
+                `🗑️ Menghapus ${deletedCount} file sesi WhatsApp`
+            );
+        }
+
+        console.log('✅ Sesi WhatsApp berhasil dihapus');
+
+        global.whatsappStatus = {
+            ...(global.whatsappStatus || {}),
+            connected: false,
+            qrCode: null,
+            phoneNumber: null,
+            connectedSince: null,
+            status: 'connecting'
+        };
+
+        // Mulai koneksi baru setelah socket lama benar-benar dihentikan
+        reconnectTimeout = setTimeout(() => {
+            reconnectTimeout = null;
+
+            // Pastikan flag tidak menghalangi pembuatan socket baru
+            isConnecting = false;
+
+            console.log(
+                '🔄 Memulai koneksi WhatsApp baru untuk mendapatkan QR...'
+            );
+
             connectToWhatsApp();
         }, 2000);
 
-        return { success: true, message: 'Sesi WhatsApp berhasil dihapus' };
+        return {
+            success: true,
+            message: 'Sesi WhatsApp berhasil dihapus, QR akan dibuat ulang'
+        };
+
     } catch (error) {
-        console.error('Error saat menghapus sesi WhatsApp:', error);
-        return { success: false, message: error.message };
+        console.error(
+            '❌ Error saat menghapus sesi WhatsApp:',
+            error
+        );
+
+        // Jangan biarkan flag stuck
+        isConnecting = false;
+
+        return {
+            success: false,
+            message: error.message
+        };
     }
 }
 

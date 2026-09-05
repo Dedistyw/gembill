@@ -7,7 +7,7 @@
   "due_date_reminder": {
     "title": "Peringatan Jatuh Tempo",
     "template": "\n⚠️ *PENGINGAT JATUH TEMPO*\n\nHay kaka *{customer_name}*,\n\n⏰Tagihan Anda akan jatuh tempo dalam {days_remaining} hari:\n\n👤 *Id/User:* {username}\n📄 *Invoice :* {invoice_number}\n💰 *Jumlah :* Rp {amount}\n📅 *Tempo   :* {due_date}\n📦 *Paket    :* {package_name} ({package_speed})\n\n💥Agar layanan tetap *optimal* , silahkan melakukan pembayaran segera untuk menghindari *isolir*.\n\n📸*Simpan* bukti pembayaran.\nPembayaran dianggap *sah* apabila melampirkan bukti transaksi dan terkonfirmasi by sistem.\nAbaikan pesan ini apabila sudah melakukan pembayaran sebelumnya.\n\n🌐 *Cek tagihan dan pembayaran* 35k.dsthh.web.id \n📞 Ketik : menu , untuk melihat layanan\n\n\nTerima kasih atas kepercayaan Anda.\n*35K HEMAT - CEPAT - MERAKYAT*",
-    "enabled": true
+    "enabled": false
   },
   "payment_received": {
     "title": "Pembayaran Diterima",

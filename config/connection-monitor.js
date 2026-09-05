@@ -44,18 +44,25 @@ function startMikrotikMonitoring() {
 
     mikrotikMonitorInterval = setInterval(async () => {
         try {
-            // Test koneksi Mikrotik dengan command sederhana
-            const connection = await mikrotik.getMikrotikConnection();
-            if (!connection) {
-                logger.warn('Mikrotik connection lost, attempting to reconnect...');
-                
-                // Coba reconnect Mikrotik
-                await mikrotik.connectToMikrotik();
+            const connection =
+                await mikrotik.getMikrotikConnection();
+    
+            if (connection) {
+                logger.debug(
+                    'Mikrotik connection monitor: connection OK'
+                );
+            } else {
+                logger.warn(
+                    'Mikrotik connection monitor: connection unavailable'
+                );
             }
+    
         } catch (error) {
-            logger.error('Error in Mikrotik monitoring:', error);
+            logger.error(
+                `Error in Mikrotik monitoring: ${error.message}`
+            );
         }
-    }, 60000); // Check setiap 60 detik
+    }, 60000);  // Check setiap 60 detik
 
     logger.info('Mikrotik connection monitoring started');
 }
