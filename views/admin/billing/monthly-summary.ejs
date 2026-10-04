@@ -433,14 +433,48 @@
                                                 </div>
                                             </div>
 
-                                            <!-- Total Revenue -->
-                                            <div class="mt-auto">
-                                                <div class="stat-item bg-primary text-white">
-                                                    <h6 class="mb-1">Total Pendapatan</h6>
-                                                    <h4 class="mb-0">
-                                                        Rp <%= summary.total_revenue.toLocaleString('id-ID') %>
-                                                    </h4>
-                                                </div>
+                                            <!-- Income & Payment Stats -->
+                                              <div class="mt-auto">
+                                                  <div class="row g-2">
+                                                      <div class="col-md-4">
+                                                          <div class="stat-item bg-success text-white">
+                                                              <h6 class="mb-1">Pendapatan Kotor</h6>
+                                                              <h5 class="mb-0">
+                                                                  Rp <%= Number(summary.gross_income || 0).toLocaleString('id-ID') %>
+                                                              </h5>
+                                                          </div>
+                                                      </div>
+                                              
+                                                      <div class="col-md-4">
+                                                          <div class="stat-item bg-warning text-dark">
+                                                              <h6 class="mb-1">Pendapatan Pajak</h6>
+                                                              <h5 class="mb-0">
+                                                                  Rp <%= Number(summary.tax_income || 0).toLocaleString('id-ID') %>
+                                                              </h5>
+                                                          </div>
+                                                      </div>
+                                              
+                                                      <div class="col-md-4">
+                                                          <div class="stat-item bg-info text-white">
+                                                              <h6 class="mb-1">Transaksi Pembayaran</h6>
+                                                              <h5 class="mb-0">
+                                                                  <%= Number(summary.payment_transactions || 0).toLocaleString('id-ID') %>
+                                                              </h5>
+                                                              <small>transaksi</small>
+                                                          </div>
+                                                      </div>
+                                                  </div>
+                                              
+                                                  <!-- Notes -->
+                                                  <% if (summary.notes) { %>
+                                                      <div class="mt-2">
+                                                          <small class="text-muted">
+                                                              <i class="bx bx-note"></i>
+                                                              <%= summary.notes %>
+                                                          </small>
+                                                      </div>
+                                                  <% } %>
+                                              </div>
 
                                                 <!-- Notes -->
                                                 <% if (summary.notes) { %>
@@ -950,6 +984,7 @@
     </script>
     <!-- Mobile Bottom Navbar -->
     <%- include('../../partials/admin-mobile-navbar', { currentPage: 'dashboard' }) %>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"71a1d182bc2c49b1a739fd22c0c329e9","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 
 </html>

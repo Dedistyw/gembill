@@ -3126,12 +3126,15 @@ class BillingManager {
                     unpaid_monthly_invoices, unpaid_voucher_invoices,
                     monthly_revenue, voucher_revenue,
                     monthly_unpaid, voucher_unpaid,
-                    total_revenue, total_unpaid, notes
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    total_revenue, total_unpaid,
+                    gross_income, tax_income, payment_transactions,
+                    notes
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             `;
-
+    
             const params = [
-                year, month,
+                year,
+                month,
                 stats.total_customers || 0,
                 stats.active_customers || 0,
                 stats.monthly_invoices || 0,
@@ -3146,14 +3149,21 @@ class BillingManager {
                 stats.voucher_unpaid || 0,
                 stats.total_revenue || 0,
                 stats.total_unpaid || 0,
+                stats.gross_income || 0,
+                stats.tax_income || 0,
+                stats.payment_transactions || 0,
                 notes
             ];
-
+    
             this.db.run(sql, params, function (err) {
                 if (err) {
                     reject(err);
                 } else {
-                    resolve({ id: this.lastID, year, month });
+                    resolve({
+                        id: this.lastID,
+                        year,
+                        month
+                    });
                 }
             });
         });
@@ -3194,35 +3204,245 @@ class BillingManager {
         });
     }
 
+    // Statistik khusus untuk summary bulan tertentu.
+    // Revenue dihitung berdasarkan transaksi aktual pada bulan tersebut.
+    async getMonthlySummaryStats(year, month) {
+        return new Promise((resolve, reject) => {
+            const selectedMonth =
+                `${year}-${String(month).padStart(2, '0')}`;
+
+            const sql = `
+                SELECT
+                    -- Snapshot customer saat summary dibuat
+                    (SELECT COUNT(*)
+                     FROM customers) AS total_customers,
+
+                    (SELECT COUNT(*)
+                     FROM customers
+                     WHERE status = 'active') AS active_customers,
+
+                    -- Invoice yang dibuat pada bulan tersebut
+                    (SELECT COUNT(*)
+                     FROM invoices
+                     WHERE invoice_type = 'monthly'
+                       AND strftime('%Y-%m', created_at) = ?) AS monthly_invoices,
+
+                    (SELECT COUNT(*)
+                     FROM invoices
+                     WHERE invoice_type = 'voucher'
+                       AND strftime('%Y-%m', created_at) = ?) AS voucher_invoices,
+
+                    -- Pembayaran monthly aktual pada bulan tersebut
+                    (SELECT COUNT(*)
+                     FROM payments p
+                     JOIN invoices i ON i.id = p.invoice_id
+                     WHERE strftime('%Y-%m', p.payment_date) = ?
+                       AND COALESCE(i.invoice_type, 'monthly') = 'monthly') AS paid_monthly_invoices,
+
+                    -- Voucher yang benar-benar dibayar pada bulan tersebut
+                    (SELECT COUNT(*)
+                     FROM invoices
+                     WHERE invoice_type = 'voucher'
+                       AND status = 'paid'
+                       AND strftime('%Y-%m', payment_date) = ?) AS paid_voucher_invoices,
+
+                    -- Invoice belum lunas yang dibuat pada bulan tersebut
+                    (SELECT COUNT(*)
+                     FROM invoices
+                     WHERE invoice_type = 'monthly'
+                       AND status = 'unpaid'
+                       AND strftime('%Y-%m', created_at) = ?) AS unpaid_monthly_invoices,
+
+                    (SELECT COUNT(*)
+                     FROM invoices
+                     WHERE invoice_type = 'voucher'
+                       AND status = 'unpaid'
+                       AND strftime('%Y-%m', created_at) = ?) AS unpaid_voucher_invoices,
+
+                    -- Pendapatan monthly berdasarkan pembayaran aktual
+                    (SELECT COALESCE(SUM(p.amount), 0)
+                     FROM payments p
+                     JOIN invoices i ON i.id = p.invoice_id
+                     WHERE strftime('%Y-%m', p.payment_date) = ?
+                       AND COALESCE(i.invoice_type, 'monthly') = 'monthly') AS monthly_revenue,
+
+                    -- Pendapatan voucher berdasarkan tanggal pembayaran
+                    (SELECT COALESCE(SUM(amount), 0)
+                     FROM invoices
+                     WHERE invoice_type = 'voucher'
+                       AND status = 'paid'
+                       AND strftime('%Y-%m', payment_date) = ?) AS voucher_revenue,
+
+                    -- Total transaksi pembayaran aktual pada bulan tersebut
+                    (SELECT COUNT(*)
+                     FROM payments p
+                     WHERE strftime('%Y-%m', p.payment_date) = ?) AS payment_transactions,
+    
+                    -- Pajak dari pembayaran monthly aktual.
+                    -- Voucher tidak memiliki base_amount sehingga dianggap tanpa pajak.
+                    (SELECT COALESCE(SUM(
+                        CASE
+                            WHEN i.base_amount IS NOT NULL
+                                 AND i.amount > 0
+                            THEN
+                                p.amount *
+                                (
+                                    CAST(i.amount AS REAL) -
+                                    CAST(i.base_amount AS REAL)
+                                ) /
+                                CAST(i.amount AS REAL)
+                            ELSE 0
+                        END
+                    ), 0)
+                     FROM payments p
+                     JOIN invoices i ON i.id = p.invoice_id
+                     WHERE strftime('%Y-%m', p.payment_date) = ?) AS tax_income,
+                    -- Nilai invoice belum lunas yang dibuat bulan tersebut
+                    (SELECT COALESCE(SUM(amount), 0)
+                     FROM invoices
+                     WHERE invoice_type = 'monthly'
+                       AND status = 'unpaid'
+                       AND strftime('%Y-%m', created_at) = ?) AS monthly_unpaid,
+
+                    (SELECT COALESCE(SUM(amount), 0)
+                     FROM invoices
+                     WHERE invoice_type = 'voucher'
+                       AND status = 'unpaid'
+                       AND strftime('%Y-%m', created_at) = ?) AS voucher_unpaid
+            `;
+
+            const params = [
+                selectedMonth, // monthly_invoices
+                selectedMonth, // voucher_invoices
+                selectedMonth, // paid_monthly_invoices
+                selectedMonth, // paid_voucher_invoices
+                selectedMonth, // unpaid_monthly_invoices
+                selectedMonth, // unpaid_voucher_invoices
+                selectedMonth, // monthly_revenue
+                selectedMonth, // voucher_revenue
+                selectedMonth, // payment_transactions
+                selectedMonth, // tax_income
+                selectedMonth, // monthly_unpaid
+                selectedMonth  // voucher_unpaid
+            ];
+
+            this.db.get(sql, params, (err, row) => {
+                if (err) {
+                    reject(err);
+                    return;
+                }
+
+                row = row || {};
+
+                const stats = {
+                    total_customers:
+                        parseInt(row.total_customers) || 0,
+
+                    active_customers:
+                        parseInt(row.active_customers) || 0,
+
+                    monthly_invoices:
+                        parseInt(row.monthly_invoices) || 0,
+
+                    voucher_invoices:
+                        parseInt(row.voucher_invoices) || 0,
+
+                    paid_monthly_invoices:
+                        parseInt(row.paid_monthly_invoices) || 0,
+
+                    paid_voucher_invoices:
+                        parseInt(row.paid_voucher_invoices) || 0,
+
+                    unpaid_monthly_invoices:
+                        parseInt(row.unpaid_monthly_invoices) || 0,
+
+                    unpaid_voucher_invoices:
+                        parseInt(row.unpaid_voucher_invoices) || 0,
+
+                    monthly_revenue:
+                        parseFloat(row.monthly_revenue) || 0,
+
+                    voucher_revenue:
+                        parseFloat(row.voucher_revenue) || 0,
+
+                    payment_transactions:
+                        parseInt(row.payment_transactions) || 0,
+                    
+                    tax_income:
+                        Math.round((parseFloat(row.tax_income) || 0) * 100) / 100,
+                    monthly_unpaid:
+                        parseFloat(row.monthly_unpaid) || 0,
+
+                    voucher_unpaid:
+                        parseFloat(row.voucher_unpaid) || 0
+                };
+
+                stats.total_revenue =
+                    stats.monthly_revenue +
+                    stats.voucher_revenue;
+
+                stats.gross_income =
+                    Math.round(
+                        (stats.total_revenue - stats.tax_income) * 100
+                    ) / 100;
+                stats.total_unpaid =
+                    stats.monthly_unpaid +
+                    stats.voucher_unpaid;
+
+                if (stats.active_customers > stats.total_customers) {
+                    stats.active_customers =
+                        stats.total_customers;
+                }
+
+                resolve(stats);
+            });
+        });
+    }
+
     async generateMonthlySummary() {
         try {
             const now = new Date();
             const year = now.getFullYear();
-            const month = now.getMonth() + 1; // JavaScript months are 0-based
+            const month = now.getMonth() + 1;
 
-            // Get current stats
-            const stats = await this.getBillingStats();
+            // Ambil statistik KHUSUS bulan berjalan.
+            // Tidak menggunakan getBillingStats() yang bersifat global.
+            const stats =
+                await this.getMonthlySummaryStats(year, month);
 
-            // Save to monthly summary
-            const notes = `Summary generated on ${now.toISOString().split('T')[0]}`;
-            const result = await this.saveMonthlySummary(year, month, stats, notes);
+            const notes =
+                `Summary generated on ${now.toISOString().split('T')[0]}`;
 
-            logger.info(`Monthly summary saved for ${year}-${month}: ${JSON.stringify(stats)}`);
+            const result =
+                await this.saveMonthlySummary(
+                    year,
+                    month,
+                    stats,
+                    notes
+                );
+
+            logger.info(
+                `Monthly summary saved for ${year}-${String(month).padStart(2, '0')}: ` +
+                JSON.stringify(stats)
+            );
 
             return {
                 success: true,
-                message: `Monthly summary saved for ${year}-${month}`,
+                message:
+                    `Monthly summary saved for ${year}-${String(month).padStart(2, '0')}`,
                 year,
                 month,
                 stats,
                 id: result.id
             };
         } catch (error) {
-            logger.error('Error generating monthly summary:', error);
+            logger.error(
+                'Error generating monthly summary:',
+                error
+            );
             throw error;
         }
     }
-
     // Auto reset monthly summary for all collectors and admin
     async performMonthlyReset() {
         try {
@@ -3239,7 +3459,7 @@ class BillingManager {
             await this.ensureCollectorMonthlySummaryTable();
 
             // 1. Save admin monthly summary for previous month
-            const adminStats = await this.getBillingStats();
+            const adminStats = await this.getMonthlySummaryStats(prevYear, prevMonth);
             await this.saveMonthlySummary(prevYear, prevMonth, adminStats, `Auto-generated on ${now.toISOString().split('T')[0]}`);
             logger.info(`✅ Admin monthly summary saved for ${prevYear}-${prevMonth}`);
 
@@ -3642,14 +3862,14 @@ class BillingManager {
                                 reference_number: result.order_id,
                                 notes: `Payment via ${gateway} - ${result.payment_type || 'online'}`
                             };
-                            await this.recordPayment(paymentData);
+                            const recordedPayment = await this.recordPayment(paymentData);
 
                             // Notify and restore
                             const invoice = await this.getInvoiceById(transaction.invoice_id);
                             const customer = await this.getCustomerById(invoice.customer_id);
                             if (customer) {
                                 try {
-                                    await this.sendPaymentSuccessNotification(customer, invoice);
+                                    await this.sendPaymentSuccessNotification(customer, invoice, recordedPayment);
                                 } catch (notificationError) {
                                     logger.error(`[WEBHOOK] Failed send notification:`, notificationError);
                                 }
@@ -4155,46 +4375,85 @@ class BillingManager {
         return this.paymentGateway.getGatewayStatus();
     }
 
-    // Send payment success notification
-    async sendPaymentSuccessNotification(customer, invoice) {
-        try {
-            logger.info(`[NOTIFICATION] Sending payment success notification to ${customer.phone} for invoice ${invoice.invoice_number}`);
+// Send payment success notification
+async sendPaymentSuccessNotification(customer, invoice, paymentData) {
+    try {
+        logger.info(`[NOTIFICATION] Sending payment success notification to ${customer.phone} for invoice ${invoice.invoice_number}`);
 
-            const whatsapp = require('./whatsapp');
+        const whatsapp = require('./whatsapp');
 
-            // Cek apakah WhatsApp sudah terhubung
-            const whatsappStatus = whatsapp.getWhatsAppStatus();
-            if (!whatsappStatus || !whatsappStatus.connected) {
-                logger.warn(`[NOTIFICATION] WhatsApp not connected, status: ${JSON.stringify(whatsappStatus)}`);
-                return false;
-            }
+        // Cek apakah WhatsApp sudah terhubung
+        const whatsappStatus = whatsapp.getWhatsAppStatus();
+        if (!whatsappStatus || !whatsappStatus.connected) {
+            logger.warn(`[NOTIFICATION] WhatsApp not connected, status: ${JSON.stringify(whatsappStatus)}`);
+            return false;
+        }
 
-            const message = `🎉 *Pembayaran Berhasil!*
+        // Ambil payment_date yang benar-benar tersimpan di database
+        let paymentDate = null;
 
+        if (paymentData && paymentData.id) {
+            paymentDate = await new Promise((resolve, reject) => {
+                this.db.get(
+                    `SELECT payment_date FROM payments WHERE id = ?`,
+                    [paymentData.id],
+                    (err, row) => {
+                        if (err) {
+                            reject(err);
+                        } else {
+                            resolve(row ? row.payment_date : null);
+                        }
+                    }
+                );
+            });
+        }
+
+        // Fallback jika tanggal pembayaran tidak ditemukan
+        if (!paymentDate) {
+            paymentDate = new Date().toISOString();
+        }
+
+        const username = customer.username || customer.name || '-';
+        const amount = paymentData && paymentData.amount
+            ? paymentData.amount
+            : invoice.amount;
+        const notes = paymentData && paymentData.notes
+            ? paymentData.notes
+            : '-';
+
+        const message = `🎉 *Pembayaran Berhasil!*
 Halo ${customer.name},
-
 Pembayaran tagihan Anda telah berhasil diproses:
 
 📋 *Detail Pembayaran:*
-• No. Tagihan: ${invoice.invoice_number}
-• Jumlah: Rp ${parseFloat(invoice.amount).toLocaleString('id-ID')}
-• Status: LUNAS ✅
+👤 Id/User: ${username}
+📄 Invoice: ${invoice.invoice_number}
+💰 Jumlah : Rp ${parseFloat(amount).toLocaleString('id-ID')}
+📅 Tanggal: ${paymentDate}
+🔢 Catatan: ${notes}
+💥 Status : LUNAS ✅
 
 Terima kasih telah mempercayai layanan kami.
-
 *${getCompanyHeader()}*
-Info: ${getSetting('contact_whatsapp', '081947215703')}`;
+${getSetting('company_slogan', '085694994550')}`;
 
-            const result = await whatsapp.sendMessage.sendMessage(customer.phone, message);
-            logger.info(`[NOTIFICATION] WhatsApp message sent successfully to ${customer.phone}`);
-            return result;
-        } catch (error) {
-            logger.error(`[NOTIFICATION] Error sending payment success notification to ${customer.phone}:`, error);
-            return false;
-        }
+        const result = await whatsapp.sendMessage.sendMessage(
+            customer.phone,
+            message
+        );
+
+        logger.info(`[NOTIFICATION] WhatsApp message sent successfully to ${customer.phone}`);
+
+        return result;
+    } catch (error) {
+        logger.error(
+            `[NOTIFICATION] Error sending payment success notification to ${customer.phone}:`,
+            error
+        );
+        return false;
     }
+}    
 }
-
 // Create singleton instance
 const billingManager = new BillingManager();
 

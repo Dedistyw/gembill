@@ -83,7 +83,7 @@
                                         <div>
                                             <h5 class="text-muted fw-normal mt-0" title="Total Customers">Total
                                                 Pelanggan</h5>
-                                            <h3 class="mt-3 mb-3">
+                                            <h3 id="dashboardTotalCustomers" class="mt-3 mb-3">
                                                 <%= stats.total_customers || 0 %>
                                             </h3>
                                             <p class="mb-0 text-muted">
@@ -111,7 +111,7 @@
                                         <div>
                                             <h5 class="text-muted fw-normal mt-0" title="Monthly Revenue">Pendapatan
                                                 Bulanan</h5>
-                                            <h3 class="mt-3 mb-3">Rp <%= (stats.monthly_revenue ||
+                                            <h3 id="dashboardMonthlyRevenue" class="mt-3 mb-3">Rp <%= (stats.monthly_revenue ||
                                                     0).toLocaleString('id-ID') %>
                                             </h3>
                                             <p class="mb-0 text-muted">
@@ -139,7 +139,7 @@
                                         <div>
                                             <h5 class="text-muted fw-normal mt-0" title="Voucher Revenue">Pendapatan
                                                 Voucher</h5>
-                                            <h3 class="mt-3 mb-3">Rp <%= (stats.voucher_revenue ||
+                                            <h3 id="dashboardVoucherRevenue" class="mt-3 mb-3">Rp <%= (stats.voucher_revenue ||
                                                     0).toLocaleString('id-ID') %>
                                             </h3>
                                             <p class="mb-0 text-muted">
@@ -167,7 +167,7 @@
                                         <div>
                                             <h5 class="text-muted fw-normal mt-0" title="Total Revenue">Total Pendapatan
                                             </h5>
-                                            <h3 class="mt-3 mb-3">Rp <%= (stats.total_revenue ||
+                                            <h3 id="dashboardTotalRevenue" class="mt-3 mb-3">Rp <%= (stats.total_revenue ||
                                                     0).toLocaleString('id-ID') %>
                                             </h3>
                                             <p class="mb-0 text-muted">
@@ -280,6 +280,164 @@
                         </div>
                     </div>
 
+                    <!-- Rincian Keuangan per Bulan -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                        <h5 class="card-title mb-0">
+                                            <i class="mdi mdi-finance"></i> Rincian Keuangan per Bulan
+                                        </h5>
+                    
+                                        <div class="d-flex align-items-center gap-2">
+                                            <label for="monthlyFinancialMonth" class="text-muted mb-0">
+                                                Bulan:
+                                            </label>
+                                            <input
+                                                type="month"
+                                                id="monthlyFinancialMonth"
+                                                class="form-control form-control-sm"
+                                                style="width: 170px;"
+                                            >
+                                        </div>
+                                    </div>
+                                </div>
+                    
+                                <div class="card-body">
+                                    <div class="row text-center">
+                    
+                                        <!-- Total Income Bulanan -->
+                                        <div class="col-xl-3 col-md-6 mb-3 mb-xl-0">
+                                            <div class="border rounded p-3 h-100">
+                                                <div class="text-muted mb-2">
+                                                    <i class="mdi mdi-receipt-text-outline me-1"></i>
+                                                    Total Income Bulanan
+                                                </div>
+                    
+                                                <h3
+                                                    id="monthlyFinancialMonthlyRevenue"
+                                                    class="text-primary mb-1"
+                                                >
+                                                    Rp 0
+                                                </h3>
+                    
+                                                <small class="text-muted">
+                                                    Tagihan internet
+                                                </small>
+                                            </div>
+                                        </div>
+                    
+                                        <!-- Total Income Voucher -->
+                                        <div class="col-xl-3 col-md-6 mb-3 mb-xl-0">
+                                            <div class="border rounded p-3 h-100">
+                                                <div class="text-muted mb-2">
+                                                    <i class="mdi mdi-ticket-confirmation-outline me-1"></i>
+                                                    Total Income Voucher
+                                                </div>
+                    
+                                                <h3
+                                                    id="monthlyFinancialVoucherRevenue"
+                                                    class="text-info mb-1"
+                                                >
+                                                    Rp 0
+                                                </h3>
+                    
+                                                <small class="text-muted">
+                                                    Penjualan voucher
+                                                </small>
+                                            </div>
+                                        </div>
+                    
+                                        <!-- Total Pengeluaran -->
+                                        <div class="col-xl-3 col-md-6 mb-3 mb-xl-0">
+                                            <div class="border rounded p-3 h-100">
+                                                <div class="text-muted mb-2">
+                                                    <i class="mdi mdi-cash-minus me-1"></i>
+                                                    Total Pengeluaran
+                                                </div>
+                    
+                                                <h3
+                                                    id="monthlyFinancialExpense"
+                                                    class="text-danger mb-1"
+                                                >
+                                                    Rp 0
+                                                </h3>
+                    
+                                                <small class="text-muted">
+                                                    <span id="monthlyFinancialExpenseCount">0</span>
+                                                    transaksi
+                                                </small>
+                                            </div>
+                                        </div>
+                    
+                                        <!-- Laba Bersih -->
+                                        <div class="col-xl-3 col-md-6 mb-3 mb-xl-0">
+                                            <div class="border rounded p-3 h-100">
+                                                <div class="text-muted mb-2">
+                                                    <i class="mdi mdi-chart-line me-1"></i>
+                                                    Laba Bersih
+                                                </div>
+                    
+                                                <h3
+                                                    id="monthlyFinancialNetProfit"
+                                                    class="text-success mb-1"
+                                                >
+                                                    Rp 0
+                                                </h3>
+                    
+                                                <small class="text-muted">
+                                                    Pendapatan − Pengeluaran
+                                                </small>
+                                            </div>
+                                        </div>
+                    
+                                    </div>
+                    
+                                    <hr class="my-4">
+                    
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="d-flex justify-content-between">
+                                                <span>Total Pendapatan</span>
+                                                <strong
+                                                    id="monthlyFinancialTotalRevenue"
+                                                    class="text-success"
+                                                >
+                                                    Rp 0
+                                                </strong>
+                                            </div>
+                                        </div>
+                    
+                                        <div class="col-md-6">
+                                            <div class="d-flex justify-content-between">
+                                                <span>Transaksi Pembayaran</span>
+                                                <strong id="monthlyFinancialPaymentCount">
+                                                    0
+                                                </strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                    
+                                    <div
+                                        id="monthlyFinancialLoading"
+                                        class="text-center text-muted mt-3"
+                                        style="display: none;"
+                                    >
+                                        <span class="spinner-border spinner-border-sm me-1"></span>
+                                        Memuat data...
+                                    </div>
+                    
+                                    <div
+                                        id="monthlyFinancialError"
+                                        class="alert alert-danger mt-3 mb-0"
+                                        style="display: none;"
+                                    ></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
                     <div class="row">
                         <!-- Tagihan Terbaru -->
                         <div class="col-xl-8">
@@ -462,8 +620,154 @@
     <!-- Toast Container -->
     <div id="toast-container"></div>
 
+
+    
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+
+    // ============================================================
+    // Rincian Keuangan per Bulan
+    // ============================================================
+    
+    (function () {
+        const monthInput = document.getElementById('monthlyFinancialMonth');
+    
+        if (!monthInput) {
+            return;
+        }
+    
+        const monthlyRevenueEl =
+            document.getElementById('monthlyFinancialMonthlyRevenue');
+    
+        const voucherRevenueEl =
+            document.getElementById('monthlyFinancialVoucherRevenue');
+    
+        const totalRevenueEl =
+            document.getElementById('monthlyFinancialTotalRevenue');
+    
+        const expenseEl =
+            document.getElementById('monthlyFinancialExpense');
+    
+        const expenseCountEl =
+            document.getElementById('monthlyFinancialExpenseCount');
+    
+        const netProfitEl =
+            document.getElementById('monthlyFinancialNetProfit');
+    
+        const paymentCountEl =
+            document.getElementById('monthlyFinancialPaymentCount');
+    
+        const loadingEl =
+            document.getElementById('monthlyFinancialLoading');
+    
+        const errorEl =
+            document.getElementById('monthlyFinancialError');
+    
+        function getCurrentMonth() {
+            const now = new Date();
+    
+            return `${now.getFullYear()}-${String(
+                now.getMonth() + 1
+            ).padStart(2, '0')}`;
+        }
+    
+        function formatRupiah(value) {
+            return 'Rp ' + Number(value || 0).toLocaleString('id-ID');
+        }
+    
+        function updateProfitStyle(value) {
+            if (!netProfitEl) {
+                return;
+            }
+    
+            netProfitEl.classList.remove(
+                'text-success',
+                'text-danger',
+                'text-warning'
+            );
+    
+            if (Number(value) > 0) {
+                netProfitEl.classList.add('text-success');
+            } else if (Number(value) < 0) {
+                netProfitEl.classList.add('text-danger');
+            } else {
+                netProfitEl.classList.add('text-warning');
+            }
+        }
+    
+        async function loadMonthlyFinancialSummary(month) {
+            if (!month) {
+                return;
+            }
+    
+            loadingEl.style.display = 'block';
+            errorEl.style.display = 'none';
+    
+            try {
+                const response = await fetch(
+                    `/admin/billing/api/revenue/monthly?month=${encodeURIComponent(month)}`
+                );
+    
+                const result = await response.json();
+    
+                if (!response.ok || !result.success) {
+                    throw new Error(
+                        result.message || 'Gagal memuat laporan keuangan bulanan'
+                    );
+                }
+    
+                const data = result.data || {};
+    
+                monthlyRevenueEl.textContent =
+                    formatRupiah(data.monthlyRevenue);
+    
+                voucherRevenueEl.textContent =
+                    formatRupiah(data.voucherRevenue);
+    
+                totalRevenueEl.textContent =
+                    formatRupiah(data.totalRevenue);
+    
+                expenseEl.textContent =
+                    formatRupiah(data.totalExpense);
+    
+                expenseCountEl.textContent =
+                    Number(data.expenseCount || 0).toLocaleString('id-ID');
+    
+                netProfitEl.textContent =
+                    formatRupiah(data.netProfit);
+    
+                paymentCountEl.textContent =
+                    Number(data.paymentCount || 0).toLocaleString('id-ID');
+    
+                updateProfitStyle(data.netProfit);
+    
+            } catch (error) {
+                console.error(
+                    'Gagal memuat Rincian Keuangan per Bulan:',
+                    error
+                );
+    
+                errorEl.textContent = error.message;
+                errorEl.style.display = 'block';
+    
+            } finally {
+                loadingEl.style.display = 'none';
+            }
+        }
+    
+        // Default ke bulan berjalan
+        monthInput.value = getCurrentMonth();
+    
+        // Load pertama
+        loadMonthlyFinancialSummary(monthInput.value);
+    
+        // Ketika bulan diganti
+        monthInput.addEventListener('change', function () {
+            loadMonthlyFinancialSummary(this.value);
+        });
+    
+    })();
+
         // Fungsi toast notification
         function showToast(type, title, message, duration = 5000) {
             const toastId = 'toast-' + Date.now();
@@ -695,56 +999,97 @@
         }
 
         // Auto refresh stats setiap 30 detik
-        setInterval(async () => {
-            try {
-                const response = await fetch('/admin/billing/api/stats');
-                const result = await response.json();
+        //setInterval(async () => {
+         //   try {
+         //       const response = await fetch('/admin/billing/api/stats');
+         //       const result = await response.json();
 
-                if (result.success) {
-                    // Update stats tanpa reload page
-                    updateStatsDisplay(result.data);
-                }
-            } catch (error) {
-                console.log('Auto refresh stats failed:', error);
-            }
-        }, 30000);
+          //      if (result.success) {
+         //           // Update stats tanpa reload page
+          //          updateStatsDisplay(result.data);
+         //       }
+          //  } catch (error) {
+         //       console.log('Auto refresh stats failed:', error);
+        //    }
+        //}, 30000);
 
         // Fungsi untuk update tampilan stats
         function updateStatsDisplay(stats) {
-            // Update total customers
-            const totalCustomersEl = document.querySelector('h3:contains("Total Pelanggan")');
+            // ====================================================
+            // Total pelanggan
+            // ====================================================
+            const totalCustomersEl =
+                document.getElementById('dashboardTotalCustomers');
+
             if (totalCustomersEl) {
-                totalCustomersEl.textContent = stats.total_customers || 0;
+                totalCustomersEl.textContent =
+                    Number(stats.total_customers || 0)
+                        .toLocaleString('id-ID');
             }
 
-            // Update active customers
-            const activeCustomersEl = document.querySelector('.text-success .mdi-arrow-up-bold');
-            if (activeCustomersEl) {
-                activeCustomersEl.nextElementSibling.textContent = stats.active_customers || 0;
+            // ====================================================
+            // Total Income Bulanan
+            // ====================================================
+            const monthlyRevenueEl =
+                document.getElementById('dashboardMonthlyRevenue');
+
+            if (monthlyRevenueEl) {
+                monthlyRevenueEl.textContent =
+                    'Rp ' +
+                    Number(stats.monthly_revenue || 0)
+                        .toLocaleString('id-ID');
             }
 
-            // Update total revenue
-            const totalRevenueEl = document.querySelector('h3:contains("Total Pendapatan")');
+            // ====================================================
+            // Total Income Voucher
+            // ====================================================
+            const voucherRevenueEl =
+                document.getElementById('dashboardVoucherRevenue');
+
+            if (voucherRevenueEl) {
+                voucherRevenueEl.textContent =
+                    'Rp ' +
+                    Number(stats.voucher_revenue || 0)
+                        .toLocaleString('id-ID');
+            }
+
+            // ====================================================
+            // Total pendapatan
+            // ====================================================
+            const totalRevenueEl =
+                document.getElementById('dashboardTotalRevenue');
+
             if (totalRevenueEl) {
-                totalRevenueEl.textContent = 'Rp ' + (stats.total_revenue || 0).toLocaleString('id-ID');
+                totalRevenueEl.textContent =
+                    'Rp ' +
+                    Number(stats.total_revenue || 0)
+                        .toLocaleString('id-ID');
             }
 
-            // Update unpaid amount
-            const unpaidAmountEl = document.querySelector('h3:contains("Tagihan Belum Lunas")');
-            if (unpaidAmountEl) {
-                unpaidAmountEl.textContent = 'Rp ' + (stats.total_unpaid || 0).toLocaleString('id-ID');
-            }
+            // ====================================================
+            // Active customers
+            // ====================================================
+            const activeCustomersEl =
+                document.querySelector(
+                    '.text-success .mdi-arrow-up-bold'
+                );
 
-            // Update total invoices
-            const totalInvoicesEl = document.querySelector('h3:contains("Total Tagihan")');
-            if (totalInvoicesEl) {
-                totalInvoicesEl.textContent = stats.total_invoices || 0;
+            if (
+                activeCustomersEl &&
+                activeCustomersEl.nextElementSibling
+            ) {
+                activeCustomersEl.nextElementSibling.textContent =
+                    Number(stats.active_customers || 0)
+                        .toLocaleString('id-ID');
             }
+        }
         }
     </script>
 
     <!-- Mobile Bottom Navbar -->
     <%- include('../../partials/admin-mobile-navbar', { currentPage: 'dashboard' }) %>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"71a1d182bc2c49b1a739fd22c0c329e9","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"71a1d182bc2c49b1a739fd22c0c329e9","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 
 </html>

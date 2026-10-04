@@ -105,9 +105,41 @@
                                         <td><%= invoice.package_speed %></td>
                                     </tr>
                                     <tr>
-                                        <td><strong>Jumlah:</strong></td>
-                                        <td>Rp <%= parseFloat(invoice.amount).toLocaleString('id-ID') %></td>
-                                    </tr>
+                                      <td><strong>Harga Pokok:</strong></td>
+                                      <td>
+                                          Rp <%= parseFloat(
+                                              invoice.base_amount !== null && invoice.base_amount !== undefined
+                                                  ? invoice.base_amount
+                                                  : invoice.amount
+                                          ).toLocaleString('id-ID') %>
+                                      </td>
+                                  </tr>
+                                  
+                                  <tr>
+                                      <td><strong>Pajak:</strong></td>
+                                      <td>
+                                          <% 
+                                              const baseAmount = parseFloat(
+                                                  invoice.base_amount !== null && invoice.base_amount !== undefined
+                                                      ? invoice.base_amount
+                                                      : invoice.amount
+                                              );
+                                              const taxRate = parseFloat(invoice.tax_rate || 0);
+                                              const taxAmount = baseAmount * taxRate / 100;
+                                          %>
+                                          Rp <%= taxAmount.toLocaleString('id-ID') %>
+                                          <% if (taxRate > 0) { %>
+                                              <small class="text-muted">(<%= taxRate.toFixed(2) %>%)</small>
+                                          <% } %>
+                                      </td>
+                                  </tr>
+                                  
+                                  <tr>
+                                      <td><strong>Jumlah:</strong></td>
+                                      <td>
+                                          <strong>Rp <%= parseFloat(invoice.amount).toLocaleString('id-ID') %></strong>
+                                      </td>
+                                  </tr>
                                 </table>
                             </div>
                             <div class="col-md-6">
@@ -512,5 +544,6 @@
             }
         });
     </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495" integrity="sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==" data-cf-beacon='{"version":"2024.11.0","token":"71a1d182bc2c49b1a739fd22c0c329e9","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html> 

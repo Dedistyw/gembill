@@ -4215,8 +4215,8 @@ module.exports = {
 function isWifiCommand(commandStr) {
     const command = commandStr.split(' ')[0].toLowerCase();
     const wifiKeywords = [
-        'gantiwifi', 'ubahwifi', 'changewifi', 'wifi',
-        'gantissid', 'ubahssid', 'ssid',
+        'gantiwifi', 'ubahwifi', 'changewifi',
+        'gantissid', 'ubahssid',
         'namawifi', 'updatewifi', 'wifiname', 'namessid',
         'setwifi', 'settingwifi', 'changewifiname'
     ];

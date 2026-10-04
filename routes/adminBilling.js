@@ -975,6 +975,174 @@ router.get('/api/revenue/summary', adminAuth, async (req, res) => {
     }
 });
 
+// Monthly financial summary API
+// Pendapatan berdasarkan pembayaran aktual (payments.payment_date)
+// Pengeluaran berdasarkan expenses.expense_date
+router.get('/api/revenue/monthly', adminAuth, async (req, res) => {
+    try {
+        const now = new Date();
+
+        const requestedMonth = String(req.query.month || '').trim();
+
+        // Format yang diterima: YYYY-MM
+        const monthPattern = /^\d{4}-(0[1-9]|1[0-2])$/;
+
+        const selectedMonth = monthPattern.test(requestedMonth)
+            ? requestedMonth
+            : `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+
+        const dbPath = path.join(__dirname, '../data/billing.db');
+        const db = new sqlite3.Database(dbPath);
+
+        const getRow = (sql, params = []) => {
+            return new Promise((resolve, reject) => {
+                db.get(sql, params, (err, row) => {
+                    if (err) {
+                        reject(err);
+                    } else {
+                        resolve(row || {});
+                    }
+                });
+            });
+        };
+
+        const [
+            monthlyRevenue,
+            voucherRevenue,
+            expense,
+            monthlyPaymentStats,
+            voucherStats,
+            expenseStats
+        ] = await Promise.all([
+
+            // ====================================================
+            // Pendapatan tagihan bulanan
+            // Menggunakan payments.payment_date
+            // ====================================================
+            getRow(`
+                SELECT
+                    COALESCE(SUM(p.amount), 0) AS total
+                FROM payments p
+                JOIN invoices i ON i.id = p.invoice_id
+                WHERE strftime('%Y-%m', p.payment_date) = ?
+                  AND COALESCE(i.invoice_type, 'monthly') = 'monthly'
+            `, [selectedMonth]),
+
+            // ====================================================
+            // Pendapatan voucher
+            //
+            // Voucher tidak semuanya mempunyai record di payments.
+            // Berdasarkan data DB:
+            //   invoices paid voucher = 145
+            //   payments voucher      = 19
+            //
+            // Karena itu voucher dihitung dari invoice paid
+            // berdasarkan invoices.payment_date.
+            // ====================================================
+            getRow(`
+                SELECT
+                    COALESCE(SUM(i.amount), 0) AS total
+                FROM invoices i
+                WHERE i.invoice_type = 'voucher'
+                  AND i.status = 'paid'
+                  AND strftime('%Y-%m', i.payment_date) = ?
+            `, [selectedMonth]),
+
+            // ====================================================
+            // Pengeluaran
+            // ====================================================
+            getRow(`
+                SELECT
+                    COALESCE(SUM(e.amount), 0) AS total
+                FROM expenses e
+                WHERE strftime('%Y-%m', e.expense_date) = ?
+            `, [selectedMonth]),
+
+            // ====================================================
+            // Jumlah pembayaran tagihan bulanan
+            // ====================================================
+            getRow(`
+                SELECT
+                    COUNT(*) AS count
+                FROM payments p
+                JOIN invoices i ON i.id = p.invoice_id
+                WHERE strftime('%Y-%m', p.payment_date) = ?
+                  AND COALESCE(i.invoice_type, 'monthly') = 'monthly'
+            `, [selectedMonth]),
+
+            // ====================================================
+            // Jumlah voucher lunas
+            // ====================================================
+            getRow(`
+                SELECT
+                    COUNT(*) AS count
+                FROM invoices i
+                WHERE i.invoice_type = 'voucher'
+                  AND i.status = 'paid'
+                  AND strftime('%Y-%m', i.payment_date) = ?
+            `, [selectedMonth]),
+
+            // ====================================================
+            // Jumlah pengeluaran
+            // ====================================================
+            getRow(`
+                SELECT
+                    COUNT(*) AS count
+                FROM expenses e
+                WHERE strftime('%Y-%m', e.expense_date) = ?
+            `, [selectedMonth])
+        ]);
+
+        db.close();
+
+        const monthlyRevenueAmount =
+            Number(monthlyRevenue.total || 0);
+
+        const voucherRevenueAmount =
+            Number(voucherRevenue.total || 0);
+
+        const totalRevenue =
+            monthlyRevenueAmount + voucherRevenueAmount;
+
+        const totalExpense =
+            Number(expense.total || 0);
+
+        const netProfit =
+            totalRevenue - totalExpense;
+
+        res.json({
+            success: true,
+            data: {
+                month: selectedMonth,
+
+                monthlyRevenue: monthlyRevenueAmount,
+                voucherRevenue: voucherRevenueAmount,
+                totalRevenue,
+
+                totalExpense,
+                netProfit,
+
+                paymentCount:
+                    Number(monthlyPaymentStats.count || 0),
+
+                voucherCount:
+                    Number(voucherStats.count || 0),
+
+                expenseCount:
+                    Number(expenseStats.count || 0)
+            }
+        });
+
+    } catch (error) {
+        logger.error('Error getting monthly financial summary:', error);
+
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+});
+
 // Halaman Semua Invoice (Invoice List)
 router.get('/invoice-list', getAppSettings, async (req, res) => {
     try {

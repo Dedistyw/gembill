@@ -509,8 +509,85 @@ router.post('/purchase', async (req, res) => {
 
         try {
             // 3. Buat invoice menggunakan billingManager untuk konsistensi
-            const invoiceNumber = `INV-VCR-${Date.now()}-${voucherPurchase.id}`;
-            const dueDate = new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+            // FORMAT INVOICE VOUCHER BARU:
+            // INV-VCR-YYMMDD-NNN
+            // Contoh:
+            // INV-VCR-260924-001
+            // INV-VCR-260924-002
+            // Invoice voucher lama TIDAK diubah.
+            // Invoice bulanan juga TIDAK menggunakan generator ini.
+            
+            const now = new Date();
+            
+            const dateCode =
+                now.getFullYear().toString().slice(-2) +
+                String(now.getMonth() + 1).padStart(2, '0') +
+                String(now.getDate()).padStart(2, '0');
+            
+            const invoicePrefix = `INV-VCR-${dateCode}-`;
+            
+            /**
+             * Generate nomor invoice voucher harian.
+             *
+             * Hanya membaca invoice voucher dengan format baru pada tanggal
+             * yang sama. Invoice voucher lama tidak ikut dihitung.
+             *
+             * Contoh:
+             * INV-VCR-260924-001
+             * INV-VCR-260924-002
+             */
+            const generateVoucherInvoiceNumber = async () => {
+                return new Promise((resolve, reject) => {
+                    billingManager.db.all(
+                        `SELECT invoice_number
+                         FROM invoices
+                         WHERE invoice_number LIKE ?
+                         ORDER BY id DESC`,
+                        [`${invoicePrefix}%`],
+                        (err, rows) => {
+                            if (err) {
+                                reject(err);
+                                return;
+                            }
+            
+                            let maxSequence = 0;
+            
+                            for (const row of rows || []) {
+                                if (!row.invoice_number) continue;
+            
+                                const match = row.invoice_number.match(
+                                    new RegExp(
+                                        `^INV-VCR-${dateCode}-(\\d+)$`
+                                    )
+                                );
+            
+                                if (match) {
+                                    const sequence = parseInt(match[1], 10);
+            
+                                    if (
+                                        Number.isInteger(sequence) &&
+                                        sequence > maxSequence
+                                    ) {
+                                        maxSequence = sequence;
+                                    }
+                                }
+                            }
+            
+                            const nextSequence = maxSequence + 1;
+            
+                            resolve(
+                                `${invoicePrefix}${String(nextSequence).padStart(3, '0')}`
+                            );
+                        }
+                    );
+                });
+            };
+            
+            let invoiceNumber = await generateVoucherInvoiceNumber();
+            
+            const dueDate = new Date(
+                Date.now() + 24 * 60 * 60 * 1000
+            ).toISOString().split('T')[0];
 
             const voucherCustomerId = await getVoucherCustomerId();
 
@@ -519,19 +596,88 @@ router.post('/purchase', async (req, res) => {
             const finalPackageId = !isNaN(actualPackageId) ? parseInt(actualPackageId) : 1;
 
             // Create invoice using billingManager method
-            const invoiceResult = await billingManager.createInvoice({
-                customer_id: voucherCustomerId,
-                invoice_number: invoiceNumber,
-                amount: totalAmount,
-                due_date: dueDate,
-                notes: `Voucher Hotspot ${selectedPackage.name} x${quantity}`,
-                package_id: finalPackageId,
-                package_name: selectedPackage.name,
-                invoice_type: 'voucher',
-                status: 'pending'
-            });
+            let invoiceResult;
+            let invoiceDbId;
+            
+            for (let attempt = 0; attempt < 5; attempt++) {
+                try {
+                    invoiceResult = await billingManager.createInvoice({
+                        customer_id: voucherCustomerId,
+                        invoice_number: invoiceNumber,
+                        amount: totalAmount,
+                        due_date: dueDate,
+                        notes: `Voucher Hotspot ${selectedPackage.name} x${quantity}`,
+                        package_id: finalPackageId,
+                        package_name: selectedPackage.name,
+                        invoice_type: 'voucher',
+                        status: 'pending'
+                    });
+            
+                    invoiceDbId = invoiceResult.id;
+                    break;
+            
+                } catch (invoiceError) {
+                    const errorMessage = String(invoiceError.message || '');
+            
+                    const isDuplicateInvoice =
+                        errorMessage.includes('UNIQUE constraint failed') &&
+                        errorMessage.includes('invoice_number');
+            
+                    if (!isDuplicateInvoice || attempt === 4) {
+                        throw invoiceError;
+                    }
+            
+                    console.warn(
+                        `[VOUCHER-INVOICE] Collision pada ${invoiceNumber}, ` +
+                        `generate nomor berikutnya. Attempt ${attempt + 1}/5`
+                    );
+            
+                    invoiceNumber = await new Promise((resolve, reject) => {
+                        billingManager.db.all(
+                            `SELECT invoice_number
+                             FROM invoices
+                             WHERE invoice_number LIKE ?
+                             ORDER BY id DESC`,
+                            [`${invoicePrefix}%`],
+                            (err, rows) => {
+                                if (err) {
+                                    reject(err);
+                                    return;
+                                }
+            
+                                let maxSequence = 0;
+            
+                                for (const row of rows || []) {
+                                    if (!row.invoice_number) continue;
+            
+                                    const match = row.invoice_number.match(
+                                        new RegExp(
+                                            `^INV-VCR-${dateCode}-(\\d+)$`
+                                        )
+                                    );
+            
+                                    if (match) {
+                                        const sequence = parseInt(match[1], 10);
+            
+                                        if (
+                                            Number.isInteger(sequence) &&
+                                            sequence > maxSequence
+                                        ) {
+                                            maxSequence = sequence;
+                                        }
+                                    }
+                                }
+            
+                                resolve(
+                                    `${invoicePrefix}${String(maxSequence + 1).padStart(3, '0')}`
+                                );
+                            }
+                        );
+                    });
+                }
+            }
 
-            const invoiceDbId = invoiceResult.id;
+            invoiceDbId = invoiceResult.id;
 
             // Update voucher purchase dengan invoice_number (string) agar sinkron dengan invoice
             await new Promise((resolve, reject) => {

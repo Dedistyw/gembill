@@ -1999,9 +1999,9 @@ class WhatsAppMessageHandlers {
 Aplikasi WhatsApp Bot berhasil dijalankan.
 
 Rekening Donasi Untuk Pengembangan aplikasi
-# 4206 01 003953 53 1 BRI an WARJAYA
+# 085894387669 QRIS an wifi 35K
 
-E-Wallet : 081947215703
+E-Wallet : 085894387669
 
 ${this.core.getSetting('footer_info', 'Internet Tanpa Batas')}`
                     });

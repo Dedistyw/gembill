@@ -135,7 +135,7 @@ echo "🎉 Deploy selesai!"
         console.log('⚙️ Membuat template settings untuk server...');
         
         const serverSettingsTemplate = {
-            "admins.0": "6281947215703",
+            "admins.0": "085894387669",
             "admin_username": "admin",
             "admin_password": "admin",
             "genieacs_url": "http://SERVER_IP:7557",
@@ -147,17 +147,17 @@ echo "🎉 Deploy selesai!"
             "mikrotik_password": "admin",
             "main_interface": "ether1-ISP",
             "pppoe_monitor_enable": true,
-            "technician_numbers.0": "62838076656",
+            "technician_numbers.0": "085894387669",
             "technician_numbers.1": "62822180947",
             "technician_group_id": "120363031495796203@g.us",
             "whatsapp_keep_alive": true,
             "whatsapp_restart_on_error": true,
-            "rx_power_warning": "-35",
-            "rx_power_critical": "-37",
+            "rx_power_warning": "-26",
+            "rx_power_critical": "-27",
             "rx_power_notification_enable": true,
             "rx_power_warning_interval": "36000000",
-            "company_header": "GEMBOK-BILL",
-            "footer_info": "Info Hubungi : 081947215703",
+            "company_header": "GEMBILL",
+            "footer_info": "Info Hubungi : 085894387669",
             "app_name": "GEMBOK-BILLING",
             "customerPortalOtp": false,
             "otp_length": "4",
@@ -179,18 +179,18 @@ echo "🎉 Deploy selesai!"
             "offline_device_threshold_hours": "24",
             "user_auth_mode": "mikrotik",
             "logo_filename": "logo.png",
-            "company_website": "https://alijaya.net",
+            "company_website": "https://35k.net",
             "company_slogan": "Solusi Internet Terdepan",
             "invoice_notes": "Pembayaran dapat dilakukan melalui transfer bank atau pembayaran tunai di kantor kami. Terima kasih atas kepercayaan Anda.",
-            "payment_bank_name": "BRI",
-            "payment_account_number": "4206-01-003953-53-1",
-            "payment_account_holder": "WARJAYA",
-            "payment_cash_address": "Jl. Pantai Tanjungpura Desa Ujunggebang",
+            "payment_bank_name": "QRIS",
+            "payment_account_number": "085894387669",
+            "payment_account_holder": "wifi 35K",
+            "payment_cash_address": "Tangerang",
             "payment_cash_hours": "08:00 - 20:00",
-            "contact_phone": "081-9472-15703",
-            "contact_email": "alijayanet@gmail.com",
-            "contact_address": "Jl. Pantai Tanjungpura Desa Ujunggebang",
-            "contact_whatsapp": "081947215703",
+            "contact_phone": "085894387669",
+            "contact_email": "35k@gmail.com",
+            "contact_address": "Tangerang",
+            "contact_whatsapp": "085894387669",
             "payment_gateway": {
                 "active": "midtrans",
                 "midtrans": {
@@ -243,7 +243,7 @@ echo "🎉 Deploy selesai!"
                 "log_cleanup_actions": true
             },
             "hotspot_config": {
-                "wifi_name": "GEMBOK-WIFI",
+                "wifi_name": "35k/bn",
                 "hotspot_url": "http://SERVER_IP",
                 "hotspot_ip": "SERVER_IP"
             }

@@ -11072,3 +11072,6 @@
 [2026-07-12 06:25:19] [WARN] GenieACS: No device found for customer barak_b_120726
 [2026-07-12 11:00:00] [WARN] Device not found by phone 083826093311, trying PPPoE...
 [2026-07-12 11:00:00] [WARN] GenieACS: No device found for customer barak_b_120726
+[2026-09-17 11:00:00] [WARN] Device not found by phone 082262509587, trying PPPoE...
+[2026-09-17 11:00:00] [WARN] GenieACS: No device found for customer gy61
+[2026-09-28 04:37:24] [WARN] Mikrotik API connection closed
