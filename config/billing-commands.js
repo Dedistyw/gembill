@@ -737,33 +737,115 @@ class BillingCommands {
     async handleBayar(remoteJid, params) {
         try {
             logger.info(`[BILLING] handleBayar dipanggil dengan params:`, params);
-            
-            if (params.length < 1) {
-                await this.sendFormattedMessage(remoteJid, 
+
+            // Format:
+            // bayar [nomor/nama pelanggan] [metode]
+            // Metode: tunai, transfer, qris, e-wallet
+            if (params.length < 2) {
+                await this.sendFormattedMessage(remoteJid,
                     '❌ *FORMAT SALAH!*\n\n' +
-                    'Format: bayar [nomor/nama_pelanggan]\n' +
-                    'Contoh: \n' +
-                    '• bayar 081234567890\n' +
-                    '• bayar "Santo"\n' +
-                    '• bayar John'
+                    'Format: bayar [nomor/nama_pelanggan] [metode]\n\n' +
+                    '*Metode pembayaran:*\n' +
+                    '• tunai\n' +
+                    '• transfer\n' +
+                    '• qris\n' +
+                    '• e-wallet\n\n' +
+                    'Contoh:\n' +
+                    '• bayar 081234567890 tunai\n' +
+                    '• bayar "Santo" transfer\n' +
+                    '• bayar John qris\n' +
+                    '• bayar Santo Putra e-wallet'
                 );
                 return;
             }
 
-            const searchTerm = params.join(' '); // Gabungkan semua params untuk nama yang mengandung spasi
+            // Metode pembayaran selalu merupakan parameter terakhir.
+            const methodInput = String(params[params.length - 1])
+                .trim()
+                .toLowerCase();
+
+            const paymentMethods = {
+                'tunai': {
+                    value: 'cash',
+                    label: 'Tunai'
+                },
+                'cash': {
+                    value: 'cash',
+                    label: 'Tunai'
+                },
+                'transfer': {
+                    value: 'transfer',
+                    label: 'Transfer Bank'
+                },
+                'bank': {
+                    value: 'transfer',
+                    label: 'Transfer Bank'
+                },
+                'qris': {
+                    value: 'qris',
+                    label: 'QRIS'
+                },
+                'e-wallet': {
+                    value: 'ewallet',
+                    label: 'E-Wallet'
+                },
+                'ewallet': {
+                    value: 'ewallet',
+                    label: 'E-Wallet'
+                },
+                'e_wallet': {
+                    value: 'ewallet',
+                    label: 'E-Wallet'
+                }
+            };
+
+            const selectedMethod = paymentMethods[methodInput];
+
+            if (!selectedMethod) {
+                await this.sendFormattedMessage(remoteJid,
+                    '❌ *METODE PEMBAYARAN TIDAK VALID!*\n\n' +
+                    `Metode yang diterima: *Tunai, Transfer, QRIS, E-Wallet*\n\n` +
+                    `Metode yang Anda masukkan: *${params[params.length - 1]}*\n\n` +
+                    'Contoh:\n' +
+                    '• bayar hana tunai\n' +
+                    '• bayar hana transfer\n' +
+                    '• bayar hana qris\n' +
+                    '• bayar hana e-wallet'
+                );
+                return;
+            }
+
+            // Semua parameter sebelum metode adalah identitas pelanggan.
+            // Hapus tanda kutip agar nama seperti "Santo Putra" tetap bisa dicari.
+            const searchTerm = params
+                .slice(0, -1)
+                .join(' ')
+                .replace(/^["']|["']$/g, '')
+                .trim();
+
+            if (!searchTerm) {
+                await this.sendFormattedMessage(remoteJid,
+                    '❌ *PELANGGAN TIDAK BOLEH KOSONG!*\n\n' +
+                    'Format: bayar [nomor/nama_pelanggan] [metode]\n\n' +
+                    'Contoh: bayar hana qris'
+                );
+                return;
+            }
+
             logger.info(`[BILLING] Mencari pelanggan dengan: ${searchTerm}`);
-            
+            logger.info(`[BILLING] Metode pembayaran: ${selectedMethod.value} (${selectedMethod.label})`);
+
             // Coba cari berdasarkan nomor atau nama
             let customer = await billingManager.getCustomerByNameOrPhone(searchTerm);
             logger.info(`[BILLING] Customer ditemukan:`, customer ? 'Ya' : 'Tidak');
-            
-            // Jika tidak ditemukan dengan pencarian tunggal, coba cari multiple dan tanya konfirmasi
+
+            // Jika tidak ditemukan dengan pencarian tunggal, coba cari multiple
             if (!customer) {
                 const customers = await billingManager.findCustomersByNameOrPhone(searchTerm);
                 logger.info(`[BILLING] Multiple customers found: ${customers.length}`);
-                
+
                 if (customers.length === 0) {
-                    await this.sendFormattedMessage(remoteJid, 
+                    await this.sendFormattedMessage(remoteJid,
                         '❌ *PELANGGAN TIDAK DITEMUKAN!*\n\n' +
                         `Pencarian: "${searchTerm}"\n` +
                         `Pastikan nomor telepon atau nama pelanggan benar.`
@@ -772,18 +854,18 @@ class BillingCommands {
                 } else if (customers.length === 1) {
                     customer = customers[0];
                 } else {
-                    // Multiple customers found, ask for clarification
                     let message = `🔍 *DITEMUKAN ${customers.length} PELANGGAN*\n\n`;
-                    message += `Pencarian: "${searchTerm}"\n\n`;
-                    message += `Silakan gunakan perintah bayar dengan data yang lebih spesifik:\n\n`;
-                    
+                    message += `Pencarian: "${searchTerm}"\n`;
+                    message += `Metode: *${selectedMethod.label}*\n\n`;
+                    message += `Silakan gunakan nomor pelanggan yang lebih spesifik:\n\n`;
+
                     customers.forEach((cust, index) => {
                         message += `${index + 1}. *${cust.name}*\n`;
                         message += `   📱 ${cust.phone}\n`;
                         message += `   📦 ${cust.package_name || 'N/A'}\n`;
-                        message += `   Gunakan: \`bayar ${cust.phone}\`\n\n`;
+                        message += `   Gunakan: \`bayar ${cust.phone} ${methodInput}\`\n\n`;
                     });
-                    
+
                     await this.sendFormattedMessage(remoteJid, message);
                     return;
                 }
@@ -791,11 +873,13 @@ class BillingCommands {
 
             // Cari invoice yang belum dibayar
             logger.info(`[BILLING] Mencari invoice untuk customer ID: ${customer.id}`);
+
             const invoices = await billingManager.getInvoicesByCustomer(customer.id);
+
             logger.info(`[BILLING] Total invoice ditemukan: ${invoices ? invoices.length : 0}`);
-            
+
             if (!invoices || invoices.length === 0) {
-                await this.sendFormattedMessage(remoteJid, 
+                await this.sendFormattedMessage(remoteJid,
                     '❌ *PELANGGAN TIDAK MEMILIKI TAGIHAN!*\n\n' +
                     `*Pelanggan:* ${customer.name}\n` +
                     `*Nomor:* ${customer.phone}\n` +
@@ -803,12 +887,13 @@ class BillingCommands {
                 );
                 return;
             }
-            
+
             const unpaidInvoices = invoices.filter(inv => inv.status === 'unpaid');
+
             logger.info(`[BILLING] Invoice belum dibayar: ${unpaidInvoices.length}`);
-            
+
             if (unpaidInvoices.length === 0) {
-                await this.sendFormattedMessage(remoteJid, 
+                await this.sendFormattedMessage(remoteJid,
                     '✅ *PELANGGAN TIDAK MEMILIKI TAGIHAN!*\n\n' +
                     `*Pelanggan:* ${customer.name}\n` +
                     `*Nomor:* ${customer.phone}\n` +
@@ -818,14 +903,18 @@ class BillingCommands {
             }
 
             // Ambil invoice terlama yang belum dibayar
-            const oldestInvoice = unpaidInvoices.sort((a, b) => new Date(a.due_date) - new Date(b.due_date))[0];
+            const oldestInvoice = unpaidInvoices.sort(
+                (a, b) => new Date(a.due_date) - new Date(b.due_date)
+            )[0];
+
             logger.info(`[BILLING] Invoice terpilih:`, oldestInvoice.id);
-            
+
             const selectedPackage = await billingManager.getPackageById(oldestInvoice.package_id);
+
             logger.info(`[BILLING] Package ditemukan:`, selectedPackage ? 'Ya' : 'Tidak');
 
             if (!selectedPackage) {
-                await this.sendFormattedMessage(remoteJid, 
+                await this.sendFormattedMessage(remoteJid,
                     '❌ *ERROR PAKET!*\n\n' +
                     'Paket tidak ditemukan untuk invoice ini.'
                 );
@@ -835,31 +924,61 @@ class BillingCommands {
             const paymentData = {
                 invoice_id: oldestInvoice.id,
                 amount: oldestInvoice.amount,
-                payment_method: 'cash',
+                payment_method: selectedMethod.value,
                 reference_number: `WHATSAPP_${Date.now()}`,
                 notes: 'Payment via WhatsApp Admin'
             };
 
             logger.info(`[BILLING] Memproses pembayaran:`, paymentData);
-            
+
             try {
                 const result = await billingManager.recordPayment(paymentData);
+
                 logger.info(`[BILLING] Hasil record payment:`, result);
-                
+
                 if (result && result.success) {
                     // Update invoice status
                     logger.info(`[BILLING] Mengupdate status invoice: ${oldestInvoice.id}`);
-                    await billingManager.updateInvoiceStatus(oldestInvoice.id, 'paid', 'cash');
 
-                    await this.sendFormattedMessage(remoteJid, 
+                    await billingManager.updateInvoiceStatus(
+                        oldestInvoice.id,
+                        'paid',
+                        selectedMethod.value
+                    );
+
+                    // =====================================================
+                    // KIRIM NOTIFIKASI KE PELANGGAN
+                    // Menggunakan template payment_received dari Admin
+                    // =====================================================
+                    try {
+                        const whatsappNotifications = require('./whatsapp-notifications');
+
+                        const notificationResult =
+                            await whatsappNotifications.sendPaymentReceivedNotification(result.id);
+
+                        logger.info(
+                            `[BILLING][WA] Hasil notifikasi pembayaran ke pelanggan:`,
+                            notificationResult
+                        );
+                    } catch (notifyErr) {
+                        // Jangan membuat pembayaran gagal hanya karena WA notification gagal
+                        logger.error(
+                            `[BILLING][WA] Gagal mengirim notifikasi pembayaran ke pelanggan:`,
+                            notifyErr
+                        );
+                    }
+
+                    // Balasan ke admin
+                    await this.sendFormattedMessage(remoteJid,
                         '✅ *PEMBAYARAN BERHASIL!*\n\n' +
                         `*Pelanggan:* ${customer.name}\n` +
                         `*Nomor:* ${customer.phone}\n` +
                         `*Paket:* ${selectedPackage.name}\n` +
                         `*Tagihan:* ${oldestInvoice.invoice_number}\n` +
-                        `*Jumlah:* Rp${oldestInvoice.amount.toLocaleString()}\n` +
-                        `*Metode:* Cash\n` +
-                        `*Status:* Lunas`
+                        `*Jumlah:* Rp${Number(oldestInvoice.amount).toLocaleString('id-ID')}\n` +
+                        `*Metode:* ${selectedMethod.label}\n` +
+                        `*Status:* Lunas\n\n` +
+                        `📱 Notifikasi pembayaran telah dikirim ke pelanggan.`
                     );
 
                     // Coba auto-restore layanan jika semua tagihan sudah lunas
@@ -867,25 +986,49 @@ class BillingCommands {
                         const refreshed = await billingManager.getCustomerById(customer.id);
                         const allInvoices = await billingManager.getInvoicesByCustomer(customer.id);
                         const unpaid = allInvoices.filter(i => i.status === 'unpaid');
-                        logger.info(`[BILLING][WA] Cek auto-restore -> status: ${refreshed?.status}, unpaid: ${unpaid.length}`);
-                        if (refreshed && refreshed.status === 'suspended' && unpaid.length === 0) {
-                            logger.info('[BILLING][WA] Tidak ada tagihan tertunda. Menjalankan restore layanan...');
-                            const restoreRes = await serviceSuspension.restoreCustomerService(refreshed, 'Payment via WhatsApp Admin');
-                            logger.info('[BILLING][WA] Hasil restore:', restoreRes);
+
+                        logger.info(
+                            `[BILLING][WA] Cek auto-restore -> status: ${refreshed?.status}, unpaid: ${unpaid.length}`
+                        );
+
+                        if (
+                            refreshed &&
+                            refreshed.status === 'suspended' &&
+                            unpaid.length === 0
+                        ) {
+                            logger.info(
+                                '[BILLING][WA] Tidak ada tagihan tertunda. Menjalankan restore layanan...'
+                            );
+
+                            const restoreRes =
+                                await serviceSuspension.restoreCustomerService(
+                                    refreshed,
+                                    'Payment via WhatsApp Admin'
+                                );
+
+                            logger.info(
+                                '[BILLING][WA] Hasil restore:',
+                                restoreRes
+                            );
                         }
                     } catch (restoreErr) {
-                        logger.error('[BILLING][WA] Gagal auto-restore setelah pembayaran:', restoreErr);
+                        logger.error(
+                            '[BILLING][WA] Gagal auto-restore setelah pembayaran:',
+                            restoreErr
+                        );
                     }
                 } else {
                     logger.error(`[BILLING] Record payment gagal:`, result);
-                    await this.sendFormattedMessage(remoteJid, 
+
+                    await this.sendFormattedMessage(remoteJid,
                         '❌ *GAGAL MEMPROSES PEMBAYARAN!*\n\n' +
                         `Error: ${result ? result.error : 'Payment record failed'}`
                     );
                 }
             } catch (paymentError) {
                 logger.error(`[BILLING] Error saat record payment:`, paymentError);
-                await this.sendFormattedMessage(remoteJid, 
+
+                await this.sendFormattedMessage(remoteJid,
                     '❌ *GAGAL MEMPROSES PEMBAYARAN!*\n\n' +
                     `Error: ${paymentError.message || 'Database error'}`
                 );
@@ -893,13 +1036,13 @@ class BillingCommands {
         } catch (error) {
             logger.error('Error in handleBayar:', error);
             logger.error('Error stack:', error.stack);
-            await this.sendFormattedMessage(remoteJid, 
+
+            await this.sendFormattedMessage(remoteJid,
                 '❌ *ERROR SISTEM!*\n\n' +
                 `Terjadi kesalahan: ${error.message || 'Unknown error'}`
             );
         }
     }
-
     async handleCheckPayment(remoteJid, params) {
         try {
             if (params.length < 1) {

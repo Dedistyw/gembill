@@ -91,7 +91,7 @@
     "dailyMessageLimit": 0,
     "enabled": true
   },
-  "app_version": "2.1.1",
+  "app_version": "3.1.1",
   "version_name": "WhatsApp Modular + Role System + Network Mapping",
   "version_date": "2025-09-30",
   "version_notes": "Added technician role, trouble report, PPPoE WhatsApp commands, PPN feature, and Network Mapping",
@@ -111,4 +111,46 @@
     "hotspot_url": "http://SERVER_IP",
     "hotspot_ip": "SERVER_IP"
   }
+  "whatsapp_rate_limit.maxMessagesPerBatch": 2,
+  "whatsapp_rate_limit.delayBetweenBatches": 50,
+  "whatsapp_rate_limit.delayBetweenMessages": 10,
+  "whatsapp_rate_limit.maxRetries": 1,
+  "whatsapp_rate_limit.dailyMessageLimit": 0,
+  "whatsapp_rate_limit.enabled": true,
+  "voucher_cleanup.enabled": true,
+  "voucher_cleanup.expiry_hours": "24",
+  "voucher_cleanup.cleanup_interval_hours": "6",
+  "voucher_cleanup.delete_expired_invoices": true,
+  "voucher_cleanup.log_cleanup_actions": true,
+  "telegram_bot": {
+    "enabled": "true",
+    "bot_token": "8130227121:AAGi2-EyGJA2bsFPO3FJzKSpJRc4enve9gI",
+    "session_timeout_hours": "24",
+    "auto_session_cleanup": "true",
+    "allowed_users": [
+      "admin",
+      "technician",
+      "collector"
+    ],
+    "notification_settings": {
+      "enable_notifications": "true",
+      "error_notifications": "true",
+      "command_logging": "true"
+    },
+    "mikrotik_settings": {
+      "auto_comment_enabled": "true",
+      "comment_format": "tele-{username}-{date}-{time}-{creator}",
+      "session_management_enabled": "true"
+    }
+  },
+  "admins": [
+    "6285894387669"
+  ],
+  "whatsapp_provider": "baileys",
+  "whatsapp_dual_mode": "on",
+  "whatsapp_meta_api_key": "",
+  "whatsapp_phone_number_id": "",
+  "whatsapp_webhook_url": "",
+  "whatsapp_verify_token": "",
+  "timezone": "Asia/Jakarta"
 }

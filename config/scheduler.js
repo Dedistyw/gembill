@@ -1,6 +1,14 @@
 const cron = require('node-cron');
 const billingManager = require('./billing');
 const logger = require('./logger');
+const {
+    getTimezone,
+    getLocalYearMonth,
+    getLocalDateString,
+    getStartOfLocalMonthUTC,
+    getStartOfNextLocalMonthUTC,
+    localDateTimeToSQLiteUTC
+} = require('./timezone');
 
 class InvoiceScheduler {
     constructor() {
@@ -8,10 +16,10 @@ class InvoiceScheduler {
     }
 
     initScheduler() {
-        // Schedule monthly invoice generation on 1st of every month at 08:00
-        cron.schedule('0 8 1 * *', async () => {
+        // Schedule monthly invoice generation on 1st of every month at 00:05
+        cron.schedule('5 0 1 * *', async () => {
             try {
-                logger.info('Starting automatic monthly invoice generation (08:00)...');
+                logger.info('Starting automatic monthly invoice generation (00:05)...');
                 await this.generateMonthlyInvoices();
                 logger.info('Automatic monthly invoice generation completed');
             } catch (error) {
@@ -19,10 +27,10 @@ class InvoiceScheduler {
             }
         }, {
             scheduled: true,
-            timezone: "Asia/Jakarta"
+            timezone: getTimezone()
         });
 
-        logger.info('Invoice scheduler initialized - will run on 1st of every month at 08:00');
+        logger.info('Invoice scheduler initialized - will run on 1st of every month at 00:05');
         
         // Daily invoice generation by billing_day is disabled as per policy (only monthly on the 1st)
         logger.info('Daily invoice-by-billing_day scheduler is DISABLED (only monthly on the 1st)');
@@ -38,7 +46,7 @@ class InvoiceScheduler {
             }
         }, {
             scheduled: true,
-            timezone: "Asia/Jakarta"
+            timezone: getTimezone()
         });
         
         logger.info('Due date reminder scheduler initialized - will run daily at 09:00');
@@ -54,28 +62,13 @@ class InvoiceScheduler {
             }
         }, {
             scheduled: true,
-            timezone: "Asia/Jakarta"
+            timezone: getTimezone()
         });
         
         logger.info('Voucher cleanup scheduler initialized - will run every 6 hours');
 
-        // Schedule monthly summary generation on 1st of every month at 23:59
-        cron.schedule('59 23 1 * *', async () => {
-            try {
-                logger.info('Starting monthly summary generation...');
-                await this.generateMonthlySummary();
-                logger.info('Monthly summary generation completed');
-            } catch (error) {
-                logger.error('Error in monthly summary generation:', error);
-            }
-        }, {
-            scheduled: true,
-            timezone: "Asia/Jakarta"
-        });
-        
-        logger.info('Monthly summary scheduler initialized - will run on 1st of every month at 23:59');
-
-        // Schedule monthly reset on 1st of every month at 00:01 (after summary generation)
+        // Ringkasan keuangan dan kolektor bulan sebelumnya ditangani oleh performMonthlyReset() pada tanggal 1 pukul 00:01.
+        // Schedule monthly reset on 1st of every month at 00:01
         cron.schedule('1 0 1 * *', async () => {
             try {
                 logger.info('Starting monthly reset process...');
@@ -86,7 +79,7 @@ class InvoiceScheduler {
             }
         }, {
             scheduled: true,
-            timezone: "Asia/Jakarta"
+            timezone: getTimezone()
         });
         
         logger.info('Monthly reset scheduler initialized - will run on 1st of every month at 00:01');
@@ -103,7 +96,7 @@ class InvoiceScheduler {
             }
         }, {
             scheduled: true,
-            timezone: "Asia/Jakarta"
+            timezone: getTimezone()
         });
 
         // Schedule daily service restoration check at 11:00
@@ -118,7 +111,7 @@ class InvoiceScheduler {
             }
         }, {
             scheduled: true,
-            timezone: "Asia/Jakarta"
+            timezone: getTimezone()
         });
 
         logger.info('Service suspension/restoration scheduler initialized - will run daily at 10:00 and 11:00');
@@ -132,20 +125,19 @@ class InvoiceScheduler {
         try {
             const whatsappNotifications = require('./whatsapp-notifications');
             const invoices = await billingManager.getInvoices();
-            const today = new Date();
-            
-            // Filter invoices that are due in the next 0 days
+            const today = getLocalDateString();
+
+            // Pilih invoice belum lunas yang jatuh tempo hari ini
+            // berdasarkan tanggal kalender timezone aplikasi.
             const upcomingInvoices = invoices.filter(invoice => {
-                if (invoice.status !== 'unpaid') return false;
-                
-                const dueDate = new Date(invoice.due_date);
-                const daysUntilDue = Math.ceil((dueDate - today) / (1000 * 60 * 60 * 24));
-                
-                return daysUntilDue >= 0 && daysUntilDue <= 0;
+                if (invoice.status !== 'unpaid' || !invoice.due_date) {
+                    return false;
+                }
+                return String(invoice.due_date).slice(0, 10) === today;
             });
-            
-            logger.info(`Found ${upcomingInvoices.length} invoices due in the next 0 days`);
-            
+
+            logger.info(`Found ${upcomingInvoices.length} invoices due today (${today})`);
+
             for (const invoice of upcomingInvoices) {
                 try {
                     await whatsappNotifications.sendDueDateReminder(invoice.id);
@@ -181,13 +173,15 @@ class InvoiceScheduler {
 
                     // Check if invoice already exists for this month
                     const currentDate = new Date();
-                    const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
-                    const endOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
-
+                    const { year: currentYear, month: currentMonth } = getLocalYearMonth();
+                    // Batas bulan kalender aplikasi -> UTC.
+                    const startOfMonth = getStartOfLocalMonthUTC(currentYear, currentMonth);
+                    const startOfNextMonth = getStartOfNextLocalMonthUTC(currentYear, currentMonth);
+                    
                     const existingInvoices = await billingManager.getInvoicesByCustomerAndDateRange(
                         customer.username,
                         startOfMonth,
-                        endOfMonth
+                        startOfNextMonth
                     );
 
                     if (existingInvoices.length > 0) {
@@ -201,9 +195,18 @@ class InvoiceScheduler {
                         if (Number.isFinite(v)) return Math.min(Math.max(v, 1), 31);
                         return 10;
                     })();
-                    const lastDayOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0).getDate();
+                    const lastDayDate = new Date(Date.UTC(currentYear, currentMonth, 0));
+                    const lastDayOfMonth = lastDayDate.getUTCDate();
                     const targetDay = Math.min(billingDay, lastDayOfMonth);
-                    const dueDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), targetDay);
+                    const dueDateUTC = localDateTimeToSQLiteUTC(
+                        currentYear,
+                        currentMonth,
+                        targetDay,
+                        0,
+                        0,
+                        0
+                    );
+                    const dueDate = getLocalDateString(dueDateUTC);
 
                     // Create invoice data with PPN calculation
                     const basePrice = packageData.price;
@@ -218,8 +221,12 @@ class InvoiceScheduler {
                         amount: amountWithTax, // Use price with tax
                         base_amount: basePrice, // Store base price for reference
                         tax_rate: taxRate, // Store tax rate for reference
-                        due_date: dueDate.toISOString().split('T')[0],
-                        notes: `Tagihan ${currentDate.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })}`,
+                        due_date: dueDate,
+                        notes: `Tagihan ${currentDate.toLocaleDateString('id-ID', {
+                            timeZone: getTimezone(),
+                            month: 'long',
+                            year: 'numeric'
+                        })}`,
                         invoice_type: 'monthly'
                     };
 
@@ -256,15 +263,15 @@ class InvoiceScheduler {
             const activeCustomers = customers.filter(customer => 
                 customer.status === 'active' && customer.package_id
             );
-
             const today = new Date();
-            const todayDay = today.getDate();
-            const currentYear = today.getFullYear();
-            const currentMonth = today.getMonth();
-
+            const todayStr = getLocalDateString(today);
+            const [, currentMonth, todayDay] = todayStr.split('-').map(Number);
+            const { year: currentYear } = getLocalYearMonth();
             // Compute start and end of current month for duplicate checks
-            const startOfMonth = new Date(currentYear, currentMonth, 1);
-            const endOfMonth = new Date(currentYear, currentMonth + 1, 0);
+            // Batas bulan kalender aplikasi -> UTC.
+            const startOfMonth = getStartOfLocalMonthUTC(currentYear, currentMonth);
+            const startOfNextMonth = getStartOfNextLocalMonthUTC(currentYear, currentMonth);
+            
 
             // For each active customer whose billing_day == today (capped 1-28)
             for (const customer of activeCustomers) {
@@ -291,7 +298,7 @@ class InvoiceScheduler {
                     const existingInvoices = await billingManager.getInvoicesByCustomerAndDateRange(
                         customer.username,
                         startOfMonth,
-                        endOfMonth
+                        startOfNextMonth
                     );
                     if (existingInvoices.length > 0) {
                         logger.info(`Invoice already exists for customer ${customer.username} this month (daily generator)`);
@@ -299,9 +306,15 @@ class InvoiceScheduler {
                     }
 
                     // Set due date to today's date (which equals billing_day)
-                    const dueDate = new Date(currentYear, currentMonth, normalizedBillingDay)
-                        .toISOString()
-                        .split('T')[0];
+                    const dueDateUTC = localDateTimeToSQLiteUTC(
+                        currentYear,
+                        currentMonth,
+                        normalizedBillingDay,
+                        0,
+                        0,
+                        0
+                    );
+                    const dueDate = getLocalDateString(dueDateUTC);
 
                     // Calculate amount with tax
                     const basePrice = packageData.price;
@@ -317,7 +330,11 @@ class InvoiceScheduler {
                         base_amount: basePrice,
                         tax_rate: taxRate,
                         due_date: dueDate,
-                        notes: `Tagihan ${today.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })}`
+                        notes: `Tagihan ${today.toLocaleDateString('id-ID', {
+                            timeZone: getTimezone(),
+                            month: 'long',
+                            year: 'numeric'
+                        })}`
                     };
 
                     const newInvoice = await billingManager.createInvoice(invoiceData);

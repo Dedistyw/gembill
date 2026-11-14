@@ -8,6 +8,11 @@ const telegramAuth = require('./telegramAuth');
 const mikrotikManager = require('./mikrotik');
 const billingManager = require('./billing');
 const { getSetting } = require('./settingsManager');
+const {
+    getLocalYearMonth,
+    getLocalDateString,
+    getTimezone
+} = require('./timezone');
 
 // Customer OTP cache (in production, use Redis or database with expiry)
 const customerOtpCache = {};
@@ -1006,7 +1011,7 @@ Bot ini membantu Anda mengelola sistem ISP dengan mudah melalui Telegram.
 
                 for (const inv of unpaid) {
                     const amount = parseFloat(inv.amount || 0).toLocaleString('id-ID');
-                    const invMsg = `📄 *Invoice #${inv.id}*\n💰 Tagihan: Rp ${amount}\n📅 Jatuh Tempo: ${inv.due_date ? new Date(inv.due_date).toLocaleDateString('id-ID') : '-'}`;
+                    const invMsg = `📄 *Invoice #${inv.id}*\n💰 Tagihan: Rp ${amount}\n📅 Jatuh Tempo: ${inv.due_date ? new Date(inv.due_date).toLocaleDateString('id-ID', { timeZone: getTimezone() }) : '-'}`;
 
                     const keyboard = Markup.inlineKeyboard([
                         [Markup.button.callback('💵 Bayar Tunai', `pay_inv_${inv.id}`)]
@@ -1130,7 +1135,7 @@ Bot ini membantu Anda mengelola sistem ISP dengan mudah melalui Telegram.
         for (const invoice of displayInvoices) {
             const customer = await billingManager.getCustomerById(invoice.customer_id);
             const amount = parseFloat(invoice.amount || 0).toLocaleString('id-ID');
-            const dueDate = invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('id-ID') : 'N/A';
+            const dueDate = invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('id-ID', { timeZone: getTimezone() }) : 'N/A';
 
             let message = `📄 *Invoice #${invoice.id}*\n`;
             message += `👤 Pelanggan: ${customer ? customer.name : 'Unknown'}\n`;
@@ -1176,7 +1181,7 @@ Bot ini membantu Anda mengelola sistem ISP dengan mudah melalui Telegram.
             message += `${statusEmoji} ${invoice.invoice_number || `INV-${invoice.id}`}\n`;
             message += `   💰 Rp ${(invoice.amount || 0).toLocaleString('id-ID')}\n`;
             message += `   📊 ${invoice.status}\n`;
-            message += `   📅 ${invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('id-ID') : 'N/A'}\n\n`;
+            message += `   📅 ${invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('id-ID', { timeZone: getTimezone() }) : 'N/A'}\n\n`;
         });
 
         await ctx.replyWithMarkdown(message);
@@ -1208,7 +1213,7 @@ Bot ini membantu Anda mengelola sistem ISP dengan mudah melalui Telegram.
         paidInvoices.forEach(invoice => {
             message += `📄 ${invoice.invoice_number || `INV-${invoice.id}`}\n`;
             message += `   💰 Rp ${(invoice.amount || 0).toLocaleString('id-ID')}\n`;
-            message += `   📅 ${invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('id-ID') : 'N/A'}\n\n`;
+            message += `   📅 ${invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('id-ID', { timeZone: getTimezone() }) : 'N/A'}\n\n`;
         });
 
         await ctx.replyWithMarkdown(message);
@@ -1241,7 +1246,7 @@ Bot ini membantu Anda mengelola sistem ISP dengan mudah melalui Telegram.
         for (const invoice of displayInvoices) {
             const customer = await billingManager.getCustomerById(invoice.customer_id);
             const amount = parseFloat(invoice.amount || 0).toLocaleString('id-ID');
-            const dueDate = invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('id-ID') : 'N/A';
+            const dueDate = invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('id-ID', { timeZone: getTimezone() }) : 'N/A';
             const daysOverdue = invoice.due_date ? Math.floor((today - new Date(invoice.due_date)) / (1000 * 60 * 60 * 24)) : 0;
 
             message += `📄 *Invoice #${invoice.id}*\n`;
@@ -1275,7 +1280,7 @@ Bot ini membantu Anda mengelola sistem ISP dengan mudah melalui Telegram.
         const statusEmoji = invoice.status === 'paid' ? '✅' : '⏳';
         const amount = parseFloat(invoice.amount || 0).toLocaleString('id-ID');
         const createdDate = invoice.created_at ? new Date(invoice.created_at).toLocaleString('id-ID') : 'N/A';
-        const dueDate = invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('id-ID') : 'N/A';
+        const dueDate = invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('id-ID', { timeZone: getTimezone() }) : 'N/A';
 
         let message = `📋 *Detail Invoice #${invoiceId}*\n\n`;
         message += `${statusEmoji} Status: ${invoice.status}\n\n`;
@@ -1395,13 +1400,13 @@ Bot ini membantu Anda mengelola sistem ISP dengan mudah melalui Telegram.
             const totalRevenue = paidInvoices.reduce((sum, i) => sum + parseFloat(i.amount || 0), 0);
             const unpaidAmount = unpaidInvoices.reduce((sum, i) => sum + parseFloat(i.amount || 0), 0);
 
-            const today = new Date();
-            const thisMonth = today.getMonth();
-            const thisYear = today.getFullYear();
-
+            const { year: thisYear, month: thisMonth } = getLocalYearMonth();
+            const thisMonthKey = `${thisYear}-${String(thisMonth).padStart(2, '0')}`;
             const thisMonthPaid = paidInvoices.filter(i => {
+                if (!i.created_at) return false;
                 const created = new Date(i.created_at);
-                return created.getMonth() === thisMonth && created.getFullYear() === thisYear;
+                if (Number.isNaN(created.getTime())) return false;
+                return getLocalDateString(created).slice(0, 7) === thisMonthKey;
             });
             const thisMonthRevenue = thisMonthPaid.reduce((sum, i) => sum + parseFloat(i.amount || 0), 0);
 
@@ -1436,9 +1441,12 @@ Bot ini membantu Anda mengelola sistem ISP dengan mudah melalui Telegram.
                 return;
             }
 
+            const requestedYearMonth = `${year}-${String(month).padStart(2, '0')}`;
             const monthInvoices = invoices.filter(i => {
+                if (!i.created_at) return false;
                 const created = new Date(i.created_at);
-                return created.getMonth() === month - 1 && created.getFullYear() === year;
+                if (Number.isNaN(created.getTime())) return false;
+                return getLocalDateString(created).slice(0, 7) === requestedYearMonth;
             });
 
             const paidInvoices = monthInvoices.filter(i => i.status === 'paid');
@@ -3185,7 +3193,7 @@ Bot ini membantu Anda mengelola sistem ISP dengan mudah melalui Telegram.
 
             unpaidInvoices.forEach(invoice => {
                 const amount = parseFloat(invoice.amount || 0).toLocaleString('id-ID');
-                const dueDate = invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('id-ID') : 'N/A';
+                const dueDate = invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('id-ID', { timeZone: getTimezone() }) : 'N/A';
 
                 message += `📄 ${invoice.invoice_number || `INV-${invoice.id}`}\n`;
                 message += `   💰 Rp ${amount}\n`;

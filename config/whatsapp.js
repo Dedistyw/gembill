@@ -1,4 +1,5 @@
 const { Boom } = require('@hapi/boom');
+const { getTimezone } = require('./timezone');
 const { makeWASocket, DisconnectReason, useMultiFileAuthState, fetchLatestBaileysVersion } = require('@whiskeysockets/baileys');
 const qrcode = require('qrcode-terminal');
 const path = require('path');
@@ -202,16 +203,21 @@ function isAdminNumber(number) {
         if (cleanNumber.startsWith('0')) cleanNumber = '62' + cleanNumber.slice(1);
         if (!cleanNumber.startsWith('62')) cleanNumber = '62' + cleanNumber;
         // Gabungkan semua admins dari settings.json (array dan key numerik)
-        let admins = getSetting('admins', []);
-        if (!Array.isArray(admins)) admins = [];
-        // Cek key numerik
+        // Gunakan salinan agar cache settingsManager tidak termutasi.
+        const storedAdmins = getSetting('admins', []);
+        const admins = Array.isArray(storedAdmins) ? [...storedAdmins] : [];
+
+        // Gabungkan admin dari key kompatibilitas admins.0, admins.1, dst.
         const settingsRaw = require('./adminControl').getSettings();
         Object.keys(settingsRaw).forEach(key => {
             if (key.startsWith('admins.') && typeof settingsRaw[key] === 'string') {
                 let n = settingsRaw[key].replace(/\D/g, '');
                 if (n.startsWith('0')) n = '62' + n.slice(1);
                 if (!n.startsWith('62')) n = '62' + n;
-                admins.push(n);
+
+                if (n && !admins.includes(n)) {
+                    admins.push(n);
+                }
             }
         });
         // Log debug
@@ -7151,7 +7157,7 @@ Untuk bantuan lebih lanjut, silakan hubungi teknisi kami.`);
                 if (unpaid.length > 0) {
                     message += `• Status: BELUM LUNAS (${unpaid.length} tagihan)\n`;
                     message += `• Total: Rp ${totalUnpaid.toLocaleString('id-ID')}\n`;
-                    if (nextDue) message += `• Jatuh Tempo Berikutnya: ${nextDue.toLocaleDateString('id-ID')}\n`;
+                    if (nextDue) message += `• Jatuh Tempo Berikutnya: ${nextDue.toLocaleDateString('id-ID', { timeZone: getTimezone() })}\n`;
                 } else {
                     message += `• Status: LUNAS ✅\n`;
                 }
@@ -7235,7 +7241,7 @@ async function sendBillingStatus(remoteJid, senderNumber, senderLid = null) {
             if (unpaid.length > 0) {
                 text += `• Status: BELUM LUNAS (${unpaid.length} tagihan)\n`;
                 text += `• Total: Rp ${totalUnpaid.toLocaleString('id-ID')}\n`;
-                if (nextDue) text += `• Jatuh Tempo Berikutnya: ${nextDue.toLocaleDateString('id-ID')}\n`;
+                if (nextDue) text += `• Jatuh Tempo Berikutnya: ${nextDue.toLocaleDateString('id-ID', { timeZone: getTimezone() })}\n`;
             } else {
                 text += `• Status: LUNAS ✅\n`;
             }

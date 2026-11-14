@@ -1,4 +1,5 @@
 const express = require('express');
+const { getLocalDateString } = require('../config/timezone');
 const router = express.Router();
 const { getHotspotProfiles } = require('../config/mikrotik');
 const { getSettingsWithCache } = require('../config/settingsManager');
@@ -519,10 +520,7 @@ router.post('/purchase', async (req, res) => {
             
             const now = new Date();
             
-            const dateCode =
-                now.getFullYear().toString().slice(-2) +
-                String(now.getMonth() + 1).padStart(2, '0') +
-                String(now.getDate()).padStart(2, '0');
+            const dateCode = getLocalDateString(now).replace(/-/g, '').slice(2);
             
             const invoicePrefix = `INV-VCR-${dateCode}-`;
             

@@ -1,6 +1,7 @@
 // Modul logger untuk aplikasi
 const fs = require('fs');
 const path = require('path');
+const { getTimezone } = require('./timezone');
 
 class Logger {
     constructor() {
@@ -14,23 +15,25 @@ class Logger {
         }
     }
 
-    // agar waktu ikut wib , linux
+    // Timestamp mengikuti timezone aplikasi.
     getTimestamp() {
-        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: getTimezone(),
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hourCycle: 'h23'
+        }).formatToParts(new Date());
 
-        const pad = (n) => String(n).padStart(2, '0');
+        const value = {};
+        for (const part of parts) {
+            if (part.type !== 'literal') value[part.type] = part.value;
+        }
 
-        return `${now.getFullYear()}-${
-            pad(now.getMonth() + 1)
-        }-${
-            pad(now.getDate())
-        } ${
-            pad(now.getHours())
-        }:${
-            pad(now.getMinutes())
-        }:${
-            pad(now.getSeconds())
-        }`;
+        return `${value.year}-${value.month}-${value.day} ${value.hour}:${value.minute}:${value.second}`;
     }
 
     // Safe serializer to avoid circular references and huge dumps

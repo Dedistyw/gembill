@@ -701,7 +701,41 @@
                 let html = '<div class="mb-3">';
                 const label = formatLabel(key);
 
-                if (key === 'user_auth_mode') {
+                if (key === 'timezone') {
+                    const timezoneOptions = [
+                        ['Asia/Jakarta', 'WIB — Asia/Jakarta (UTC+7)'],
+                        ['Asia/Makassar', 'WITA — Asia/Makassar (UTC+8)'],
+                        ['Asia/Jayapura', 'WIT — Asia/Jayapura (UTC+9)'],
+                        ['Asia/Singapore', 'Asia/Singapore (UTC+8)'],
+                        ['Asia/Kuala_Lumpur', 'Asia/Kuala Lumpur (UTC+8)'],
+                        ['Asia/Bangkok', 'Asia/Bangkok (UTC+7)'],
+                        ['Asia/Manila', 'Asia/Manila (UTC+8)'],
+                        ['Asia/Tokyo', 'Asia/Tokyo (UTC+9)'],
+                        ['Asia/Seoul', 'Asia/Seoul (UTC+9)'],
+                        ['Australia/Perth', 'Australia/Perth (UTC+8)'],
+                        ['Australia/Darwin', 'Australia/Darwin (UTC+9:30)'],
+                        ['Australia/Sydney', 'Australia/Sydney (UTC+10/+11 DST)'],
+                        ['Europe/London', 'Europe/London (UTC+0/+1 DST)'],
+                        ['Europe/Berlin', 'Europe/Berlin (UTC+1/+2 DST)'],
+                        ['America/New_York', 'America/New York (UTC-5/-4 DST)'],
+                        ['America/Los_Angeles', 'America/Los Angeles (UTC-8/-7 DST)'],
+                        ['UTC', 'UTC (UTC+0)']
+                    ];
+
+                    html += `<label class="form-label" for="f_timezone">${label}</label>
+                             <select class="form-select" name="timezone" id="f_timezone">`;
+
+                    timezoneOptions.forEach(([value, text]) => {
+                        html += `<option value="${value}" ${val === value ? 'selected' : ''}>${text}</option>`;
+                    });
+
+                    html += `</select>
+                             <div class="form-text">
+                                 Zona waktu yang digunakan aplikasi untuk tanggal, jam, laporan, invoice, notifikasi, dan scheduler.
+                                 Database SQLite tetap menyimpan timestamp dalam UTC.
+                             </div>`;
+
+                } else if (key === 'user_auth_mode') {
                     html += `<label class="form-label">${label}</label>
                             <div class="d-flex gap-3">
                                 <div class="form-check">
@@ -713,25 +747,30 @@
                                     <label class="form-check-label" for="auth_r">RADIUS</label>
                                 </div>
                             </div>`;
+
                 } else if (typeof val === 'boolean' || val === 'true' || val === 'false') {
                     const isChecked = (val === true || val === 'true');
+
                     html += `<div class="form-check form-switch pt-2">
-                                <input class="form-check-input" type="checkbox" name="${key}" id="chk_${key}" ${isChecked ? 'checked' : ''}>
+                                <input class="form-check-input" type="checkbox"
+name="${key}" id="chk_${key}" ${isChecked ? 'checked' : ''}>
                                 <label class="form-check-label fw-bold" for="chk_${key}">${label}</label>
                             </div>`;
+
                 } else if (typeof val === 'object' && val !== null) {
                     Object.keys(val).forEach(sub => {
                         html += renderField(`${key}.${sub}`, val[sub]);
                     });
+
                 } else {
                     const type = (key.includes('password') || key.includes('pass') || key.includes('key')) ? 'password' : 'text';
+
                     html += `<label class="form-label" for="f_${key}">${label}</label>
                              <input type="${type}" class="form-control" name="${key}" id="f_${key}" value="${val}">`;
                 }
 
                 return html + '</div>';
             }
-
             function loadSettings() {
                 $('.tab-pane [id^="fields-"]').empty();
                 $.get('/admin/settings/data', function (data) {
@@ -773,7 +812,7 @@
                 btn.prop('disabled', true).html('<span class="spinner-border spinner-border-sm"></span> Menyimpan...');
 
                 const formData = {};
-                $(this).find('input').each(function () {
+                $(this).find('input, select, textarea').each(function () {
                     if (!this.name) return;
                     if (this.type === 'checkbox') formData[this.name] = this.checked;
                     else if (this.type === 'radio') { if (this.checked) formData[this.name] = this.value; }

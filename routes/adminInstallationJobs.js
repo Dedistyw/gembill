@@ -1,4 +1,5 @@
 const express = require('express');
+const { getLocalYearMonth } = require('../config/timezone');
 const router = express.Router();
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
@@ -225,7 +226,8 @@ router.post('/create', adminAuth, async (req, res) => {
 
         // Generate job number
         const now = new Date();
-        const datePrefix = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+        const { year: jobYear, month: jobMonth } = getLocalYearMonth(now);
+        const datePrefix = `${jobYear}-${String(jobMonth).padStart(2, '0')}`;
 
         const lastJobNumber = await new Promise((resolve, reject) => {
             db.get(

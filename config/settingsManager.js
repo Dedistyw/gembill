@@ -3,6 +3,26 @@ const path = require('path');
 const performanceMonitor = require('./performanceMonitor');
 
 const settingsPath = path.join(process.cwd(), 'settings.json');
+const whatsappCounterPath = path.join(process.cwd(), 'data/whatsapp-counter.json');
+
+function readWhatsAppCounter() {
+  try {
+    if (!fs.existsSync(whatsappCounterPath)) return {};
+    const data = JSON.parse(fs.readFileSync(whatsappCounterPath, 'utf8'));
+    return data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+  } catch (error) {
+    console.error('[SETTINGS] Gagal membaca WhatsApp counter:', error.message);
+    throw error;
+  }
+}
+
+function writeWhatsAppCounter(data) {
+  const tempPath = whatsappCounterPath + '.tmp';
+  fs.mkdirSync(path.dirname(whatsappCounterPath), { recursive: true });
+  fs.writeFileSync(tempPath, JSON.stringify(data, null, 2) + '\n', 'utf8');
+  fs.renameSync(tempPath, whatsappCounterPath);
+}
+
 
 // In-memory cache untuk performa
 let settingsCache = null;
@@ -48,6 +68,14 @@ function getSettingsWithCache() {
 }
 
 function getSetting(key, defaultValue) {
+  if (key.startsWith('whatsapp_daily_count.')) {
+    const date = key.slice('whatsapp_daily_count.'.length);
+    const counters = readWhatsAppCounter();
+    return Object.prototype.hasOwnProperty.call(counters, date)
+      ? counters[date]
+      : defaultValue;
+  }
+
   const settings = getSettingsWithCache();
 
   // 1. Try direct lookup first (for flat keys that contain dots, like "admins.0")
@@ -74,6 +102,16 @@ function getSetting(key, defaultValue) {
 
 function setSetting(key, value) {
   try {
+    if (key.startsWith('whatsapp_daily_count.')) {
+      const date = key.slice('whatsapp_daily_count.'.length);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+
+      const counters = readWhatsAppCounter();
+      counters[date] = value;
+      writeWhatsAppCounter(counters);
+      return true;
+    }
+
     const settings = getSettingsWithCache();
     settings[key] = value;
     fs.writeFileSync(settingsPath, JSON.stringify(settings, null, 2), 'utf-8');

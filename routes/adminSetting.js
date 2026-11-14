@@ -3,7 +3,8 @@ const fs = require('fs');
 const path = require('path');
 const router = express.Router();
 const multer = require('multer');
-const { getSettingsWithCache } = require('../config/settingsManager')
+const { getSettingsWithCache } = require('../config/settingsManager');
+const { isValidTimezone } = require('../config/timezone');
 const { getVersionInfo, getVersionBadge } = require('../config/version-utils');
 const logger = require('../config/logger');
 const { spawn } = require('child_process');
@@ -106,6 +107,15 @@ router.post('/save', (req, res) => {
                 success: false,
                 error: 'Data pengaturan tidak valid'
             });
+        }
+        // Validasi timezone aplikasi
+        if (Object.prototype.hasOwnProperty.call(newSettings, 'timezone')) {
+            if (!isValidTimezone(newSettings.timezone)) {
+                return res.status(400).json({
+                    success: false,
+                    error: 'Timezone tidak valid. Gunakan timezone IANA yang valid, misalnya Asia/Jakarta.'
+                });
+            }
         }
 
         // Baca settings lama

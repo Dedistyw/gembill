@@ -7,12 +7,12 @@
   "due_date_reminder": {
     "title": "Peringatan Jatuh Tempo",
     "template": "\n⚠️ *PENGINGAT JATUH TEMPO*\n\nHay kaka *{customer_name}*,\n\n⏰Tagihan Anda akan jatuh tempo dalam {days_remaining} hari:\n\n👤 *Id/User:* {username}\n📄 *Invoice :* {invoice_number}\n💰 *Jumlah :* Rp {amount}\n📅 *Tempo   :* {due_date}\n📦 *Paket    :* {package_name} ({package_speed})\n\n💥Agar layanan tetap *optimal* , silahkan melakukan pembayaran segera untuk menghindari *isolir*.\n\n📸*Simpan* bukti pembayaran.\nPembayaran dianggap *sah* apabila melampirkan bukti transaksi dan terkonfirmasi by sistem.\nAbaikan pesan ini apabila sudah melakukan pembayaran sebelumnya.\n\n🌐 *Cek tagihan dan pembayaran* 35k.dsthh.web.id \n📞 Ketik : menu , untuk melihat layanan\n\n\nTerima kasih atas kepercayaan Anda.\n*35K HEMAT - CEPAT - MERAKYAT*",
-    "enabled": true
+    "enabled": false
   },
   "payment_received": {
     "title": "Pembayaran Diterima",
     "template": "\n✅ *PEMBAYARAN DITERIMA*\n\nHay kaka *{customer_name}*,\n\nTerima kasih! Pembayaran Anda telah kami terima🙏:\n\n👤 *Id/User:* {username}\n📄 *Invoice  :* {invoice_number}\n💰 *Jumlah  :* Rp {amount}\n💳 *Metode  :* {payment_method}\n📅 *Tanggal :* {payment_date}\n🔢 *Catatan:* {notes}\n\n📸Download invoice di halaman 35k.dsthh.web.id \n\n⚡️⚡️Layanan internet Anda tetap aktif *optimal*.\n📞 Ketik : menu , untuk melihat layanan.\n\nTerima kasih atas kepercayaan Anda.\n*35K HEMAT - CEPAT - MERAKYAT*",
-    "enabled": true
+    "enabled": false
   },
   "service_disruption": {
     "title": "Gangguan Layanan",
@@ -36,8 +36,8 @@
   },
   "welcome_message": {
     "title": "Welcome Message",
-    "template": "👋 *SELAMAT DATANG*\n\nHalo kaka {customer_name},\n\nSelamat datang di layanan internet kami!\n\n👤 *Id/Username:* {username}\n📦 *Paket    :* {package_name} ({package_speed})\n📞 *Support:* {support_phone}\n\n📱 *Untuk menggunakan layanan WhatsApp:*\nKetik: Menu , untuk melihat layanan\nId/username bisa digunakan untuk akses roaming wifi 35k/bln , selama layanan tersedia.\n\nTerima kasih telah memilih layanan kami.\n*35K HEMAT - CEPAT - MERAKYAT* ",
-    "enabled": true
+    "template": "👋 *SELAMAT DATANG*\n\nHalo kaka {customer_name},\n\nSelamat datang di layanan internet kami!\n\n👤 *Id/Kode:* {username}\n📦 *Paket    :* {package_name} ({package_speed})\n📞 *Support:* {support_phone}\n\n📱 *Untuk menggunakan layanan WhatsApp:*\nKetik: Menu , untuk melihat layanan\nId/username bisa digunakan untuk akses roaming wifi 35k/bln , selama layanan tersedia.\n\nTerima kasih telah memilih layanan kami.\n*35K HEMAT - CEPAT - MERAKYAT* ",
+    "enabled": false
   },
   "installation_job_assigned": {
     "title": "Tugas Instalasi Baru",

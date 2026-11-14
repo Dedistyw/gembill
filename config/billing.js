@@ -5,6 +5,14 @@ const PaymentGatewayManager = require('./paymentGateway');
 const logger = require('./logger'); // Added logger import
 const { getCompanyHeader } = require('./message-templates');
 const { getSetting } = require('./settingsManager');
+const {
+    getLocalYearMonth,
+    getLocalDateString,
+    getStartOfLocalMonthUTC,
+    getStartOfNextLocalMonthUTC,
+    localDateTimeToSQLiteUTC,
+    formatDateTime
+} = require('./timezone');
 
 class BillingManager {
     constructor() {
@@ -975,6 +983,7 @@ class BillingManager {
     }
     async getCustomers() {
         return new Promise((resolve, reject) => {
+            const today = getLocalDateString();
             const sql = `
                 SELECT c.*, p.name as package_name, p.price as package_price, p.image_filename as package_image,
                        c.latitude, c.longitude,
@@ -983,7 +992,7 @@ class BillingManager {
                                SELECT 1 FROM invoices i 
                                WHERE i.customer_id = c.id 
                                AND i.status = 'unpaid' 
-                               AND i.due_date < date('now')
+                               AND i.due_date < ?
                            ) THEN 'overdue'
                            WHEN EXISTS (
                                SELECT 1 FROM invoices i 
@@ -1001,7 +1010,7 @@ class BillingManager {
                 LEFT JOIN packages p ON c.package_id = p.id 
                 ORDER BY c.name ASC
             `;
-            this.db.all(sql, [], (err, rows) => {
+            this.db.all(sql, [today], (err, rows) => {
                 if (err) {
                     reject(err);
                 } else {
@@ -1069,6 +1078,7 @@ class BillingManager {
     async getCustomerByPhone(phone) {
         return new Promise((resolve, reject) => {
             try {
+                const today = getLocalDateString();
                 // Normalisasi nomor telepon ke beberapa varian agar lookup fleksibel
                 const digitsOnly = (phone || '').toString().replace(/\D/g, '');
                 const intl = digitsOnly.startsWith('62')
@@ -1085,7 +1095,7 @@ class BillingManager {
                                SELECT 1 FROM invoices i 
                                WHERE i.customer_id = c.id 
                                AND i.status = 'unpaid' 
-                               AND i.due_date < date('now')
+                               AND i.due_date < ?
                            ) THEN 'overdue'
                            WHEN EXISTS (
                                SELECT 1 FROM invoices i 
@@ -1104,7 +1114,7 @@ class BillingManager {
                 WHERE c.phone = ? OR c.phone = ? OR c.phone = ?
             `;
                 // Prioritaskan pencarian berdasarkan varian yang umum: intl, local, original digits
-                this.db.get(sql, [intl, local08, digitsOnly], (err, row) => {
+                this.db.get(sql, [today, intl, local08, digitsOnly], (err, row) => {
                     if (err) {
                         reject(err);
                     } else {
@@ -1119,6 +1129,7 @@ class BillingManager {
     async getCustomerByWhatsAppLid(lid) {
         return new Promise((resolve, reject) => {
             try {
+                const today = getLocalDateString();
                 if (!lid) {
                     return resolve(null);
                 }
@@ -1129,7 +1140,7 @@ class BillingManager {
                                SELECT 1 FROM invoices i 
                                WHERE i.customer_id = c.id 
                                AND i.status = 'unpaid' 
-                               AND i.due_date < date('now')
+                               AND i.due_date < ?
                            ) THEN 'overdue'
                            WHEN EXISTS (
                                SELECT 1 FROM invoices i 
@@ -1147,7 +1158,7 @@ class BillingManager {
                 LEFT JOIN packages p ON c.package_id = p.id 
                 WHERE c.whatsapp_lid = ?
             `;
-                this.db.get(sql, [lid], (err, row) => {
+                this.db.get(sql, [today, lid], (err, row) => {
                     if (err) {
                         reject(err);
                     } else {
@@ -1196,6 +1207,7 @@ class BillingManager {
     }
     async getCustomerByNameOrPhone(searchTerm) {
         return new Promise((resolve, reject) => {
+            const today = getLocalDateString();
             // Bersihkan nomor telefon (hapus karakter non-digit)
             const cleanPhone = searchTerm.replace(/\D/g, '');
             const sql = `
@@ -1205,7 +1217,7 @@ class BillingManager {
                                SELECT 1 FROM invoices i 
                                WHERE i.customer_id = c.id 
                                AND i.status = 'unpaid' 
-                               AND i.due_date < date('now')
+                               AND i.due_date < ?
                            ) THEN 'overdue'
                            WHEN EXISTS (
                                SELECT 1 FROM invoices i 
@@ -1236,6 +1248,7 @@ class BillingManager {
             `;
             const likeTerm = `%${searchTerm}%`;
             const params = [
+                today,               // Tanggal aplikasi untuk status overdue
                 cleanPhone,           // Exact phone match
                 likeTerm,            // Name LIKE
                 likeTerm,            // Username LIKE
@@ -1255,6 +1268,7 @@ class BillingManager {
     }
     async findCustomersByNameOrPhone(searchTerm) {
         return new Promise((resolve, reject) => {
+            const today = getLocalDateString();
             // Bersihkan nomor telefon (hapus karakter non-digit) 
             const cleanPhone = searchTerm.replace(/\D/g, '');
             const sql = `
@@ -1264,7 +1278,7 @@ class BillingManager {
                                SELECT 1 FROM invoices i 
                                WHERE i.customer_id = c.id 
                                AND i.status = 'unpaid' 
-                               AND i.due_date < date('now')
+                               AND i.due_date < ?
                            ) THEN 'overdue'
                            WHEN EXISTS (
                                SELECT 1 FROM invoices i 
@@ -1295,6 +1309,7 @@ class BillingManager {
             `;
             const likeTerm = `%${searchTerm}%`;
             const params = [
+                today,               // Tanggal aplikasi untuk status overdue
                 cleanPhone,           // Exact phone match
                 likeTerm,            // Name LIKE
                 likeTerm,            // Username LIKE
@@ -1815,11 +1830,11 @@ class BillingManager {
             
                     const invoiceId = this.lastID;
             
-                    const d = new Date();
+                    const localDate = getLocalDateString();
                     const date =
-                        d.getFullYear().toString().slice(-2) +
-                        String(d.getMonth() + 1).padStart(2, '0') +
-                        String(d.getDate()).padStart(2, '0');
+                        localDate.slice(2, 4) +
+                        localDate.slice(5, 7) +
+                        localDate.slice(8, 10);
                     
                     // Pertahankan nomor invoice jika sudah dikirim dari caller
                     const finalInvoiceNumber =
@@ -2010,14 +2025,27 @@ class BillingManager {
                 JOIN customers c ON i.customer_id = c.id
                 JOIN packages p ON i.package_id = p.id
                 WHERE c.username = ? 
-                AND i.created_at BETWEEN ? AND ?
+                AND i.created_at >= ? AND i.created_at < ?
                 ORDER BY i.created_at DESC
             `;
 
+            const toSQLiteDateTime = value => {
+                if (
+                    typeof value === 'string' &&
+                    /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/.test(value)
+                ) {
+                    return value.slice(0, 19);
+                }
+                const date = value instanceof Date ? value : new Date(value);
+                if (Number.isNaN(date.getTime())) {
+                    throw new Error('Rentang tanggal invoice tidak valid');
+                }
+                return date.toISOString().slice(0, 19).replace('T', ' ');
+            };
             const params = [
                 customerUsername,
-                startDate.toISOString(),
-                endDate.toISOString()
+                toSQLiteDateTime(startDate),
+                toSQLiteDateTime(endDate)
             ];
 
             this.db.all(sql, params, (err, rows) => {
@@ -2330,46 +2358,70 @@ class BillingManager {
 
     async getCollectorTodayPayments(collectorId) {
         return new Promise((resolve, reject) => {
-            // Menggunakan strftime untuk memastikan format tanggal cocok (lokal ke database)
+            const localDate = getLocalDateString();
+            const [year, month, day] = localDate.split('-').map(Number);
+
+            const startDate = localDateTimeToSQLiteUTC(
+                year, month, day, 0, 0, 0
+            );
+
+            const nextDay = new Date(Date.UTC(year, month - 1, day + 1));
+            const nextYear = nextDay.getUTCFullYear();
+            const nextMonth = nextDay.getUTCMonth() + 1;
+            const nextDayOfMonth = nextDay.getUTCDate();
+
+            const endDate = localDateTimeToSQLiteUTC(
+                nextYear, nextMonth, nextDayOfMonth, 0, 0, 0
+            );
+
             this.db.get(`
                 SELECT COALESCE(SUM(payment_amount), 0) as total
-                FROM collector_payments 
-                WHERE collector_id = ? 
-                AND DATE(collected_at) = DATE('now', 'localtime')
+                FROM collector_payments
+                WHERE collector_id = ?
+                AND collected_at >= ?
+                AND collected_at < ?
                 AND status = 'completed'
-            `, [collectorId], (err, row) => {
+            `, [collectorId, startDate, endDate], (err, row) => {
                 if (err) reject(err);
                 else resolve(Math.round(parseFloat(row ? row.total : 0)));
             });
         });
     }
 
-    // Get current month's total commission (reset every month)
     async getCollectorTotalCommission(collectorId) {
         return new Promise((resolve, reject) => {
+            const { year, month } = getLocalYearMonth();
+            const startDate = getStartOfLocalMonthUTC(year, month);
+            const endDate = getStartOfNextLocalMonthUTC(year, month);
+
             this.db.get(`
                 SELECT COALESCE(SUM(commission_amount), 0) as total
-                FROM collector_payments 
-                WHERE collector_id = ? 
-                AND strftime('%Y-%m', collected_at) = strftime('%Y-%m', 'now', 'localtime')
+                FROM collector_payments
+                WHERE collector_id = ?
+                AND collected_at >= ?
+                AND collected_at < ?
                 AND status = 'completed'
-            `, [collectorId], (err, row) => {
+            `, [collectorId, startDate, endDate], (err, row) => {
                 if (err) reject(err);
                 else resolve(Math.round(parseFloat(row ? row.total : 0)));
             });
         });
     }
 
-    // Get current month's total payments count (reset every month)
     async getCollectorTotalPayments(collectorId) {
         return new Promise((resolve, reject) => {
+            const { year, month } = getLocalYearMonth();
+            const startDate = getStartOfLocalMonthUTC(year, month);
+            const endDate = getStartOfNextLocalMonthUTC(year, month);
+
             this.db.get(`
                 SELECT COUNT(*) as count
-                FROM collector_payments 
-                WHERE collector_id = ? 
-                AND strftime('%Y-%m', collected_at) = strftime('%Y-%m', 'now', 'localtime')
+                FROM collector_payments
+                WHERE collector_id = ?
+                AND collected_at >= ?
+                AND collected_at < ?
                 AND status = 'completed'
-            `, [collectorId], (err, row) => {
+            `, [collectorId, startDate, endDate], (err, row) => {
                 if (err) reject(err);
                 else resolve(parseInt(row ? row.count : 0));
             });
@@ -2428,13 +2480,13 @@ class BillingManager {
     // Monthly reset methods for collector summary
     async getCollectorMonthlyPayments(collectorId, year, month) {
         return new Promise((resolve, reject) => {
-            const startDate = new Date(year, month - 1, 1).toISOString();
-            const endDate = new Date(year, month, 0, 23, 59, 59).toISOString();
+            const startDate = getStartOfLocalMonthUTC(year, month);
+            const endDate = getStartOfNextLocalMonthUTC(year, month);
 
             this.db.get(`
                 SELECT COALESCE(SUM(payment_amount), 0) as total
                 FROM collector_payments 
-                WHERE collector_id = ? AND collected_at >= ? AND collected_at <= ? AND status = 'completed'
+                WHERE collector_id = ? AND collected_at >= ? AND collected_at < ? AND status = 'completed'
             `, [collectorId, startDate, endDate], (err, row) => {
                 if (err) reject(err);
                 else resolve(Math.round(parseFloat(row ? row.total : 0)));
@@ -2444,13 +2496,13 @@ class BillingManager {
 
     async getCollectorMonthlyCommission(collectorId, year, month) {
         return new Promise((resolve, reject) => {
-            const startDate = new Date(year, month - 1, 1).toISOString();
-            const endDate = new Date(year, month, 0, 23, 59, 59).toISOString();
+            const startDate = getStartOfLocalMonthUTC(year, month);
+            const endDate = getStartOfNextLocalMonthUTC(year, month);
 
             this.db.get(`
                 SELECT COALESCE(SUM(commission_amount), 0) as total
                 FROM collector_payments 
-                WHERE collector_id = ? AND collected_at >= ? AND collected_at <= ? AND status = 'completed'
+                WHERE collector_id = ? AND collected_at >= ? AND collected_at < ? AND status = 'completed'
             `, [collectorId, startDate, endDate], (err, row) => {
                 if (err) reject(err);
                 else resolve(Math.round(parseFloat(row ? row.total : 0)));
@@ -2460,13 +2512,13 @@ class BillingManager {
 
     async getCollectorMonthlyCount(collectorId, year, month) {
         return new Promise((resolve, reject) => {
-            const startDate = new Date(year, month - 1, 1).toISOString();
-            const endDate = new Date(year, month, 0, 23, 59, 59).toISOString();
+            const startDate = getStartOfLocalMonthUTC(year, month);
+            const endDate = getStartOfNextLocalMonthUTC(year, month);
 
             this.db.get(`
                 SELECT COUNT(*) as count
                 FROM collector_payments 
-                WHERE collector_id = ? AND collected_at >= ? AND collected_at <= ? AND status = 'completed'
+                WHERE collector_id = ? AND collected_at >= ? AND collected_at < ? AND status = 'completed'
             `, [collectorId, startDate, endDate], (err, row) => {
                 if (err) reject(err);
                 else resolve(parseInt(row ? row.count : 0));
@@ -3208,210 +3260,250 @@ class BillingManager {
     // Revenue dihitung berdasarkan transaksi aktual pada bulan tersebut.
     async getMonthlySummaryStats(year, month) {
         return new Promise((resolve, reject) => {
-            const selectedMonth =
-                `${year}-${String(month).padStart(2, '0')}`;
+            try {
+                /*
+                 * SQLite menyimpan timestamp dalam UTC.
+                 * Batas bulan dihitung berdasarkan timezone aplikasi,
+                 * lalu dikonversi menjadi UTC sebelum dipakai di SQL.
+                 */
+                const startUTC = getStartOfLocalMonthUTC(year, month);
+                const nextMonthUTC = getStartOfNextLocalMonthUTC(year, month);
 
-            const sql = `
-                SELECT
-                    -- Snapshot customer saat summary dibuat
-                    (SELECT COUNT(*)
-                     FROM customers) AS total_customers,
+                const startISO = startUTC;
+                const endISO = nextMonthUTC;
 
-                    (SELECT COUNT(*)
-                     FROM customers
-                     WHERE status = 'active') AS active_customers,
+                const sql = `
+                    SELECT
+                        -- Snapshot customer saat summary dibuat
+                        (SELECT COUNT(*)
+                         FROM customers) AS total_customers,
 
-                    -- Invoice yang dibuat pada bulan tersebut
-                    (SELECT COUNT(*)
-                     FROM invoices
-                     WHERE invoice_type = 'monthly'
-                       AND strftime('%Y-%m', created_at) = ?) AS monthly_invoices,
+                        (SELECT COUNT(*)
+                         FROM customers
+                         WHERE status = 'active') AS active_customers,
 
-                    (SELECT COUNT(*)
-                     FROM invoices
-                     WHERE invoice_type = 'voucher'
-                       AND strftime('%Y-%m', created_at) = ?) AS voucher_invoices,
+                        -- Invoice yang dibuat pada bulan tersebut
+                        (SELECT COUNT(*)
+                         FROM invoices
+                         WHERE invoice_type = 'monthly'
+                           AND created_at >= ?
+                           AND created_at < ?) AS monthly_invoices,
 
-                    -- Pembayaran monthly aktual pada bulan tersebut
-                    (SELECT COUNT(*)
-                     FROM payments p
-                     JOIN invoices i ON i.id = p.invoice_id
-                     WHERE strftime('%Y-%m', p.payment_date) = ?
-                       AND COALESCE(i.invoice_type, 'monthly') = 'monthly') AS paid_monthly_invoices,
+                        (SELECT COUNT(*)
+                         FROM invoices
+                         WHERE invoice_type = 'voucher'
+                           AND created_at >= ?
+                           AND created_at < ?) AS voucher_invoices,
 
-                    -- Voucher yang benar-benar dibayar pada bulan tersebut
-                    (SELECT COUNT(*)
-                     FROM invoices
-                     WHERE invoice_type = 'voucher'
-                       AND status = 'paid'
-                       AND strftime('%Y-%m', payment_date) = ?) AS paid_voucher_invoices,
+                        -- Pembayaran monthly aktual pada bulan tersebut
+                        (SELECT COUNT(*)
+                         FROM payments p
+                         JOIN invoices i ON i.id = p.invoice_id
+                         WHERE p.payment_date >= ?
+                           AND p.payment_date < ?
+                           AND COALESCE(i.invoice_type, 'monthly') = 'monthly') AS paid_monthly_invoices,
 
-                    -- Invoice belum lunas yang dibuat pada bulan tersebut
-                    (SELECT COUNT(*)
-                     FROM invoices
-                     WHERE invoice_type = 'monthly'
-                       AND status = 'unpaid'
-                       AND strftime('%Y-%m', created_at) = ?) AS unpaid_monthly_invoices,
+                        -- Voucher yang benar-benar dibayar pada bulan tersebut
+                        (SELECT COUNT(*)
+                         FROM invoices
+                         WHERE invoice_type = 'voucher'
+                           AND status = 'paid'
+                           AND payment_date >= ?
+                           AND payment_date < ?) AS paid_voucher_invoices,
 
-                    (SELECT COUNT(*)
-                     FROM invoices
-                     WHERE invoice_type = 'voucher'
-                       AND status = 'unpaid'
-                       AND strftime('%Y-%m', created_at) = ?) AS unpaid_voucher_invoices,
+                        -- Invoice belum lunas yang dibuat pada bulan tersebut
+                        (SELECT COUNT(*)
+                         FROM invoices
+                         WHERE invoice_type = 'monthly'
+                           AND status = 'unpaid'
+                           AND created_at >= ?
+                           AND created_at < ?) AS unpaid_monthly_invoices,
 
-                    -- Pendapatan monthly berdasarkan pembayaran aktual
-                    (SELECT COALESCE(SUM(p.amount), 0)
-                     FROM payments p
-                     JOIN invoices i ON i.id = p.invoice_id
-                     WHERE strftime('%Y-%m', p.payment_date) = ?
-                       AND COALESCE(i.invoice_type, 'monthly') = 'monthly') AS monthly_revenue,
+                        (SELECT COUNT(*)
+                         FROM invoices
+                         WHERE invoice_type = 'voucher'
+                           AND status = 'unpaid'
+                           AND created_at >= ?
+                           AND created_at < ?) AS unpaid_voucher_invoices,
 
-                    -- Pendapatan voucher berdasarkan tanggal pembayaran
-                    (SELECT COALESCE(SUM(amount), 0)
-                     FROM invoices
-                     WHERE invoice_type = 'voucher'
-                       AND status = 'paid'
-                       AND strftime('%Y-%m', payment_date) = ?) AS voucher_revenue,
+                        -- Pendapatan monthly berdasarkan pembayaran aktual
+                        (SELECT COALESCE(SUM(p.amount), 0)
+                         FROM payments p
+                         JOIN invoices i ON i.id = p.invoice_id
+                         WHERE p.payment_date >= ?
+                           AND p.payment_date < ?
+                           AND COALESCE(i.invoice_type, 'monthly') = 'monthly') AS monthly_revenue,
 
-                    -- Total transaksi pembayaran aktual pada bulan tersebut
-                    (SELECT COUNT(*)
-                     FROM payments p
-                     WHERE strftime('%Y-%m', p.payment_date) = ?) AS payment_transactions,
-    
-                    -- Pajak dari pembayaran monthly aktual.
-                    -- Voucher tidak memiliki base_amount sehingga dianggap tanpa pajak.
-                    (SELECT COALESCE(SUM(
-                        CASE
-                            WHEN i.base_amount IS NOT NULL
-                                 AND i.amount > 0
-                            THEN
-                                p.amount *
-                                (
-                                    CAST(i.amount AS REAL) -
-                                    CAST(i.base_amount AS REAL)
-                                ) /
-                                CAST(i.amount AS REAL)
-                            ELSE 0
-                        END
-                    ), 0)
-                     FROM payments p
-                     JOIN invoices i ON i.id = p.invoice_id
-                     WHERE strftime('%Y-%m', p.payment_date) = ?) AS tax_income,
-                    -- Nilai invoice belum lunas yang dibuat bulan tersebut
-                    (SELECT COALESCE(SUM(amount), 0)
-                     FROM invoices
-                     WHERE invoice_type = 'monthly'
-                       AND status = 'unpaid'
-                       AND strftime('%Y-%m', created_at) = ?) AS monthly_unpaid,
+                        -- Pendapatan voucher berdasarkan tanggal pembayaran
+                        (SELECT COALESCE(SUM(amount), 0)
+                         FROM invoices
+                         WHERE invoice_type = 'voucher'
+                           AND status = 'paid'
+                           AND payment_date >= ?
+                           AND payment_date < ?) AS voucher_revenue,
 
-                    (SELECT COALESCE(SUM(amount), 0)
-                     FROM invoices
-                     WHERE invoice_type = 'voucher'
-                       AND status = 'unpaid'
-                       AND strftime('%Y-%m', created_at) = ?) AS voucher_unpaid
-            `;
+                        -- Total transaksi pembayaran aktual pada bulan tersebut
+                        (SELECT COUNT(*)
+                         FROM payments p
+                         WHERE p.payment_date >= ?
+                           AND p.payment_date < ?) AS payment_transactions,
 
-            const params = [
-                selectedMonth, // monthly_invoices
-                selectedMonth, // voucher_invoices
-                selectedMonth, // paid_monthly_invoices
-                selectedMonth, // paid_voucher_invoices
-                selectedMonth, // unpaid_monthly_invoices
-                selectedMonth, // unpaid_voucher_invoices
-                selectedMonth, // monthly_revenue
-                selectedMonth, // voucher_revenue
-                selectedMonth, // payment_transactions
-                selectedMonth, // tax_income
-                selectedMonth, // monthly_unpaid
-                selectedMonth  // voucher_unpaid
-            ];
+                        -- Pajak dari pembayaran monthly aktual.
+                        -- Voucher tidak memiliki base_amount sehingga dianggap tanpa pajak.
+                        (SELECT COALESCE(SUM(
+                            CASE
+                                WHEN i.base_amount IS NOT NULL
+                                     AND i.amount > 0
+                                THEN
+                                    p.amount *
+                                    (
+                                        CAST(i.amount AS REAL) -
+                                        CAST(i.base_amount AS REAL)
+                                    ) /
+                                    CAST(i.amount AS REAL)
+                                ELSE 0
+                            END
+                        ), 0)
+                         FROM payments p
+                         JOIN invoices i ON i.id = p.invoice_id
+                         WHERE p.payment_date >= ?
+                           AND p.payment_date < ?) AS tax_income,
 
-            this.db.get(sql, params, (err, row) => {
-                if (err) {
-                    reject(err);
-                    return;
-                }
+                        -- Nilai invoice belum lunas yang dibuat bulan tersebut
+                        (SELECT COALESCE(SUM(amount), 0)
+                         FROM invoices
+                         WHERE invoice_type = 'monthly'
+                           AND status = 'unpaid'
+                           AND created_at >= ?
+                           AND created_at < ?) AS monthly_unpaid,
 
-                row = row || {};
+                        (SELECT COALESCE(SUM(amount), 0)
+                         FROM invoices
+                         WHERE invoice_type = 'voucher'
+                           AND status = 'unpaid'
+                           AND created_at >= ?
+                           AND created_at < ?) AS voucher_unpaid
+                `;
 
-                const stats = {
-                    total_customers:
-                        parseInt(row.total_customers) || 0,
+                /*
+                 * Setiap pasangan parameter adalah:
+                 *   >= awal bulan lokal dalam UTC
+                 *   <  awal bulan berikutnya dalam UTC
+                 */
+                const params = [
+                    startISO, endISO, // monthly_invoices
+                    startISO, endISO, // voucher_invoices
+                    startISO, endISO, // paid_monthly_invoices
+                    startISO, endISO, // paid_voucher_invoices
+                    startISO, endISO, // unpaid_monthly_invoices
+                    startISO, endISO, // unpaid_voucher_invoices
+                    startISO, endISO, // monthly_revenue
+                    startISO, endISO, // voucher_revenue
+                    startISO, endISO, // payment_transactions
+                    startISO, endISO, // tax_income
+                    startISO, endISO, // monthly_unpaid
+                    startISO, endISO  // voucher_unpaid
+                ];
 
-                    active_customers:
-                        parseInt(row.active_customers) || 0,
+                this.db.get(sql, params, (err, row) => {
+                    if (err) {
+                        reject(err);
+                        return;
+                    }
 
-                    monthly_invoices:
-                        parseInt(row.monthly_invoices) || 0,
+                    row = row || {};
 
-                    voucher_invoices:
-                        parseInt(row.voucher_invoices) || 0,
+                    const stats = {
+                        total_customers:
+                            parseInt(row.total_customers) || 0,
 
-                    paid_monthly_invoices:
-                        parseInt(row.paid_monthly_invoices) || 0,
+                        active_customers:
+                            parseInt(row.active_customers) || 0,
 
-                    paid_voucher_invoices:
-                        parseInt(row.paid_voucher_invoices) || 0,
+                        monthly_invoices:
+                            parseInt(row.monthly_invoices) || 0,
 
-                    unpaid_monthly_invoices:
-                        parseInt(row.unpaid_monthly_invoices) || 0,
+                        voucher_invoices:
+                            parseInt(row.voucher_invoices) || 0,
 
-                    unpaid_voucher_invoices:
-                        parseInt(row.unpaid_voucher_invoices) || 0,
+                        paid_monthly_invoices:
+                            parseInt(row.paid_monthly_invoices) || 0,
 
-                    monthly_revenue:
-                        parseFloat(row.monthly_revenue) || 0,
+                        paid_voucher_invoices:
+                            parseInt(row.paid_voucher_invoices) || 0,
 
-                    voucher_revenue:
-                        parseFloat(row.voucher_revenue) || 0,
+                        unpaid_monthly_invoices:
+                            parseInt(row.unpaid_monthly_invoices) || 0,
 
-                    payment_transactions:
-                        parseInt(row.payment_transactions) || 0,
-                    
-                    tax_income:
-                        Math.round((parseFloat(row.tax_income) || 0) * 100) / 100,
-                    monthly_unpaid:
-                        parseFloat(row.monthly_unpaid) || 0,
+                        unpaid_voucher_invoices:
+                            parseInt(row.unpaid_voucher_invoices) || 0,
 
-                    voucher_unpaid:
-                        parseFloat(row.voucher_unpaid) || 0
-                };
+                        monthly_revenue:
+                            parseFloat(row.monthly_revenue) || 0,
 
-                stats.total_revenue =
-                    stats.monthly_revenue +
-                    stats.voucher_revenue;
+                        voucher_revenue:
+                            parseFloat(row.voucher_revenue) || 0,
 
-                stats.gross_income =
-                    Math.round(
-                        (stats.total_revenue - stats.tax_income) * 100
-                    ) / 100;
-                stats.total_unpaid =
-                    stats.monthly_unpaid +
-                    stats.voucher_unpaid;
+                        payment_transactions:
+                            parseInt(row.payment_transactions) || 0,
 
-                if (stats.active_customers > stats.total_customers) {
-                    stats.active_customers =
-                        stats.total_customers;
-                }
+                        tax_income:
+                            Math.round(
+                                (parseFloat(row.tax_income) || 0) * 100
+                            ) / 100,
 
-                resolve(stats);
-            });
+                        monthly_unpaid:
+                            parseFloat(row.monthly_unpaid) || 0,
+
+                        voucher_unpaid:
+                            parseFloat(row.voucher_unpaid) || 0
+                    };
+
+                    stats.total_revenue =
+                        stats.monthly_revenue + stats.voucher_revenue;
+
+                    stats.gross_income =
+                        Math.round(
+                            (stats.total_revenue - stats.tax_income) * 100
+                        ) / 100;
+
+                    stats.total_unpaid =
+                        stats.monthly_unpaid + stats.voucher_unpaid;
+
+                    if (stats.active_customers > stats.total_customers) {
+                        stats.active_customers = stats.total_customers;
+                    }
+
+                    resolve(stats);
+                });
+            } catch (error) {
+                reject(error);
+            }
         });
     }
 
     async generateMonthlySummary() {
         try {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = now.getMonth() + 1;
+            /*
+             * Tentukan periode bulan sebelumnya berdasarkan timezone aplikasi.
+             * Database tetap menggunakan timestamp UTC.
+             */
+            const { year: currentYear, month: currentMonth } =
+                getLocalYearMonth();
 
-            // Ambil statistik KHUSUS bulan berjalan.
-            // Tidak menggunakan getBillingStats() yang bersifat global.
+            const monthDate = new Date(
+                Date.UTC(currentYear, currentMonth - 2, 1)
+            );
+
+            const year = monthDate.getUTCFullYear();
+            const month = monthDate.getUTCMonth() + 1;
+
+            // Hitung statistik khusus bulan yang sudah selesai.
             const stats =
                 await this.getMonthlySummaryStats(year, month);
 
             const notes =
-                `Summary generated on ${now.toISOString().split('T')[0]}`;
+                `Summary generated on ${getLocalDateString()}`;
 
             const result =
                 await this.saveMonthlySummary(
@@ -3436,58 +3528,109 @@ class BillingManager {
                 id: result.id
             };
         } catch (error) {
-            logger.error(
-                'Error generating monthly summary:',
-                error
-            );
+            logger.error('Error generating monthly summary:', error);
             throw error;
         }
     }
-    // Auto reset monthly summary for all collectors and admin
+
     async performMonthlyReset() {
         try {
-            const now = new Date();
-            const currentYear = now.getFullYear();
-            const currentMonth = now.getMonth() + 1;
+            /*
+             * Tentukan bulan berjalan berdasarkan timezone aplikasi,
+             * bukan timezone server/Node.
+             */
+            const { year: currentYear, month: currentMonth } =
+                getLocalYearMonth();
 
             // Get previous month for saving summary
-            const prevMonth = currentMonth === 1 ? 12 : currentMonth - 1;
-            const prevYear = currentMonth === 1 ? currentYear - 1 : currentYear;
+            const prevMonth =
+                currentMonth === 1 ? 12 : currentMonth - 1;
 
-            logger.info(`🔄 Starting monthly reset for ${currentYear}-${currentMonth}`);
+            const prevYear =
+                currentMonth === 1
+                    ? currentYear - 1
+                    : currentYear;
+
+            logger.info(
+                `🔄 Starting monthly reset for ${currentYear}-${currentMonth}`
+            );
+
             // Ensure collector monthly summary table exists before processing
             await this.ensureCollectorMonthlySummaryTable();
 
             // 1. Save admin monthly summary for previous month
-            const adminStats = await this.getMonthlySummaryStats(prevYear, prevMonth);
-            await this.saveMonthlySummary(prevYear, prevMonth, adminStats, `Auto-generated on ${now.toISOString().split('T')[0]}`);
-            logger.info(`✅ Admin monthly summary saved for ${prevYear}-${prevMonth}`);
+            const adminStats =
+                await this.getMonthlySummaryStats(
+                    prevYear,
+                    prevMonth
+                );
+
+            await this.saveMonthlySummary(
+                prevYear,
+                prevMonth,
+                adminStats,
+                `Auto-generated on ${getLocalDateString()}`
+            );
+
+            logger.info(
+                `✅ Admin monthly summary saved for ${prevYear}-${prevMonth}`
+            );
 
             // 2. Save collector monthly summaries for previous month
             const collectors = await this.getAllCollectors();
+
             for (const collector of collectors) {
                 const collectorStats = {
-                    total_payments: await this.getCollectorMonthlyPayments(collector.id, prevYear, prevMonth),
-                    total_commission: await this.getCollectorMonthlyCommission(collector.id, prevYear, prevMonth),
-                    payment_count: await this.getCollectorMonthlyCount(collector.id, prevYear, prevMonth)
+                    total_payments:
+                        await this.getCollectorMonthlyPayments(
+                            collector.id,
+                            prevYear,
+                            prevMonth
+                        ),
+
+                    total_commission:
+                        await this.getCollectorMonthlyCommission(
+                            collector.id,
+                            prevYear,
+                            prevMonth
+                        ),
+
+                    payment_count:
+                        await this.getCollectorMonthlyCount(
+                            collector.id,
+                            prevYear,
+                            prevMonth
+                        )
                 };
 
-                await this.saveCollectorMonthlySummary(collector.id, prevYear, prevMonth, collectorStats);
-                logger.info(`✅ Collector ${collector.name} monthly summary saved for ${prevYear}-${prevMonth}`);
+                await this.saveCollectorMonthlySummary(
+                    collector.id,
+                    prevYear,
+                    prevMonth,
+                    collectorStats
+                );
+
+                logger.info(
+                    `✅ Collector ${collector.name} monthly summary saved ` +
+                    `for ${prevYear}-${prevMonth}`
+                );
             }
 
-            logger.info(`🎉 Monthly reset completed successfully for ${currentYear}-${currentMonth}`);
+            logger.info(
+                `🎉 Monthly reset completed successfully for ` +
+                `${currentYear}-${currentMonth}`
+            );
 
             return {
                 success: true,
-                message: `Monthly reset completed for ${currentYear}-${currentMonth}`,
+                message:
+                    `Monthly reset completed for ${currentYear}-${currentMonth}`,
                 year: currentYear,
                 month: currentMonth,
                 previousYear: prevYear,
                 previousMonth: prevMonth,
                 collectorsProcessed: collectors.length
             };
-
         } catch (error) {
             logger.error('Error performing monthly reset:', error);
             throw error;
@@ -3582,17 +3725,18 @@ class BillingManager {
 
     async getOverdueInvoices() {
         return new Promise((resolve, reject) => {
+            const today = getLocalDateString();
             const sql = `
                 SELECT i.*, c.username, c.name as customer_name, c.phone as customer_phone,
                        p.name as package_name
                 FROM invoices i
                 JOIN customers c ON i.customer_id = c.id
                 JOIN packages p ON i.package_id = p.id
-                WHERE i.status = 'unpaid' AND i.due_date < date('now')
+                WHERE i.status = 'unpaid' AND i.due_date < ?
                 ORDER BY i.due_date ASC
             `;
 
-            this.db.all(sql, [], (err, rows) => {
+            this.db.all(sql, [today], (err, rows) => {
                 if (err) {
                     reject(err);
                 } else {
@@ -4429,7 +4573,7 @@ Pembayaran tagihan Anda telah berhasil diproses:
 👤 Id/User: ${username}
 📄 Invoice: ${invoice.invoice_number}
 💰 Jumlah : Rp ${parseFloat(amount).toLocaleString('id-ID')}
-📅 Tanggal: ${paymentDate}
+📅 Tanggal: ${formatDateTime(paymentDate)}
 🔢 Catatan: ${notes}
 💥 Status : LUNAS ✅
 

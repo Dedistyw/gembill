@@ -186,7 +186,7 @@ router.post('/manual-process', async (req, res) => {
             
             // Send WhatsApp notification
             try {
-                await billingManager.sendPaymentSuccessNotification(customer, invoice);
+                await billingManager.sendPaymentSuccessNotification(customer, invoice, paymentResult);
             } catch (notificationError) {
                 console.error('Error sending notification:', notificationError);
             }

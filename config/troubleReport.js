@@ -2,59 +2,35 @@ const fs = require('fs');
 const path = require('path');
 const logger = require('./logger');
 const { getSetting } = require('./settingsManager');
+const { getTimezone } = require('./timezone');
 const { sendMessage, setSock } = require('./sendMessage');
 
 // Helper function untuk format tanggal Indonesia yang benar
 function formatIndonesianDateTime(date = new Date()) {
+  const targetDate = new Date(date);
+  if (Number.isNaN(targetDate.getTime())) return 'Tanggal tidak valid';
+  const options = {
+    timeZone: getTimezone(),
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23'
+  };
   try {
-    // Handle potential system time issues
-    let targetDate = new Date(date);
-    
-    // If system time is way off (like 2025), try to fix it
-    const currentYear = targetDate.getFullYear();
-    if (currentYear > 2024) {
-      // Assume it should be 2024 and adjust
-      const yearDiff = currentYear - 2024;
-      targetDate = new Date(targetDate.getTime() - (yearDiff * 365 * 24 * 60 * 60 * 1000));
+    const parts = new Intl.DateTimeFormat('id-ID', options).formatToParts(targetDate);
+    const value = {};
+    for (const part of parts) {
+      if (part.type !== 'literal') value[part.type] = part.value;
     }
-    
-    // Convert to Indonesian timezone (UTC+7)
-    const options = {
-      timeZone: 'Asia/Jakarta',
-      day: '2-digit',
-      month: '2-digit', 
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: false
-    };
-    
-    const formatter = new Intl.DateTimeFormat('id-ID', options);
-    const parts = formatter.formatToParts(targetDate);
-    
-    const day = parts.find(part => part.type === 'day').value;
-    const month = parts.find(part => part.type === 'month').value;
-    const year = parts.find(part => part.type === 'year').value;
-    const hour = parts.find(part => part.type === 'hour').value;
-    const minute = parts.find(part => part.type === 'minute').value;
-    const second = parts.find(part => part.type === 'second').value;
-    
-    return `${day}/${month}/${year} ${hour}:${minute}:${second}`;
+    return `${value.day}/${value.month}/${value.year} ${value.hour}:${value.minute}:${value.second}`;
   } catch (error) {
-    // Fallback to simple format if anything fails
-    const d = new Date(date);
-    const day = d.getDate().toString().padStart(2, '0');
-    const month = (d.getMonth() + 1).toString().padStart(2, '0');
-    const year = 2024; // Force 2024 as fallback
-    const hour = d.getHours().toString().padStart(2, '0');
-    const minute = d.getMinutes().toString().padStart(2, '0');
-    const second = d.getSeconds().toString().padStart(2, '0');
-    
-    return `${day}/${month}/${year} ${hour}:${minute}:${second}`;
+    logger.error(`Gagal memformat tanggal laporan gangguan: ${error.message}`);
+    return 'Tanggal tidak valid';
   }
 }
-
 // Path untuk menyimpan data laporan gangguan
 const troubleReportPath = path.join(__dirname, '../logs/trouble_reports.json');
 

@@ -1,4 +1,5 @@
 const { getSetting, setSetting } = require('./settingsManager');
+const { getTimezone, getLocalDateString } = require('./timezone');
 const billingManager = require('./billing');
 const logger = require('./logger');
 const fs = require('fs');
@@ -356,9 +357,16 @@ Balas dengan: *BANTU* atau *HELP*
         return new Intl.NumberFormat('id-ID').format(amount);
     }
 
-    // Format date
+    // Format tanggal kalender sesuai timezone aplikasi.
     formatDate(date) {
-        return new Date(date).toLocaleDateString('id-ID', {
+        const value = String(date || '');
+        const dateOnly = value.match(/^\d{4}-\d{2}-\d{2}/);
+        const parsedDate = dateOnly
+            ? new Date(`${dateOnly[0]}T12:00:00.000Z`)
+            : new Date(date);
+
+        return parsedDate.toLocaleDateString('id-ID', {
+            timeZone: getTimezone(),
             year: 'numeric',
             month: 'long',
             day: 'numeric'
@@ -382,7 +390,7 @@ Balas dengan: *BANTU* atau *HELP*
         const settings = this.getRateLimitSettings();
         if (settings.dailyMessageLimit <= 0) return true; // No limit
         
-        const today = new Date().toISOString().split('T')[0];
+        const today = getLocalDateString();
         const dailyCount = getSetting(`whatsapp_daily_count.${today}`, 0);
         
         return dailyCount < settings.dailyMessageLimit;
@@ -390,7 +398,7 @@ Balas dengan: *BANTU* atau *HELP*
 
     // Increment daily message count
     incrementDailyMessageCount() {
-        const today = new Date().toISOString().split('T')[0];
+        const today = getLocalDateString();
         const currentCount = getSetting(`whatsapp_daily_count.${today}`, 0);
         setSetting(`whatsapp_daily_count.${today}`, currentCount + 1);
     }
@@ -710,17 +718,31 @@ Balas dengan: *BANTU* atau *HELP*
             }
 
             const invoice = await billingManager.getInvoiceById(invoiceId);
+            if (!invoice) {
+                logger.error('Invoice tidak ditemukan untuk due date reminder');
+                return { success: false, error: 'Invoice tidak ditemukan' };
+            }
+
             const customer = await billingManager.getCustomerById(invoice.customer_id);
             const packageData = await billingManager.getPackageById(invoice.package_id);
-
-            if (!customer || !invoice || !packageData) {
-                logger.error('Missing data for due date reminder');
+            if (!customer || !packageData) {
+                logger.error('Missing customer or package data for due date reminder');
                 return { success: false, error: 'Missing data' };
             }
 
-            const dueDate = new Date(invoice.due_date);
-            const today = new Date();
-            const daysRemaining = Math.ceil((dueDate - today) / (1000 * 60 * 60 * 24));
+            const dueDateString = String(invoice.due_date || '').slice(0, 10);
+            const todayString = getLocalDateString();
+
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(dueDateString)) {
+                logger.error(`Tanggal jatuh tempo tidak valid untuk invoice ${invoice.invoice_number}`);
+                return { success: false, error: 'Tanggal jatuh tempo tidak valid' };
+            }
+
+            const dueParts = dueDateString.split('-').map(Number);
+            const todayParts = todayString.split('-').map(Number);
+            const dueUTC = Date.UTC(dueParts[0], dueParts[1] - 1, dueParts[2]);
+            const todayUTC = Date.UTC(todayParts[0], todayParts[1] - 1, todayParts[2]);
+            const daysRemaining = Math.round((dueUTC - todayUTC) / 86400000);
 
             const data = {
                 customer_name: customer.name,
@@ -767,15 +789,24 @@ Balas dengan: *BANTU* atau *HELP*
                 return { success: false, error: 'Missing data' };
             }
 
+            const paymentMethodLabels = {
+                cash: 'Tunai',
+                transfer: 'Transfer Bank',
+                bank_transfer: 'Transfer Bank',
+                qris: 'QRIS',
+                ewallet: 'E-Wallet',
+                e_wallet: 'E-Wallet'
+            };
+
             const data = {
                 customer_name: customer.name,
                 username: customer.username || '-',
                 invoice_number: invoice.invoice_number,
                 amount: this.formatCurrency(payment.amount),
-                payment_method: payment.payment_method,
+                payment_method: paymentMethodLabels[payment.payment_method] || payment.payment_method || '-',
                 payment_date: this.formatDate(payment.payment_date),
                 reference_number: payment.reference_number || 'N/A',
-                notes: invoice.notes || '-'
+                notes: invoice.notes || payment.notes || '-'
             };
 
             const message = this.replaceTemplateVariables(
@@ -1123,7 +1154,7 @@ Balas dengan: *BANTU* atau *HELP*
 
             // Format installation date
             const installationDate = installationJob.installation_date ? 
-                new Date(installationJob.installation_date).toLocaleDateString('id-ID') : 'TBD';
+                new Date(installationJob.installation_date).toLocaleDateString('id-ID', { timeZone: getTimezone() }) : 'TBD';
 
             const message = this.replaceTemplateVariables(
                 this.templates.installation_job_assigned.template,

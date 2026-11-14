@@ -13,6 +13,15 @@ const multer = require('multer');
 const upload = multer();
 const ExcelJS = require('exceljs');
 const { adminAuth } = require('./adminAuth');
+const {
+    getLocalYearMonth,
+    getLocalDateString,
+    getStartOfLocalDayUTC,
+    getStartOfLocalMonthUTC,
+    getStartOfNextLocalMonthUTC,
+    localDateTimeToSQLiteUTC,
+    getTimezone
+} = require('../config/timezone');
 
 // Configure multer for file uploads
 const storage = multer.diskStorage({
@@ -206,7 +215,10 @@ router.get('/api/monthly-reset-status', adminAuth, async (req, res) => {
             data: {
                 lastReset: lastReset,
                 currentStats: currentStats,
-                nextReset: new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1).toISOString()
+                nextReset: (() => {
+                    const { year, month } = getLocalYearMonth();
+                    return new Date(getStartOfNextLocalMonthUTC(year, month).replace(String.fromCharCode(32), 'T') + 'Z').toISOString();
+                })()
             }
         });
 
@@ -257,16 +269,25 @@ router.get('/mobile/collector', getAppSettings, async (req, res) => {
         });
 
         // Calculate statistics
-        const today = new Date();
-        const startOfDay = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-        const endOfDay = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+        const localDate = getLocalDateString();
+        const [year, month, day] = localDate.split('-').map(Number);
+        const startOfDay = getStartOfLocalDayUTC();
+        const nextDay = new Date(Date.UTC(year, month - 1, day + 1));
+        const endOfDay = localDateTimeToSQLiteUTC(
+            nextDay.getUTCFullYear(),
+            nextDay.getUTCMonth() + 1,
+            nextDay.getUTCDate(),
+            0,
+            0,
+            0
+        );
 
         const todayPayments = await new Promise((resolve, reject) => {
             db.get(`
                 SELECT COALESCE(SUM(payment_amount), 0) as total
                 FROM collector_payments 
                 WHERE collected_at >= ? AND collected_at < ? AND status = 'completed'
-            `, [startOfDay.toISOString(), endOfDay.toISOString()], (err, row) => {
+            `, [startOfDay, endOfDay], (err, row) => {
                 if (err) reject(err);
                 else resolve(Math.round(parseFloat(row ? row.total : 0))); // Rounding untuk konsistensi
             });
@@ -562,16 +583,29 @@ router.get('/collector-reports', getAppSettings, async (req, res) => {
             });
         }
 
-        // Set default date range (last 30 days)
-        const defaultDateTo = new Date();
-        const defaultDateFrom = new Date();
-        defaultDateFrom.setDate(defaultDateFrom.getDate() - 30);
+        // Rentang tanggal kalender mengikuti timezone aplikasi.
+        const defaultDateTo = getLocalDateString();
+        const [todayYear, todayMonth, todayDay] = defaultDateTo.split('-').map(Number);
+        const defaultDateFrom = new Date(
+            Date.UTC(todayYear, todayMonth - 1, todayDay - 30)
+        ).toISOString().slice(0, 10);
 
-        const startDate = dateFrom || defaultDateFrom.toISOString().split('T')[0];
-        const endDate = dateTo || defaultDateTo.toISOString().split('T')[0];
+        const startDate = dateFrom || defaultDateFrom;
+        const endDate = dateTo || defaultDateTo;
+
+        // Konversi batas tanggal lokal ke timestamp UTC untuk SQLite.
+        const [startYear, startMonth, startDay] = startDate.split('-').map(Number);
+        const startDateUTC = localDateTimeToSQLiteUTC(
+            startYear, startMonth, startDay, 0, 0, 0
+        );
+
+        const [endYear, endMonth, endDay] = endDate.split('-').map(Number);
+        const endDateUTC = localDateTimeToSQLiteUTC(
+            endYear, endMonth, endDay, 23, 59, 59
+        );
 
         // Build date filter
-        const dateFilter = `AND cp.collected_at >= '${startDate}' AND cp.collected_at <= '${endDate} 23:59:59'`;
+        const dateFilter = `AND cp.collected_at >= '${startDateUTC}' AND cp.collected_at <= '${endDateUTC}'`;
 
         // Build collector filter
         const collectorFilter = collector ? `AND c.id = ${collector}` : '';
@@ -660,13 +694,26 @@ router.get('/collector-details/:id', getAppSettings, async (req, res) => {
         const dbPath = path.join(__dirname, '../data/billing.db');
         const db = new sqlite3.Database(dbPath);
 
-        // Set default date range (last 30 days)
-        const defaultDateTo = new Date();
-        const defaultDateFrom = new Date();
-        defaultDateFrom.setDate(defaultDateFrom.getDate() - 30);
+        // Rentang tanggal kalender mengikuti timezone aplikasi.
+        const defaultDateTo = getLocalDateString();
+        const [todayYear, todayMonth, todayDay] = defaultDateTo.split('-').map(Number);
+        const defaultDateFrom = new Date(
+            Date.UTC(todayYear, todayMonth - 1, todayDay - 30)
+        ).toISOString().slice(0, 10);
 
-        const startDate = dateFrom || defaultDateFrom.toISOString().split('T')[0];
-        const endDate = dateTo || defaultDateTo.toISOString().split('T')[0];
+        const startDate = dateFrom || defaultDateFrom;
+        const endDate = dateTo || defaultDateTo;
+
+        // Konversi batas tanggal lokal ke timestamp UTC untuk SQLite.
+        const [startYear, startMonth, startDay] = startDate.split('-').map(Number);
+        const startDateUTC = localDateTimeToSQLiteUTC(
+            startYear, startMonth, startDay, 0, 0, 0
+        );
+
+        const [endYear, endMonth, endDay] = endDate.split('-').map(Number);
+        const endDateUTC = localDateTimeToSQLiteUTC(
+            endYear, endMonth, endDay, 23, 59, 59
+        );
 
         // Get collector details
         const collector = await new Promise((resolve, reject) => {
@@ -694,7 +741,7 @@ router.get('/collector-details/:id', getAppSettings, async (req, res) => {
                 AND cp.collected_at >= ? 
                 AND cp.collected_at <= ?
                 ORDER BY cp.collected_at DESC
-            `, [id, startDate, endDate + ' 23:59:59'], (err, rows) => {
+            `, [id, startDateUTC, endDateUTC], (err, rows) => {
                 if (err) reject(err);
                 else resolve(rows || []);
             });
@@ -713,7 +760,7 @@ router.get('/collector-details/:id', getAppSettings, async (req, res) => {
                 AND collected_at >= ? 
                 AND collected_at <= ?
                 AND status = 'completed'
-            `, [id, startDate, endDate + ' 23:59:59'], (err, row) => {
+            `, [id, startDateUTC, endDateUTC], (err, row) => {
                 if (err) reject(err);
                 else resolve(row || {
                     total_payments: 0,
@@ -866,9 +913,10 @@ router.get('/financial-report', getAppSettings, async (req, res) => {
         const { start_date, end_date, type } = req.query;
 
         // Default date range: current month
-        const now = new Date();
-        const startDate = start_date || new Date(now.getFullYear(), now.getMonth(), 1).toISOString().split('T')[0];
-        const endDate = end_date || new Date(now.getFullYear(), now.getMonth() + 1, 0).toISOString().split('T')[0];
+        const { year: localYear, month: localMonth } = getLocalYearMonth();
+        const startDate = start_date || `${localYear}-${String(localMonth).padStart(2, '0')}-01`;
+        const lastDayUTC = new Date(Date.UTC(localYear, localMonth, 0));
+        const endDate = end_date || `${localYear}-${String(localMonth).padStart(2, '0')}-${String(lastDayUTC.getUTCDate()).padStart(2, '0')}`;
 
         const financialData = await billingManager.getFinancialReport(startDate, endDate, type);
 
@@ -936,9 +984,52 @@ router.get('/api/revenue/summary', adminAuth, async (req, res) => {
         const dbPath = path.join(__dirname, '../data/billing.db');
         const db = new sqlite3.Database(dbPath);
 
-        function getDateStr(d) { return new Date(d).toISOString().split('T')[0]; }
-        const todayStr = getDateStr(new Date());
-        const weekAgoStr = getDateStr(new Date(Date.now() - 6 * 24 * 3600 * 1000));
+        const todayStr = getLocalDateString();
+        const [todayYear, todayMonth, todayDay] = todayStr.split('-').map(Number);
+
+        // Awal hari lokal aplikasi -> UTC
+        const todayStartUTC = getStartOfLocalDayUTC();
+
+        // Awal hari berikutnya -> UTC
+        const nextDayUTC = localDateTimeToSQLiteUTC(
+            todayYear,
+            todayMonth,
+            todayDay + 1,
+            0,
+            0,
+            0
+        );
+
+        // Awal periode 7 hari lokal (hari ini + 6 hari sebelumnya)
+        const weekAgoDate = new Date(
+            Date.UTC(todayYear, todayMonth - 1, todayDay - 6)
+        );
+
+        const weekAgoStr = [
+            weekAgoDate.getUTCFullYear(),
+            String(weekAgoDate.getUTCMonth() + 1).padStart(2, '0'),
+            String(weekAgoDate.getUTCDate()).padStart(2, '0')
+        ].join('-');
+
+        const weekStartUTC = localDateTimeToSQLiteUTC(
+            weekAgoDate.getUTCFullYear(),
+            weekAgoDate.getUTCMonth() + 1,
+            weekAgoDate.getUTCDate(),
+            0,
+            0,
+            0
+        );
+
+        // Bulan kalender aplikasi
+        const { year: currentYear, month: currentMonth } = getLocalYearMonth();
+        const monthStartUTC = getStartOfLocalMonthUTC(
+            currentYear,
+            currentMonth
+        );
+        const nextMonthStartUTC = getStartOfNextLocalMonthUTC(
+            currentYear,
+            currentMonth
+        );
 
         const dateFrom = from || weekAgoStr;
         const dateTo = to || todayStr;
@@ -948,25 +1039,38 @@ router.get('/api/revenue/summary', adminAuth, async (req, res) => {
                 db.get(`
                     SELECT COALESCE(SUM(amount),0) AS total
                     FROM payments
-                    WHERE date(payment_date) = date(?)
-                `, [todayStr], (err, row) => err ? reject(err) : resolve(row?.total || 0));
+                    WHERE payment_date >= ?
+                      AND payment_date < ?
+                `, [
+                    todayStartUTC,
+                    nextDayUTC
+                ], (err, row) => err ? reject(err) : resolve(row?.total || 0));
             }),
-            new Promise((resolve, reject) => {
-                db.get(`
-                    SELECT COALESCE(SUM(amount),0) AS total
-                    FROM payments
-                    WHERE date(payment_date) BETWEEN date(?) AND date(?)
-                `, [weekAgoStr, todayStr], (err, row) => err ? reject(err) : resolve(row?.total || 0));
-            }),
-            new Promise((resolve, reject) => {
-                db.get(`
-                    SELECT COALESCE(SUM(amount),0) AS total
-                    FROM payments
-                    WHERE strftime('%Y-%m', payment_date) = strftime('%Y-%m', 'now')
-                `, [], (err, row) => err ? reject(err) : resolve(row?.total || 0));
-            }),
-        ]);
 
+            new Promise((resolve, reject) => {
+                db.get(`
+                    SELECT COALESCE(SUM(amount),0) AS total
+                    FROM payments
+                    WHERE payment_date >= ?
+                      AND payment_date < ?
+                `, [
+                    weekStartUTC,
+                    nextDayUTC
+                ], (err, row) => err ? reject(err) : resolve(row?.total || 0));
+            }),
+
+            new Promise((resolve, reject) => {
+                db.get(`
+                    SELECT COALESCE(SUM(amount),0) AS total
+                    FROM payments
+                    WHERE payment_date >= ?
+                      AND payment_date < ?
+                `, [
+                    monthStartUTC,
+                    nextMonthStartUTC
+                ], (err, row) => err ? reject(err) : resolve(row?.total || 0));
+            })
+        ]);
         db.close();
         res.json({ success: true, data: { todayRevenue, weekRevenue, monthRevenue, dateFrom, dateTo } });
     } catch (error) {
@@ -980,17 +1084,20 @@ router.get('/api/revenue/summary', adminAuth, async (req, res) => {
 // Pengeluaran berdasarkan expenses.expense_date
 router.get('/api/revenue/monthly', adminAuth, async (req, res) => {
     try {
-        const now = new Date();
-
+        const { year: localYear, month: localMonth } = getLocalYearMonth();
         const requestedMonth = String(req.query.month || '').trim();
-
         // Format yang diterima: YYYY-MM
         const monthPattern = /^\d{4}-(0[1-9]|1[0-2])$/;
-
         const selectedMonth = monthPattern.test(requestedMonth)
             ? requestedMonth
-            : `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+            : `${localYear}-${String(localMonth).padStart(2, '0')}`;
 
+        const [selectedYear, selectedMonthNumber] =
+            selectedMonth.split('-').map(Number);
+
+        const monthStartUTC = getStartOfLocalMonthUTC(selectedYear, selectedMonthNumber);
+
+        const nextMonthStartUTC = getStartOfNextLocalMonthUTC(selectedYear, selectedMonthNumber);
         const dbPath = path.join(__dirname, '../data/billing.db');
         const db = new sqlite3.Database(dbPath);
 
@@ -1024,9 +1131,10 @@ router.get('/api/revenue/monthly', adminAuth, async (req, res) => {
                     COALESCE(SUM(p.amount), 0) AS total
                 FROM payments p
                 JOIN invoices i ON i.id = p.invoice_id
-                WHERE strftime('%Y-%m', p.payment_date) = ?
+                WHERE p.payment_date >= ?
+                  AND p.payment_date < ?
                   AND COALESCE(i.invoice_type, 'monthly') = 'monthly'
-            `, [selectedMonth]),
+            `, [monthStartUTC, nextMonthStartUTC]),
 
             // ====================================================
             // Pendapatan voucher
@@ -1045,8 +1153,9 @@ router.get('/api/revenue/monthly', adminAuth, async (req, res) => {
                 FROM invoices i
                 WHERE i.invoice_type = 'voucher'
                   AND i.status = 'paid'
-                  AND strftime('%Y-%m', i.payment_date) = ?
-            `, [selectedMonth]),
+                  AND i.payment_date >= ?
+                  AND i.payment_date < ?
+            `, [monthStartUTC, nextMonthStartUTC]),
 
             // ====================================================
             // Pengeluaran
@@ -1055,8 +1164,9 @@ router.get('/api/revenue/monthly', adminAuth, async (req, res) => {
                 SELECT
                     COALESCE(SUM(e.amount), 0) AS total
                 FROM expenses e
-                WHERE strftime('%Y-%m', e.expense_date) = ?
-            `, [selectedMonth]),
+                WHERE e.expense_date >= ?
+                  AND e.expense_date < ?
+            `, [monthStartUTC, nextMonthStartUTC]),
 
             // ====================================================
             // Jumlah pembayaran tagihan bulanan
@@ -1066,9 +1176,10 @@ router.get('/api/revenue/monthly', adminAuth, async (req, res) => {
                     COUNT(*) AS count
                 FROM payments p
                 JOIN invoices i ON i.id = p.invoice_id
-                WHERE strftime('%Y-%m', p.payment_date) = ?
+                WHERE p.payment_date >= ?
+                  AND p.payment_date < ?
                   AND COALESCE(i.invoice_type, 'monthly') = 'monthly'
-            `, [selectedMonth]),
+            `, [monthStartUTC, nextMonthStartUTC]),
 
             // ====================================================
             // Jumlah voucher lunas
@@ -1079,8 +1190,9 @@ router.get('/api/revenue/monthly', adminAuth, async (req, res) => {
                 FROM invoices i
                 WHERE i.invoice_type = 'voucher'
                   AND i.status = 'paid'
-                  AND strftime('%Y-%m', i.payment_date) = ?
-            `, [selectedMonth]),
+                  AND i.payment_date >= ?
+                  AND i.payment_date < ?
+            `, [monthStartUTC, nextMonthStartUTC]),
 
             // ====================================================
             // Jumlah pengeluaran
@@ -1089,8 +1201,9 @@ router.get('/api/revenue/monthly', adminAuth, async (req, res) => {
                 SELECT
                     COUNT(*) AS count
                 FROM expenses e
-                WHERE strftime('%Y-%m', e.expense_date) = ?
-            `, [selectedMonth])
+                WHERE e.expense_date >= ?
+                  AND e.expense_date < ?
+            `, [monthStartUTC, nextMonthStartUTC])
         ]);
 
         db.close();
@@ -1422,7 +1535,7 @@ router.get('/export/monthly-summary.xlsx', adminAuth, async (req, res) => {
                 voucher_revenue: summary.voucher_revenue,
                 total_revenue: summary.total_revenue,
                 total_unpaid: summary.total_unpaid,
-                created_at: new Date(summary.created_at).toLocaleDateString('id-ID')
+                created_at: new Date(summary.created_at).toLocaleDateString('id-ID', { timeZone: getTimezone() })
             });
         });
 
@@ -1537,7 +1650,7 @@ router.get('/export/financial-report.xlsx', async (req, res) => {
         // Tambahkan data transaksi
         financialData.transactions.forEach(transaction => {
             worksheet.addRow({
-                date: new Date(transaction.date).toLocaleDateString('id-ID'),
+                date: new Date(transaction.date).toLocaleDateString('id-ID', { timeZone: getTimezone() }),
                 type: transaction.type === 'income' ? 'Pemasukan' : 'Pengeluaran',
                 amount: transaction.amount || 0,
                 payment_method: transaction.payment_method || '-',
@@ -1914,8 +2027,8 @@ router.get('/export/customers.xlsx', async (req, res) => {
                 c.status || 'active',
                 typeof c.auto_suspension !== 'undefined' ? c.auto_suspension : 1,
                 c.billing_day || 15,
-                c.join_date ? new Date(c.join_date).toLocaleDateString('id-ID') : '',
-                c.created_at ? new Date(c.created_at).toLocaleDateString('id-ID') : ''
+                c.join_date ? new Date(c.join_date).toLocaleDateString('id-ID', { timeZone: getTimezone() }) : '',
+                c.created_at ? new Date(c.created_at).toLocaleDateString('id-ID', { timeZone: getTimezone() }) : ''
             ]);
 
             // Highlight rows dengan koordinat valid
@@ -2268,23 +2381,40 @@ router.get('/auto-invoice', getAppSettings, async (req, res) => {
         const activeCustomers = customers.filter(c => c.status === 'active' && c.package_id);
 
         const currentDate = new Date();
-        const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
-        const endOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+        const { year: currentYear, month: currentMonth } = getLocalYearMonth();
+
+        // Batas bulan kalender aplikasi -> UTC.
+        const startOfMonth = getStartOfLocalMonthUTC(
+            currentYear,
+            currentMonth
+        );
+        const startOfNextMonth = getStartOfNextLocalMonthUTC(
+            currentYear,
+            currentMonth
+        );
 
         const thisMonthInvoices = await billingManager.getInvoices();
+        const parseUTC = value => {
+            const raw = String(value || '');
+            const normalized = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}/.test(raw)
+                ? raw.replace(String.fromCharCode(32), 'T') + 'Z'
+                : raw;
+            return new Date(normalized);
+        };
+        const monthStartDate = parseUTC(startOfMonth);
+        const nextMonthDate = parseUTC(startOfNextMonth);
         const thisMonthInvoicesCount = thisMonthInvoices.filter(invoice => {
-            const invoiceDate = new Date(invoice.created_at);
-            return invoiceDate >= startOfMonth && invoiceDate <= endOfMonth;
+            const date = parseUTC(invoice.created_at);
+            return !Number.isNaN(date.getTime()) &&
+                date >= monthStartDate && date < nextMonthDate;
         }).length;
-
-        // Calculate next run date
-        const nextRunDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
-
+        // Tanggal berikutnya mengikuti kalender aplikasi.
+        const nextRunDate = nextMonthDate;
         res.render('admin/billing/auto-invoice', {
             title: 'Auto Invoice Management',
             activeCustomersCount: activeCustomers.length,
             thisMonthInvoicesCount,
-            nextRunDate: nextRunDate.toLocaleDateString('id-ID'),
+            nextRunDate: nextRunDate.toLocaleDateString('id-ID', { timeZone: getTimezone() }),
             appSettings: req.appSettings
         });
     } catch (error) {
@@ -2324,8 +2454,18 @@ router.get('/auto-invoice/preview', async (req, res) => {
         const activeCustomers = customers.filter(c => c.status === 'active' && c.package_id);
 
         const currentDate = new Date();
-        const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
-        const endOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+        const { year: currentYear, month: currentMonth } = getLocalYearMonth();
+
+        // Batas bulan kalender aplikasi -> UTC.
+        const startOfMonth = getStartOfLocalMonthUTC(
+            currentYear,
+            currentMonth
+        );
+        const startOfNextMonth = getStartOfNextLocalMonthUTC(
+            currentYear,
+            currentMonth
+        );
+        
 
         const customersNeedingInvoices = [];
 
@@ -2334,14 +2474,21 @@ router.get('/auto-invoice/preview', async (req, res) => {
             const existingInvoices = await billingManager.getInvoicesByCustomerAndDateRange(
                 customer.username,
                 startOfMonth,
-                endOfMonth
+                startOfNextMonth
             );
 
             if (existingInvoices.length === 0) {
                 // Get customer's package
                 const package = await billingManager.getPackageById(customer.package_id);
                 if (package) {
-                    const dueDate = new Date(currentDate.getFullYear(), currentDate.getMonth(), 15);
+                    const dueDate = localDateTimeToSQLiteUTC(
+                        currentYear,
+                        currentMonth,
+                        15,
+                        0,
+                        0,
+                        0
+                    );
 
                     // Calculate price with PPN
                     const basePrice = package.price;
@@ -2357,7 +2504,7 @@ router.get('/auto-invoice/preview', async (req, res) => {
                         package_price: basePrice,
                         tax_rate: taxRate,
                         price_with_tax: priceWithTax,
-                        due_date: dueDate.toISOString().split('T')[0]
+                        due_date: `${currentYear}-${String(currentMonth).padStart(2, '0')}-15`
                     });
                 }
             }
@@ -4203,7 +4350,7 @@ router.get('/export/customers', getAppSettings, async (req, res) => {
                 customer.package_name || '',
                 customer.status,
                 customer.payment_status,
-                new Date(customer.created_at).toLocaleDateString('id-ID')
+                new Date(customer.created_at).toLocaleDateString('id-ID', { timeZone: getTimezone() })
             ].map(field => `"${field}"`).join(',');
 
             csvContent += row + '\n';
@@ -4238,8 +4385,8 @@ router.get('/export/invoices', getAppSettings, async (req, res) => {
                 invoice.customer_name,
                 invoice.amount,
                 invoice.status,
-                new Date(invoice.due_date).toLocaleDateString('id-ID'),
-                new Date(invoice.created_at).toLocaleDateString('id-ID')
+                new Date(invoice.due_date).toLocaleDateString('id-ID', { timeZone: getTimezone() }),
+                new Date(invoice.created_at).toLocaleDateString('id-ID', { timeZone: getTimezone() })
             ].map(field => `"${field}"`).join(',');
 
             csvContent += row + '\n';
@@ -4274,7 +4421,7 @@ router.get('/export/payments', getAppSettings, async (req, res) => {
                 payment.customer_name,
                 payment.amount,
                 payment.payment_method,
-                new Date(payment.payment_date).toLocaleDateString('id-ID'),
+                new Date(payment.payment_date).toLocaleDateString('id-ID', { timeZone: getTimezone() }),
                 payment.reference_number || '',
                 payment.notes || ''
             ].map(field => `"${field}"`).join(',');

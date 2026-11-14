@@ -1,6 +1,7 @@
 const logger = require('./logger');
 const whatsappNotifications = require('./whatsapp-notifications');
 const billingManager = require('./billing');
+const { getTimezone, getLocalDateString } = require('./timezone');
 
 class ScheduledTasksManager {
     constructor() {
@@ -35,7 +36,7 @@ class ScheduledTasksManager {
      */
     scheduleTask(cronExpression, task) {
         const CronJob = require('cron').CronJob;
-        const job = new CronJob(cronExpression, task, null, true, 'Asia/Jakarta');
+        const job = new CronJob(cronExpression, task, null, true, getTimezone());
         job.start();
         this.tasks.push(job);
         logger.info(`Scheduled task: ${cronExpression}`);
@@ -50,9 +51,11 @@ class ScheduledTasksManager {
 
             // Get all unpaid invoices that are due within the next 0 days
             const db = require('./billing').db;
-            const today = new Date();
-            const sevenDaysLater = new Date(today);
-            sevenDaysLater.setDate(today.getDate() + 1);
+            const todayString = getLocalDateString();
+            const [localYear, localMonth, localDay] = todayString.split('-').map(Number);
+            const tomorrowString = new Date(Date.UTC(
+                localYear, localMonth - 1, localDay + 1
+            )).toISOString().slice(0, 10);
 
             const invoices = await new Promise((resolve, reject) => {
                 db.all(`
@@ -64,7 +67,7 @@ class ScheduledTasksManager {
                     AND i.due_date >= ?
                     AND i.due_date <= ?
                     ORDER BY i.due_date ASC
-                `, [today.toISOString().split('T')[0], sevenDaysLater.toISOString().split('T')[0]], (err, rows) => {
+                `, [todayString, tomorrowString], (err, rows) => {
                     if (err) reject(err);
                     else resolve(rows);
                 });

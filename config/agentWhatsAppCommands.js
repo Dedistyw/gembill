@@ -1,4 +1,5 @@
 const AgentManager = require('./agentManager');
+const { getTimezone } = require('./timezone');
 const AgentWhatsAppManager = require('./agentWhatsApp');
 const billingManager = require('./billing');
 
@@ -540,7 +541,7 @@ Silakan login ke admin panel untuk memproses request ini.`;
                 }
 
                 group.invoices.forEach((invoice, idx) => {
-                    const dueDate = invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('id-ID') : 'N/A';
+                    const dueDate = invoice.due_date ? new Date(invoice.due_date).toLocaleDateString('id-ID', { timeZone: getTimezone() }) : 'N/A';
                     const daysOverdue = invoice.due_date ?
                         Math.floor((new Date() - new Date(invoice.due_date)) / (1000 * 60 * 60 * 24)) : 0;
 
@@ -609,7 +610,7 @@ Silakan login ke admin panel untuk memproses request ini.`;
 
                 group.invoices.forEach((invoice, idx) => {
                     const paymentDate = invoice.payment_date ?
-                        new Date(invoice.payment_date).toLocaleDateString('id-ID') : 'N/A';
+                        new Date(invoice.payment_date).toLocaleDateString('id-ID', { timeZone: getTimezone() }) : 'N/A';
 
                     message += `   ${idx + 1}. 💰 Rp ${invoice.amount.toLocaleString('id-ID')}\n`;
                     message += `      💳 Dibayar: ${paymentDate}\n`;
@@ -680,7 +681,7 @@ Silakan login ke admin panel untuk memproses request ini.`;
                 message += "📝 Belum ada transaksi.";
             } else {
                 transactions.forEach((tx, index) => {
-                    const date = new Date(tx.created_at).toLocaleDateString('id-ID');
+                    const date = new Date(tx.created_at).toLocaleDateString('id-ID', { timeZone: getTimezone() });
                     const time = new Date(tx.created_at).toLocaleTimeString('id-ID');
                     const amount = tx.amount.toLocaleString('id-ID');
                     
@@ -752,7 +753,7 @@ Silakan login ke admin panel untuk memproses request ini.`;
                 const status = bill.status === 'unpaid' ? 'Belum Dibayar' : 'Sudah Dibayar';
                 message += `${index + 1}. Jumlah: Rp ${bill.amount.toLocaleString('id-ID')} - Status: ${status}\n`;
                 if (bill.due_date) {
-                    message += `   Jatuh Tempo: ${new Date(bill.due_date).toLocaleDateString('id-ID')}\n`;
+                    message += `   Jatuh Tempo: ${new Date(bill.due_date).toLocaleDateString('id-ID', { timeZone: getTimezone() })}\n`;
                 }
                 message += '\n';
             });

@@ -1,4 +1,5 @@
 const { getSetting } = require('./settingsManager');
+const { getTimezone } = require('./timezone');
 const logger = require('./logger');
 
 class WhatsAppPPPoECommands {
@@ -268,7 +269,7 @@ class WhatsAppPPPoECommands {
                 message += `   📊 Profile: ${user.profile}\n`;
                 message += `   🌐 IP: ${user.ip || 'DHCP'}\n`;
                 message += `   📱 Customer: ${user.customer || 'N/A'}\n`;
-                message += `   🕒 Created: ${new Date(user.createdAt).toLocaleDateString('id-ID')}\n\n`;
+                message += `   🕒 Created: ${new Date(user.createdAt).toLocaleDateString('id-ID', { timeZone: getTimezone() })}\n\n`;
             });
 
             message += `💡 *Command yang tersedia:*\n`;

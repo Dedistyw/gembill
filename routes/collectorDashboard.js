@@ -9,6 +9,11 @@ const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 const bcrypt = require('bcrypt');
 const { getSetting } = require('../config/settingsManager');
+const {
+    getLocalYearMonth,
+    getStartOfLocalMonthUTC,
+    getStartOfNextLocalMonthUTC
+} = require('../config/timezone');
 const { collectorAuth } = require('./collectorAuth');
 const billingManager = require('../config/billing');
 const serviceSuspension = require('../config/serviceSuspension');
@@ -226,6 +231,15 @@ router.get('/profile', collectorAuth, async (req, res) => {
             });
         });
 
+        // Batas bulan kalender aplikasi dikonversi ke UTC untuk query SQLite.
+        const { year: localYear, month: localMonth } = getLocalYearMonth();
+        const monthStartUTC = getStartOfLocalMonthUTC(
+            localYear, localMonth
+        ).toISOString().slice(0, 19).replace('T', ' ');
+        const nextMonthStartUTC = getStartOfNextLocalMonthUTC(
+            localYear, localMonth
+        ).toISOString().slice(0, 19).replace('T', ' ');
+
         // Get statistics
         const [totalPayments, totalCommission, customersServed] = await Promise.all([
             // Total payments this month
@@ -234,9 +248,9 @@ router.get('/profile', collectorAuth, async (req, res) => {
                     SELECT COALESCE(SUM(payment_amount), 0) as total
                     FROM collector_payments 
                     WHERE collector_id = ? 
-                    AND strftime('%Y-%m', collected_at) = strftime('%Y-%m', 'now', 'localtime')
+                    AND julianday(collected_at) >= julianday(?) AND julianday(collected_at) < julianday(?)
                     AND status = 'completed'
-                `, [collectorId], (err, row) => {
+                `, [collectorId, monthStartUTC, nextMonthStartUTC], (err, row) => {
                     if (err) reject(err);
                     else resolve(Math.round(parseFloat(row ? row.total : 0)));
                 });
@@ -247,9 +261,9 @@ router.get('/profile', collectorAuth, async (req, res) => {
                     SELECT COALESCE(SUM(commission_amount), 0) as total
                     FROM collector_payments 
                     WHERE collector_id = ? 
-                    AND strftime('%Y-%m', collected_at) = strftime('%Y-%m', 'now', 'localtime')
+                    AND julianday(collected_at) >= julianday(?) AND julianday(collected_at) < julianday(?)
                     AND status = 'completed'
-                `, [collectorId], (err, row) => {
+                `, [collectorId, monthStartUTC, nextMonthStartUTC], (err, row) => {
                     if (err) reject(err);
                     else resolve(Math.round(parseFloat(row ? row.total : 0)));
                 });
@@ -260,9 +274,9 @@ router.get('/profile', collectorAuth, async (req, res) => {
                     SELECT COUNT(DISTINCT customer_id) as count
                     FROM collector_payments 
                     WHERE collector_id = ? 
-                    AND strftime('%Y-%m', collected_at) = strftime('%Y-%m', 'now', 'localtime')
+                    AND julianday(collected_at) >= julianday(?) AND julianday(collected_at) < julianday(?)
                     AND status = 'completed'
-                `, [collectorId], (err, row) => {
+                `, [collectorId, monthStartUTC, nextMonthStartUTC], (err, row) => {
                     if (err) reject(err);
                     else resolve(parseInt(row ? row.count : 0));
                 });
