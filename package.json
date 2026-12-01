@@ -15,7 +15,8 @@
     "test-whatsapp-connection": "node scripts/test-whatsapp-connection.js",
     "prepare-for-github": "node scripts/prepare-for-github.js",
     "check-database-structure": "node scripts/check-database-structure.js",
-    "test-admin-pages": "node scripts/test-admin-pages.js"
+    "test-admin-pages": "node scripts/test-admin-pages.js",
+    "postinstall": "patch-package"
   },
   "dependencies": {
     "@hapi/boom": "^10.0.1",
@@ -54,7 +55,8 @@
     "@playwright/test": "^1.57.0",
     "ejs-lint": "^2.0.1",
     "eslint": "^9.38.0",
-    "nodemon": "^3.1.10"
+    "nodemon": "^3.1.10",
+    "patch-package": "^8.0.1"
   },
   "overrides": {
     "tar": "^7.5.4"
